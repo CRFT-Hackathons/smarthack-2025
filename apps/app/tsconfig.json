@@ -1,6 +1,7 @@
 {
   "extends": ["@project/tsconfig/react"],
   "compilerOptions": {
+    "types": ["vite/client"],
     "baseUrl": ".",
     "paths": {
       "~/*": ["./app/*"]
