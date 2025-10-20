@@ -19,8 +19,6 @@ convex/generated
 /server/build
 /public/build
 
-# Sentry Config File
 dist
 .vscode/
 .env.local
-

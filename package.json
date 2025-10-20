@@ -1,0 +1,16 @@
+{
+  "name": "project",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "biome check . --write",
+    "format": "biome format . --write",
+    "typecheck": "tsc",
+    "turbo": "turbo",
+    "test": "turbo run test --concurrency=1"
+  },
+  "dependencies": {
+    "@biomejs/biome": "^2.2.6"
+  },
+  "packageManager": "pnpm@10.18.0"
+}

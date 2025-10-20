@@ -13,15 +13,18 @@
       in
       {
         devShell = pkgs.mkShell {
-          buildInputs = [ pkgs.bun ];
+          buildInputs = with pkgs; [
+            fnm
+            pnpm
+          ];
 
           shellHook = ''
-            echo "Installing @antfu/ni"
-            bun i -g @antfu/ni
-            export PATH="$XDG_CACHE_HOME/.bun/bin:$PATH"
+            if ! pnpm list -g @antfu/ni >/dev/null 2>&1; then
+              echo "Package `@antfu/ni` not found. Installing globally..."
+              pnpm i -g @antfu/ni
+            fi
           '';
         };
       }
     );
 }
-
