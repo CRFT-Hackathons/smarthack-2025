@@ -1,2 +1,18 @@
 packages:
   - packages/*
+  - apps/*
+
+catalog:
+  vite: ^7.1.11
+
+catalogs:
+  tanstack:
+    "@tanstack/react-router": ^1.133.15
+    "@tanstack/react-start": ^1.133.15
+
+  react:
+    react: ^19.2.0
+    react-dom: ^19.2.0
+    "@types/react": ^19.2.2
+    "@types/react-dom": ^19.2.2
+    "@vitejs/plugin-react": ^5.0.4

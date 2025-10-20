@@ -1,0 +1,9 @@
+{
+  "extends": ["@project/tsconfig/react"],
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "~/*": ["./app/*"]
+    }
+  }
+}
