@@ -3,11 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "lint": "biome check . --write",
     "format": "biome format . --write",
-    "typecheck": "tsc",
+    "lint": "biome check . --write",
+    "test": "turbo run test --concurrency=1",
     "turbo": "turbo",
-    "test": "turbo run test --concurrency=1"
+    "typecheck": "tsc"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.2.6",

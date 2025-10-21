@@ -9,21 +9,27 @@
   --popover-foreground: var(--surface-12);
 
   --primary: var(--surface-3);
+  --primary-hover: var(--surface-4);
+  --primary-active: var(--surface-5);
   --primary-foreground: var(--surface-12);
 
   --secondary: var(--surface-a12);
+  --secondary-hover: var(--surface-11);
+  --secondary-active: var(--surface-a10);
   --secondary-foreground: var(--surface-1);
 
   --muted: var(--surface-2);
   --muted-foreground: var(--surface-11);
 
   --accent: var(--accent-9);
+  --accent-hover: var(--accent-8);
+  --accent-active: var(--accent-7);
   --accent-foreground: var(--accent-contrast);
 
   --destructive: var(--danger-9);
 
-  --border: var(--danger-6);
-  --input: var(--danger-6);
+  --border: var(--surface-6);
+  --input: var(--surface-6);
   --ring: var(--accent-a7);
 
   --chart-1: oklch(0.646 0.222 41.116);

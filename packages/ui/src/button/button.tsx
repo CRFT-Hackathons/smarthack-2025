@@ -9,14 +9,16 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        default:
+          "border border-accent-8 bg-accent text-accent-foreground shadow-xs hover:bg-accent-hover active:bg-accent-active",
         destructive:
-          "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:bg-destructive/60 dark:focus-visible:ring-destructive/40",
+          "border border-danger-6 bg-destructive text-danger-contrast shadow-xs hover:bg-destructive-hover active:bg-destructive-hover",
         outline:
-          "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
-        link: "text-primary underline-offset-4 hover:underline",
+          "border bg-primary text-primary-foreground shadow-xs hover:bg-primary-hover active:bg-primary-active",
+        secondary:
+          "border border-surface-9 bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary-hover active:bg-secondary-active",
+        ghost: "text-primary-foreground hover:bg-primary-hover active:bg-primary-active",
+        link: "text-primary-foreground underline-offset-4 hover:underline",
       },
       size: {
         default: "h-9 px-4 py-2 has-[>svg]:px-3",
@@ -28,7 +30,7 @@ export const buttonVariants = cva(
       },
     },
     defaultVariants: {
-      variant: "default",
+      variant: "outline",
       size: "default",
     },
   },
