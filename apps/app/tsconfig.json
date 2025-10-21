@@ -1,10 +1,10 @@
 {
-  "extends": ["@project/tsconfig/react"],
+  "extends": ["@project/tsconfig/react.json"],
   "compilerOptions": {
     "types": ["vite/client"],
     "baseUrl": ".",
     "paths": {
-      "~/*": ["./app/*"]
+      "~/*": ["./src/*"]
     }
   }
 }

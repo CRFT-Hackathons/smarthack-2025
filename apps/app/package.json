@@ -11,11 +11,15 @@
     "typecheck": "tsc"
   },
   "dependencies": {
+    "@project/theme": "workspace:*",
+    "@project/ui": "workspace:*",
+    "@tailwindcss/vite": "catalog:styling",
     "@tanstack/react-router": "catalog:tanstack",
     "@tanstack/react-start": "catalog:tanstack",
     "@vitejs/plugin-react": "catalog:react",
     "react": "catalog:react",
     "react-dom": "catalog:react",
+    "tailwindcss": "catalog:styling",
     "valibot": "catalog:",
     "vite": "catalog:"
   },

@@ -13,6 +13,7 @@ convex/generated
 .tanstack-start/build
 .nitro/*
 .netlify/*
+*.tsbuildinfo
 
 /build/
 /api/

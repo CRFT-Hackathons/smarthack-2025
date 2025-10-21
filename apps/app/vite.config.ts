@@ -1,3 +1,4 @@
+import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv } from "vite";
@@ -9,6 +10,6 @@ export default defineConfig(async (cfg) => {
 
   return {
     server: { port: 8080 },
-    plugins: [tsConfigPaths(), tanstackStart(), react()],
+    plugins: [tsConfigPaths(), tanstackStart(), react(), tailwindcss()],
   };
 });
