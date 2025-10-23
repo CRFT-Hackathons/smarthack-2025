@@ -1,3 +1,4 @@
+import { icons } from "@project/theme";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
@@ -10,6 +11,12 @@ export default defineConfig(async (cfg) => {
 
   return {
     server: { port: 8080 },
-    plugins: [tsConfigPaths(), tanstackStart(), react(), tailwindcss()],
+    plugins: [
+      tsConfigPaths(),
+      tanstackStart(),
+      react(),
+      icons({ compiler: "jsx", jsx: "react" }),
+      tailwindcss(),
+    ],
   };
 });

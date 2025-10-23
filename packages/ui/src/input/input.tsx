@@ -1,22 +1,36 @@
-import type React from "react";
+import { Input as InputPrimitive } from "@base-ui-components/react";
 
 import { cn } from "../cn";
 
 export namespace Input {
-  export type Props = React.ComponentProps<"input">;
+  export interface Variant {
+    size: "sm" | "default" | "lg" | number;
+  }
+  export interface Props extends Omit<InputPrimitive.Props, "size">, Partial<Variant> {}
 }
-export function Input({ className, type, ...props }: React.ComponentProps<"input">) {
+export function Input({ className, size = "default", ...props }: Input.Props) {
   return (
-    <input
-      type={type}
-      data-slot="input"
+    <span
+      data-slot="input-control"
       className={cn(
-        "h-9 w-full min-w-0 rounded-md border border-input bg-primary px-3 py-1 text-base shadow-xs outline-none transition-[color,box-shadow] file:inline-flex file:h-7 file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground hover:bg-primary-hover active:bg-primary-active disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
-        "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
-        "aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
+        "relative inline-flex w-full rounded-md border border-input bg-primary bg-clip-padding text-base/5 shadow-xs ring-ring/24 transition-shadow before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-md)-1px)] has-focus-visible:has-aria-invalid:ring-danger-a3 has-aria-invalid:border-danger-9 has-focus-visible:border-ring has-disabled:opacity-64 has-focus-visible:ring-[3px] sm:text-sm [&:has(:disabled,:focus-visible,[aria-invalid])]:shadow-none",
         className,
       )}
-      {...props}
-    />
+    >
+      <InputPrimitive
+        data-slot="input"
+        className={cn(
+          "w-full min-w-0 rounded-[inherit] px-[calc(--spacing(3)-1px)] py-[calc(--spacing(1.5)-1px)] outline-none placeholder:text-muted-foreground/64",
+          size === "sm" && "px-[calc(--spacing(2.5)-1px)] py-[calc(--spacing(1)-1px)]",
+          size === "lg" && "py-[calc(--spacing(2)-1px)]",
+          props.type === "search" &&
+            "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none [&::-webkit-search-results-button]:appearance-none [&::-webkit-search-results-decoration]:appearance-none",
+          props.type === "file" &&
+            "text-muted-foreground file:me-3 file:bg-transparent file:font-medium file:text-foreground file:text-sm",
+        )}
+        size={typeof size === "number" ? size : undefined}
+        {...props}
+      />
+    </span>
   );
 }

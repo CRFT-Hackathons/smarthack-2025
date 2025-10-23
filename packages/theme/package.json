@@ -9,7 +9,8 @@
       "default": "./dist/index.js"
     },
     "./css": "./src/index.css",
-    "./tailwind": "./src/tailwind.css"
+    "./tailwind": "./src/tailwind.css",
+    "./types/icons": "./src/react.d.ts"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
@@ -19,9 +20,14 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "tw-animate-css": "catalog:styling"
+    "@iconify-json/iconoir": "^1.2.9",
+    "@svgr/core": "^8.1.0",
+    "@svgr/plugin-jsx": "^8.1.0",
+    "tw-animate-css": "catalog:styling",
+    "unplugin-icons": "^22.5.0"
   },
   "devDependencies": {
-    "@project/tsconfig": "workspace:*"
+    "@project/tsconfig": "workspace:*",
+    "vite": "catalog:"
   }
 }

@@ -18,6 +18,7 @@
     "typecheck": "tsc"
   },
   "dependencies": {
+    "@base-ui-components/react": "1.0.0-beta.4",
     "@project/theme": "workspace:*",
     "class-variance-authority": "catalog:styling",
     "clsx": "catalog:styling",

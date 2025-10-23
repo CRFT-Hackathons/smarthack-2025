@@ -1,3 +1,7 @@
 {
-  "extends": ["@project/tsconfig/react.json"]
+  "extends": ["@project/tsconfig/react.json"],
+  "compilerOptions": {
+    "types": ["@project/theme/types/icons"],
+    "exactOptionalPropertyTypes": false
+  }
 }

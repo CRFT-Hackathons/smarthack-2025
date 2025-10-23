@@ -3,17 +3,30 @@ import type React from "react";
 import { cn } from "../cn";
 
 export namespace Textarea {
-  export type Props = React.ComponentProps<"textarea">;
+  export interface Variant {
+    size: "sm" | "default" | "lg" | number;
+  }
+  export interface Props extends React.ComponentProps<"textarea">, Partial<Variant> {}
 }
-export function Textarea({ className, ...props }: Textarea.Props) {
+export function Textarea({ className, size = "default", ...props }: Textarea.Props) {
   return (
-    <textarea
-      data-slot="textarea"
+    <span
+      data-slot="textarea-control"
       className={cn(
-        "field-sizing-content flex min-h-16 w-full rounded-md border border-input bg-primary px-3 py-2 text-base shadow-xs outline-none transition-[color,box-shadow] transition-[color,box-shadow] placeholder:text-muted-foreground hover:bg-primary-hover focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 active:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 md:text-sm dark:aria-invalid:ring-destructive/40",
+        "relative inline-flex w-full rounded-md border border-input bg-primary bg-clip-padding text-base shadow-xs ring-ring/24 transition-shadow before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-md)-1px)] has-focus-visible:has-aria-invalid:ring-danger-a3 has-aria-invalid:border-danger-9 has-focus-visible:border-ring has-disabled:opacity-64 has-focus-visible:ring-[3px] sm:text-sm [&:has(:disabled,:focus-visible,[aria-invalid])]:shadow-none",
         className,
       )}
-      {...props}
-    />
+    >
+      <textarea
+        data-slot="textarea"
+        className={cn(
+          "field-sizing-content min-h-17.5 w-full rounded-[inherit] px-[calc(--spacing(3)-1px)] py-[calc(--spacing(1.5)-1px)] outline-none max-sm:min-h-20.5",
+          size === "sm" &&
+            "min-h-16.5 px-[calc(--spacing(2.5)-1px)] py-[calc(--spacing(1)-1px)] max-sm:min-h-19.5",
+          size === "lg" && "min-h-18.5 py-[calc(--spacing(2)-1px)] max-sm:min-h-21.5",
+        )}
+        {...props}
+      />
+    </span>
   );
 }

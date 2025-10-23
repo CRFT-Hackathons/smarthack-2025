@@ -1,11 +1,10 @@
 :root {
-  --background: var(--surface-1);
   --foreground: var(--surface-11);
 
-  --card: var(--surface-2);
+  --card: var(--surface-surface);
   --card-foreground: var(--surface-11);
 
-  --popover: var(--surface-2);
+  --popover: var(--surface-surface);
   --popover-foreground: var(--surface-12);
 
   --primary: var(--surface-3);
@@ -27,6 +26,7 @@
   --accent-foreground: var(--accent-contrast);
 
   --destructive: var(--danger-9);
+  --destructive-foreground: var(--danger-12);
 
   --border: var(--surface-6);
   --input: var(--surface-6);

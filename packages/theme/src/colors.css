@@ -32,7 +32,7 @@
   --accent-track: oklch(59.7% 0.175 43.3);
 
   /* SURFACE */
-  --surface-1: oklch(92% 0.0021 271.3);
+  /*--surface-1: oklch(92% 0.0021 271.3);
   --surface-2: oklch(90.6% 0.0041 271.3);
   --surface-3: oklch(87.4% 0.0062 271.3);
   --surface-4: oklch(84.4% 0.0084 271.3);
@@ -61,7 +61,38 @@
   --surface-contrast: #ffffff;
   --surface-surface: color(display-p3 1 1 1 / 80%);
   --surface-indicator: oklch(53.7% 0.0125 271.3);
-  --surface-track: oklch(53.7% 0.0125 271.3);
+  --surface-track: oklch(53.7% 0.0125 271.3);*/
+
+  --surface-1: oklch(99.1% 0.0029 17.19);
+  --surface-2: oklch(98.1% 0.0021 17.19);
+  --surface-3: oklch(95.3% 0.0032 17.19);
+  --surface-4: oklch(93% 0.001 17.19);
+  --surface-5: oklch(90.8% 0.0032 17.19);
+  --surface-6: oklch(88.4% 0.0005 17.19);
+  --surface-7: oklch(85.1% 0.0011 17.19);
+  --surface-8: oklch(79.1% 0.0029 17.19);
+  --surface-9: oklch(64.3% 0.0011 17.19);
+  --surface-10: oklch(60.9% 0.0015 17.19);
+  --surface-11: oklch(50.3% 0.0009 17.19);
+  --surface-12: oklch(24.3% 0.0003 17.19);
+
+  --surface-a1: color(display-p3 0.5137 0.0235 0.0235 / 0.016);
+  --surface-a2: color(display-p3 0.302 0.0235 0.0235 / 0.028);
+  --surface-a3: color(display-p3 0.1294 0.0078 0.0078 / 0.063);
+  --surface-a4: color(display-p3 0.051 0.0118 0.0118 / 0.095);
+  --surface-a5: color(display-p3 0.0706 0.0039 0.0039 / 0.122);
+  --surface-a6: color(display-p3 0.0275 0.0039 0.0039 / 0.153);
+  --surface-a7: color(display-p3 0.0275 0.0078 0.0078 / 0.193);
+  --surface-a8: color(display-p3 0.0314 0.0039 0.0039 / 0.271);
+  --surface-a9: color(display-p3 0.0118 0.0039 0.0039 / 0.448);
+  --surface-a10: color(display-p3 0.0118 0.0039 0.0039 / 0.491);
+  --surface-a11: color(display-p3 0 0 0 / 0.6078);
+  --surface-a12: color(display-p3 0 0 0 / 0.8745);
+
+  --surface-contrast: #ffffff;
+  --surface-surface: oklch(98.1% 0.0021 17.19);
+  --surface-indicator: oklch(64.3% 0.0011 17.19);
+  --surface-track: oklch(64.3% 0.0011 17.19);
 
   /* DANGER */
   --danger-1: oklch(99.4% 0.0031 25.1);
@@ -94,6 +125,8 @@
   --danger-surface: color(display-p3 0.9961 0.9647 0.9608 / 0.8);
   --danger-indicator: oklch(64% 0.195 25.1);
   --danger-track: oklch(64% 0.195 25.1);
+
+  --background: var(--accent-1);
 }
 
 [data-theme="dark"] {
@@ -156,7 +189,7 @@
   --surface-a12: color(display-p3 0.9647 0.9725 1 / 0.956);
 
   --surface-contrast: #ffffff;
-  --surface-surface: color(display-p3 0 0 0 / 5%);
+  --surface-surface: var(--surface-2);
   --surface-indicator: oklch(53.7% 0.0245 273.9);
   --surface-track: oklch(53.7% 0.0245 273.9);
 
@@ -191,4 +224,6 @@
   --danger-surface: color(display-p3 0.1569 0.0784 0.0706 / 0.5);
   --danger-indicator: oklch(64% 0.195 25.1);
   --danger-track: oklch(64% 0.195 25.1);
+
+  --background: var(--surface-1);
 }
