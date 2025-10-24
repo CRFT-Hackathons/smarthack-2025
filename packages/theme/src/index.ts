@@ -12,5 +12,3 @@ export function icons(options?: Options) {
     ...(options ?? {}),
   }) as Array<Plugin<unknown>>;
 }
-
-export * from "@iconify-json/iconoir";

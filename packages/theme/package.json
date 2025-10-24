@@ -8,6 +8,10 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./fonts": {
+      "types": "./dist/fonts.d.ts",
+      "default": "./dist/fonts.js"
+    },
     "./css": "./src/index.css",
     "./tailwind": "./src/tailwind.css",
     "./types/icons": "./src/react.d.ts"
@@ -20,14 +24,19 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@iconify-json/iconoir": "^1.2.9",
+    "@fontsource-variable/geist": "^5.2.8",
+    "@fontsource-variable/geist-mono": "^5.2.7",
     "@svgr/core": "^8.1.0",
     "@svgr/plugin-jsx": "^8.1.0",
     "tw-animate-css": "catalog:styling",
     "unplugin-icons": "^22.5.0"
   },
   "devDependencies": {
+    "@iconify-json/iconoir": "^1.2.9",
     "@project/tsconfig": "workspace:*",
     "vite": "catalog:"
+  },
+  "peerDependencies": {
+    "@iconify-json/iconoir": "^1.2.9"
   }
 }

@@ -11,12 +11,6 @@ export default defineConfig(async (cfg) => {
 
   return {
     server: { port: 8080 },
-    plugins: [
-      tsConfigPaths(),
-      tanstackStart(),
-      react(),
-      icons({ compiler: "jsx", jsx: "react" }),
-      tailwindcss(),
-    ],
+    plugins: [tsConfigPaths(), tanstackStart(), react(), icons(), tailwindcss()],
   };
 });

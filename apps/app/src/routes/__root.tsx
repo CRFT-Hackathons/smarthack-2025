@@ -1,7 +1,9 @@
+import { Toast } from "@project/ui";
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import type React from "react";
 
 import styles from "~/styles.css?url";
+import "@project/theme/fonts";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -25,12 +27,13 @@ function RootComponent() {
 
 function RootDocument(props: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-theme="dark">
+    <html lang="en" data-theme="light">
       <head>
         <HeadContent />
       </head>
       <body>
-        {props.children}
+        <Toast.Provider>{props.children}</Toast.Provider>
+
         <Scripts />
       </body>
     </html>
