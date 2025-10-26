@@ -40,30 +40,30 @@ import {
 import { createFileRoute, Link } from "@tanstack/react-router";
 import React from "react";
 
+import AlignCenter from "~icons/iconoir/align-center";
+import AlignLeft from "~icons/iconoir/align-left";
+import AlignRight from "~icons/iconoir/align-right";
 import ChevronsUpDown from "~icons/iconoir/arrow-separate-vertical";
+import Bold from "~icons/iconoir/bold";
 import CheckCircle from "~icons/iconoir/check-circle";
 import Copy from "~icons/iconoir/copy";
+import DollarSign from "~icons/iconoir/dollar";
 import InfoCircle from "~icons/iconoir/info-circle";
+import Italic from "~icons/iconoir/italic";
 import ArrowUpLeft from "~icons/iconoir/long-arrow-up-left";
 import Ellipsis from "~icons/iconoir/more-horiz";
 import Pause from "~icons/iconoir/pause";
+import Percentage from "~icons/iconoir/percentage";
 import Play from "~icons/iconoir/play";
 import Plus from "~icons/iconoir/plus";
 import SkipForward from "~icons/iconoir/skip-next";
 import SkipBack from "~icons/iconoir/skip-prev";
 import Star from "~icons/iconoir/star";
 import Trash from "~icons/iconoir/trash";
+import Underline from "~icons/iconoir/underline";
 import WarningCircle from "~icons/iconoir/warning-circle";
 import WarningTriangle from "~icons/iconoir/warning-triangle";
 import X from "~icons/iconoir/xmark";
-import Bold from "~icons/iconoir/bold";
-import Italic from "~icons/iconoir/italic";
-import Underline from "~icons/iconoir/underline";
-import AlignLeft from "~icons/iconoir/align-left";
-import AlignCenter from "~icons/iconoir/align-center";
-import AlignRight from "~icons/iconoir/align-right";
-import DollarSign from "~icons/iconoir/dollar";
-import Percentage from "~icons/iconoir/percentage";
 
 export const Route = createFileRoute("/")({
   component: RouteComponent,
@@ -158,7 +158,6 @@ function RouteComponent() {
                 ))}
               </Select.Popup>
             </Select.Root>
-
             <Select.Root items={items}>
               <Select.Trigger size="default">
                 <Select.Value />
@@ -171,7 +170,6 @@ function RouteComponent() {
                 ))}
               </Select.Popup>
             </Select.Root>
-
             <Select.Root items={items}>
               <Select.Trigger size="lg">
                 <Select.Value />
@@ -184,7 +182,6 @@ function RouteComponent() {
                 ))}
               </Select.Popup>
             </Select.Root>
-
             <Select.Root items={items}>
               <Select.Trigger>
                 <Select.Value />
@@ -197,7 +194,6 @@ function RouteComponent() {
                 ))}
               </Select.Popup>
             </Select.Root>
-
             <Select.Root multiple items={items}>
               <Select.Trigger>
                 <Select.Value />
@@ -210,7 +206,6 @@ function RouteComponent() {
                 ))}
               </Select.Popup>
             </Select.Root>
-
             <Select.Root items={items}>
               <Select.Trigger disabled>
                 <Select.Value />
@@ -223,7 +218,7 @@ function RouteComponent() {
                 ))}
               </Select.Popup>
             </Select.Root>
-
+            ASTA
             <Select.Root items={items}>
               <Select.Trigger aria-invalid>
                 <Select.Value />
@@ -236,7 +231,6 @@ function RouteComponent() {
                 ))}
               </Select.Popup>
             </Select.Root>
-
             <Select.Root items={[...placeholder, ...frontend, ...backend]}>
               <Select.Trigger>
                 <Select.Value />
@@ -587,11 +581,11 @@ function RouteComponent() {
                   <div className="flex flex-col gap-4">
                     <Field.Root>
                       <Field.Label>Name</Field.Label>
-                      <Field.Control type="text" defaultValue="Margaret Welsh" />
+                      <Input type="text" defaultValue="Margaret Welsh" />
                     </Field.Root>
                     <Field.Root>
                       <Field.Label>Username</Field.Label>
-                      <Field.Control type="text" defaultValue="@maggie.welsh" />
+                      <Input type="text" defaultValue="@maggie.welsh" />
                     </Field.Root>
                   </div>
                   <Dialog.Footer>
@@ -640,11 +634,11 @@ function RouteComponent() {
                       <div className="flex flex-col gap-4">
                         <Field.Root>
                           <Field.Label>Name</Field.Label>
-                          <Field.Control type="text" defaultValue="Bora Baloglu" />
+                          <Input type="text" defaultValue="Bora Baloglu" />
                         </Field.Root>
                         <Field.Root>
                           <Field.Label>Email</Field.Label>
-                          <Field.Control type="text" defaultValue="bora@example.com" />
+                          <Input type="email" defaultValue="bora@example.com" />
                         </Field.Root>
                       </div>
                       <Dialog.Footer>
@@ -671,7 +665,7 @@ function RouteComponent() {
                   <div className="flex flex-col gap-4">
                     <Field.Root>
                       <Field.Label>Name</Field.Label>
-                      <Field.Control type="text" placeholder="Name of your project" />
+                      <Input type="text" placeholder="Name of your project" />
                     </Field.Root>
                     <Field.Root>
                       <Field.Label>Framework</Field.Label>
@@ -1753,6 +1747,167 @@ function RouteComponent() {
                 </Toolbar.Group>
               </Toolbar.Root>
             </Tooltip.Provider>
+          </div>
+
+          <div>
+            <Form className="max-w-md">
+              <Field.Group>
+                <Field.FieldSet>
+                  <Field.Legend>Payment Method</Field.Legend>
+                  {/*<Field.Description>
+                    All transactions are secure and encrypted
+                  </Field.Description>*/}
+                  <Field.Group>
+                    <Field.Root>
+                      <Field.Label htmlFor="checkout-7j9-card-name-43j">
+                        Name on Card
+                      </Field.Label>
+                      <Input
+                        id="checkout-7j9-card-name-43j"
+                        placeholder="Evil Rabbit"
+                        required
+                      />
+                    </Field.Root>
+                    <Field.Root>
+                      <Field.Label htmlFor="checkout-7j9-card-number-uw1">
+                        Card Number
+                      </Field.Label>
+                      <Input
+                        id="checkout-7j9-card-number-uw1"
+                        placeholder="1234 5678 9012 3456"
+                        required
+                      />
+                      <Field.Description>
+                        Enter your 16-digit card number
+                      </Field.Description>
+                    </Field.Root>
+                    <div className="grid grid-cols-3 gap-4">
+                      <Field.Root>
+                        <Field.Label htmlFor="checkout-exp-month-ts6">Month</Field.Label>
+                        <Select.Root items={items}>
+                          <Select.Trigger>
+                            <Select.Value />
+                          </Select.Trigger>
+                          <Select.Popup>
+                            {items.map((item) => (
+                              <Select.Item key={item.value} value={item.value}>
+                                {item.label}
+                              </Select.Item>
+                            ))}
+                          </Select.Popup>
+                        </Select.Root>
+                      </Field.Root>
+                      <Field.Root>
+                        <Field.Label htmlFor="checkout-7j9-exp-year-f59">
+                          Year
+                        </Field.Label>
+                        <Select.Root items={items}>
+                          <Select.Trigger>
+                            <Select.Value />
+                          </Select.Trigger>
+                          <Select.Popup>
+                            {items.map((item) => (
+                              <Select.Item key={item.value} value={item.value}>
+                                {item.label}
+                              </Select.Item>
+                            ))}
+                          </Select.Popup>
+                        </Select.Root>
+                      </Field.Root>
+                      <Field.Root>
+                        <Field.Label htmlFor="checkout-7j9-cvv">CVV</Field.Label>
+                        <Input id="checkout-7j9-cvv" placeholder="123" required />
+                      </Field.Root>
+                    </div>
+                  </Field.Group>
+                </Field.FieldSet>
+                <Field.Separator />
+                <Field.FieldSet>
+                  <Field.Legend>Billing Address</Field.Legend>
+                  {/*<Field.Description>
+                    The billing address associated with your payment method
+                  </Field.Description>*/}
+                  <Field.Group>
+                    <Field.Root orientation="horizontal">
+                      <Checkbox.Item
+                        id="checkout-7j9-same-as-shipping-wgm"
+                        defaultChecked
+                      />
+                      <Field.Label
+                        htmlFor="checkout-7j9-same-as-shipping-wgm"
+                        className="font-normal"
+                      >
+                        Same as shipping address
+                      </Field.Label>
+                    </Field.Root>
+                  </Field.Group>
+                </Field.FieldSet>
+                <Field.FieldSet>
+                  <Field.Group>
+                    <Field.Root>
+                      <Field.Label htmlFor="checkout-7j9-optional-comments">
+                        Comments
+                      </Field.Label>
+                      <Textarea
+                        id="checkout-7j9-optional-comments"
+                        placeholder="Add any additional comments"
+                        className="resize-none"
+                      />
+                    </Field.Root>
+                  </Field.Group>
+                </Field.FieldSet>
+                <Field.Root orientation="horizontal">
+                  <Button type="submit">Submit</Button>
+                  <Button variant="outline" type="button">
+                    Cancel
+                  </Button>
+                </Field.Root>
+              </Field.Group>
+            </Form>
+          </div>
+
+          <div className="w-full max-w-4xl">
+            <form>
+              <Field.FieldSet>
+                <Field.Legend>Profile</Field.Legend>
+                {/*<Field.Description>Fill in your profile information.</Field.Description>*/}
+                <Field.Separator />
+                <Field.Group>
+                  <Field.Root orientation="responsive">
+                    <Field.Content>
+                      <Field.Label htmlFor="name">Name</Field.Label>
+                      <Field.Description>
+                        Provide your full name for identification
+                      </Field.Description>
+                    </Field.Content>
+                    <Input id="name" placeholder="Evil Rabbit" required />
+                  </Field.Root>
+                  <Field.Separator />
+                  <Field.Root orientation="responsive">
+                    <Field.Content>
+                      <Field.Label htmlFor="lastName">Message</Field.Label>
+                      <Field.Description>
+                        You can write your message here. Keep it short, preferably under
+                        100 characters.
+                      </Field.Description>
+                    </Field.Content>
+                    <Textarea
+                      id="message"
+                      placeholder="Hello, world!"
+                      required
+                      className="min-h-[100px] resize-none sm:min-w-[300px]"
+                    />
+                  </Field.Root>
+                  <Field.Separator />
+                  <Field.Root orientation="responsive">
+                    <Button type="submit">Submit</Button>
+                    <Button type="button" variant="outline">
+                      Cancel
+                    </Button>
+                  </Field.Root>
+                </Field.Group>
+              </Field.FieldSet>
+            </form>
           </div>
         </Card.Panel>
       </Card.Root>

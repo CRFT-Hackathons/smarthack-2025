@@ -20,6 +20,7 @@
   "dependencies": {
     "@base-ui-components/react": "1.0.0-beta.4",
     "@project/theme": "workspace:*",
+    "@tanstack/react-form": "catalog:tanstack",
     "class-variance-authority": "catalog:styling",
     "clsx": "catalog:styling",
     "radix-ui": "^1.4.3",

@@ -115,7 +115,7 @@ export function AutocompleteItem({
     <Autocomplete.Item
       data-slot="autocomplete-item"
       className={cn(
-        "flex cursor-default select-none items-center rounded-sm px-2 py-1 text-base outline-none data-disabled:pointer-events-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:opacity-64 sm:text-sm",
+        "flex cursor-default select-none items-center rounded-sm px-2 py-1 text-base outline-none data-disabled:pointer-events-none data-highlighted:bg-accent-a3 data-highlighted:text-accent-12 data-disabled:opacity-64 sm:text-sm",
         className,
       )}
       {...props}

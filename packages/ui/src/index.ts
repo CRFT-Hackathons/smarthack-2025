@@ -14,6 +14,7 @@ export { DataList } from "./data-list";
 export { Dialog } from "./dialog";
 export { Field } from "./field";
 export { Form } from "./form";
+export { formKit } from "./form-kit";
 export { Frame } from "./frame";
 export { Group } from "./group";
 export { Heading } from "./heading";

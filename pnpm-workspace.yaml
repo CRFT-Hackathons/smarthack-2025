@@ -10,6 +10,7 @@ catalogs:
   tanstack:
     "@tanstack/react-router": ^1.133.15
     "@tanstack/react-start": ^1.133.15
+    "@tanstack/react-form": ^1.23.8
 
   react:
     react: ^19.2.0

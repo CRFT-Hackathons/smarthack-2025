@@ -10,7 +10,7 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "border-accent-8 bg-accent text-accent-foreground shadow-accent/24 shadow-xs hover:bg-accent-hover [&:is(:active,[data-pressed])]:bg-accent-active [&:is(:disabled,:active,[data-pressed])]:shadow-none",
+          "border-accent-8 bg-accent-a4 text-accent-12 shadow-accent/24 shadow-xs hover:bg-accent-a5 [&:is(:active,[data-pressed])]:bg-accent-a6 [&:is(:disabled,:active,[data-pressed])]:shadow-none",
         outline:
           "bg-primary text-primary-foreground shadow-primary/24 shadow-xs hover:bg-primary-hover [&:is(:active,[data-pressed])]:bg-primary-active [&:is(:disabled,:active,[data-pressed])]:shadow-none",
         secondary:
