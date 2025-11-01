@@ -1,10 +1,12 @@
+import { authKitEnv } from "@project/auth-kit/env";
+import { dbEnv } from "@project/db/env";
 import * as v from "valibot";
 
 const clientSchema = v.object({
   VITE_APP_URL: v.pipe(v.string(), v.url()),
 });
 
-const serverSchema = v.object({});
+const serverSchema = v.intersect([dbEnv, authKitEnv, v.object({})]);
 
 export type env = v.InferOutput<typeof clientSchema> & v.InferOutput<typeof serverSchema>;
 

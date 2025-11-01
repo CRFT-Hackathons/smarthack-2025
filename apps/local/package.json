@@ -1,0 +1,6 @@
+{
+  "name": "@project/local",
+  "scripts": {
+    "dev": "docker-compose up && docker-compose stop"
+  }
+}

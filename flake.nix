@@ -16,6 +16,7 @@
           buildInputs = with pkgs; [
             fnm
             pnpm
+            flyctl
           ];
 
           shellHook = ''

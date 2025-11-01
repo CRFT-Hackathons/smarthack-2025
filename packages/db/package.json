@@ -1,0 +1,38 @@
+{
+  "name": "@project/db",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./env": {
+      "types": "./dist/env.d.ts",
+      "default": "./dist/env.js"
+    }
+  },
+  "scripts": {
+    "migrate": "drizzle-kit push",
+    "export": "drizzle-kit export",
+    "db": "drizzle-kit",
+    "studio": "drizzle-kit studio",
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -w -p tsconfig.build.json",
+    "format": "biome format . --write",
+    "lint": "biome check . --write",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.44.6",
+    "pg": "^8.16.3",
+    "postgres": "^3.4.7",
+    "valibot": "catalog:"
+  },
+  "devDependencies": {
+    "@project/tsconfig": "workspace:*",
+    "@types/pg": "^8.15.5",
+    "drizzle-kit": "^0.31.5"
+  }
+}

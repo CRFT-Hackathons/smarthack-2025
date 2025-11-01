@@ -24,3 +24,5 @@ dist
 .vscode/
 .env.local
 .turbo/
+nitro.d.ts
+.nitro

@@ -8,7 +8,8 @@
     },
     "build": {
       "dependsOn": ["format", "^build"],
-      "outputs": ["dist/**", ".output/**"]
+      "outputs": ["dist/**", ".output/**"],
+      "env": ["SKIP_ENV_VALIDATION"]
     },
     "lint": {
       "dependsOn": ["^build"],

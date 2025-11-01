@@ -65,7 +65,7 @@ import WarningCircle from "~icons/iconoir/warning-circle";
 import WarningTriangle from "~icons/iconoir/warning-triangle";
 import X from "~icons/iconoir/xmark";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/ui")({
   component: RouteComponent,
 });
 

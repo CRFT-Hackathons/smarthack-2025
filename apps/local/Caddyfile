@@ -1,0 +1,19 @@
+{
+	local_certs
+	log {
+		output stdout
+		level info
+	}
+}
+
+app.project.localhost {
+	reverse_proxy host.docker.internal:8080
+}
+
+# api.project.localhost {
+#   reverse_proxy localhost:8081
+# }
+
+# auth.project.localhost {
+#   reverse_proxy host.docker.internal:4040
+# }
