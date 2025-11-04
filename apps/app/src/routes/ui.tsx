@@ -288,8 +288,7 @@ function RouteComponent() {
               <div className="flex flex-col gap-1">
                 <p className="text-sm leading-4">Enable notifications</p>
                 <p className="text-xs">
-                  You can enable or disable notifications at any time. Some legitimate
-                  change
+                  You can enable or disable notifications at any time.
                 </p>
               </div>
             </Label>
