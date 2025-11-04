@@ -224,7 +224,7 @@ function RouteComponent() {
                 ))}
               </Select.Popup>
             </Select.Root>
-            ASTA
+
             <Select.Root items={items}>
               <Select.Trigger aria-invalid>
                 <Select.Value />
