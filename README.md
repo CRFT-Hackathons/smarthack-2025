@@ -1,7 +1,7 @@
 # CRFT
 
 <p align="center">
-  <i>A modern, full-stack monorepo boilerplate.</i>
+  <i>Poate anul asta castigam.</i>
 </p>
 <h4 align="center">
   <a href="#-what-is-this">What is this?</a>
@@ -48,7 +48,7 @@ The project is structured as a monorepo using pnpm workspaces and is managed by 
 
 1.  Clone the repository:
     ```bash
-    git clone <repository-url>
+    git clone https://github.com/rizesql/crft-2025
     ```
 2.  Install dependencies from the root of the project:
     ```bash
