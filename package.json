@@ -5,7 +5,6 @@
   "scripts": {
     "format": "biome format . --write",
     "lint": "biome check . --write",
-    "test": "turbo run test --concurrency=1",
     "turbo": "turbo",
     "typecheck": "tsc",
     "db": "DATABASE_CONN_TYPE=local pnpm --dir=packages/db db"
