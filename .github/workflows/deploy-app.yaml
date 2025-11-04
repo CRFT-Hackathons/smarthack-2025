@@ -61,6 +61,9 @@ jobs:
       # OLD
       # - run: flyctl deploy --config ./apps/app/fly.toml --remote-only
 
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
       - name: Log in to Fly Docker Registry
         run: flyctl auth docker
 
