@@ -1394,16 +1394,14 @@ function RouteComponent() {
                       <Breadcrumb.Ellipsis />
                     </Menu.Trigger>
                     <Menu.Popup align="start">
-                      <Menu.Item render={<Link to="/docs" />}>Docs</Menu.Item>
-                      <Menu.Item render={<Link to="/particles" />}>Particles</Menu.Item>
+                      <Menu.Item render={<Link to="." />}>Docs</Menu.Item>
+                      <Menu.Item render={<Link to="." />}>Particles</Menu.Item>
                     </Menu.Popup>
                   </Menu.Root>
                 </Breadcrumb.Item>
                 <Breadcrumb.Separator />
                 <Breadcrumb.Item>
-                  <Breadcrumb.Link render={<Link to="/docs/components" />}>
-                    Components
-                  </Breadcrumb.Link>
+                  <Breadcrumb.Link render={<Link to="." />}>Components</Breadcrumb.Link>
                 </Breadcrumb.Item>
                 <Breadcrumb.Separator />
                 <Breadcrumb.Item>
@@ -1415,13 +1413,11 @@ function RouteComponent() {
             <Breadcrumb.Root>
               <Breadcrumb.List>
                 <Breadcrumb.Item>
-                  <Breadcrumb.Link render={<Link href="/" />}>Home</Breadcrumb.Link>
+                  <Breadcrumb.Link render={<Link to="." />}>Home</Breadcrumb.Link>
                 </Breadcrumb.Item>
                 <Breadcrumb.Separator> / </Breadcrumb.Separator>
                 <Breadcrumb.Item>
-                  <Breadcrumb.Link render={<Link href="/docs/components" />}>
-                    Components
-                  </Breadcrumb.Link>
+                  <Breadcrumb.Link render={<Link to="." />}>Components</Breadcrumb.Link>
                 </Breadcrumb.Item>
                 <Breadcrumb.Separator> / </Breadcrumb.Separator>
                 <Breadcrumb.Item>
