@@ -91,7 +91,8 @@
         "noShadowRestrictedNames": "error",
         "noUnsafeNegation": "error",
         "useGetterReturn": "error",
-        "noWith": "error"
+        "noWith": "error",
+        "noUnknownAtRules": "off"
       },
       "nursery": {
         "useSortedClasses": {
