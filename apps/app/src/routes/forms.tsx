@@ -1,16 +1,4 @@
-import {
-  Autocomplete,
-  Button,
-  Card,
-  Checkbox,
-  Combobox,
-  DataList,
-  Field,
-  Frame,
-  Radio,
-  Select,
-  formKit,
-} from "@project/ui";
+import { Card, Field, Frame, formKit } from "@project/ui";
 import { formOptions, revalidateLogic } from "@tanstack/react-form";
 import { createFileRoute } from "@tanstack/react-router";
 import * as v from "valibot";
@@ -19,18 +7,18 @@ export const Route = createFileRoute("/forms")({
   component: RouteComponent,
 });
 
-const items = [
-  { label: "Apple", value: "apple" },
-  { label: "Banana", value: "banana" },
-  { label: "Orange", value: "orange" },
-  { label: "Grape", value: "grape" },
-  { label: "Strawberry", value: "strawberry" },
-  { label: "Mango", value: "mango" },
-  { label: "Pineapple", value: "pineapple" },
-  { label: "Kiwi", value: "kiwi" },
-  { label: "Peach", value: "peach" },
-  { label: "Pear", value: "pear" },
-];
+// const items = [
+//   { label: "Apple", value: "apple" },
+//   { label: "Banana", value: "banana" },
+//   { label: "Orange", value: "orange" },
+//   { label: "Grape", value: "grape" },
+//   { label: "Strawberry", value: "strawberry" },
+//   { label: "Mango", value: "mango" },
+//   { label: "Pineapple", value: "pineapple" },
+//   { label: "Kiwi", value: "kiwi" },
+//   { label: "Peach", value: "peach" },
+//   { label: "Pear", value: "pear" },
+// ];
 // const items = {
 //   apple: { label: "Apple", value: "apple" },
 //   banana: { label: "Banana", value: "banana" },
@@ -44,19 +32,19 @@ const items = [
 //   pear: { label: "Pear", value: "pear" },
 // };
 
-const countries = [
-  // { label: "Select a country", value: null },
-  { label: "United States", value: "us" },
-  { label: "United Kingdom", value: "uk" },
-  { label: "Canada", value: "ca" },
-  { label: "Australia", value: "au" },
-];
+// const countries = [
+//   // { label: "Select a country", value: null },
+//   { label: "United States", value: "us" },
+//   { label: "United Kingdom", value: "uk" },
+//   { label: "Canada", value: "ca" },
+//   { label: "Australia", value: "au" },
+// ];
 
-const frameworks = [
-  { label: "React", value: "react" },
-  { label: "Vue", value: "vue" },
-  { label: "Svelte", value: "svelte" },
-];
+// const frameworks = [
+//   { label: "React", value: "react" },
+//   { label: "Vue", value: "vue" },
+//   { label: "Svelte", value: "svelte" },
+// ];
 
 const Schema = v.object({
   name: v.pipe(v.string(), v.nonEmpty()),

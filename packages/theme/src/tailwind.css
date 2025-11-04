@@ -1,9 +1,9 @@
 @import "./index.css";
 @import "tw-animate-css";
 
-@custom-variant auto (&:where([data-auto=true], [data-auto=true] *));
-@custom-variant light (&:where([data-theme=light], [data-theme=light] *));
-@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+@custom-variant auto (&:where([data-auto="true"], [data-auto="true"] *));
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
   --font-sans: var(--font-sans);

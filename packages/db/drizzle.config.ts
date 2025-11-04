@@ -6,7 +6,6 @@ export default defineConfig({
   schema: "./src/schema/index.ts",
   dialect: "postgresql",
   dbCredentials: {
-    // biome-ignore lint/style/noNonNullAssertion: Safe to leave
-    url: connection().connectionString,
+    url: connection().url,
   },
 });

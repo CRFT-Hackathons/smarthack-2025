@@ -10,7 +10,7 @@ export function Label({ className, ...props }: Label.Props) {
     // biome-ignore lint/a11y/noLabelWithoutControl: lgtm
     <label
       data-slot="label"
-      className={cn("inline-flex items-center gap-2 text-sm/4 font-medium", className)}
+      className={cn("inline-flex items-center gap-2 font-medium text-sm/4", className)}
       {...props}
     />
   );

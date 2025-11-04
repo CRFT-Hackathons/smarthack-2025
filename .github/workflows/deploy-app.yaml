@@ -1,0 +1,63 @@
+name: App Production Deployment
+
+on:
+  push:
+    branches:
+      - 'main'
+    paths:
+      - 'apps/app/**'
+      - 'packages/**'
+      - '.github/workflows/deploy-app.yaml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - run: pnpm install
+      - run: pnpm turbo run lint typecheck --cache-dir=.turbo
+
+
+  deploy-production:
+    needs: ci
+    runs-on: ubuntu-latest
+    env:
+      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - run: pnpm install
+
+      - run: pnpm run --dir=packages/db db migrate
+        env:
+          DATABASE_CONN_TYPE: remote
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - run: flyctl deploy --config ./apps/app/fly.toml --remote-only
