@@ -7,7 +7,7 @@
       "outputs": ["node_modules/**", "pnpm-lock.yaml"]
     },
     "build": {
-      "dependsOn": ["format", "^build"],
+      "dependsOn": ["^build"],
       "outputs": ["dist/**", ".output/**"],
       "env": ["SKIP_ENV_VALIDATION"]
     },

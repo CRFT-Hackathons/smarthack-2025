@@ -276,7 +276,7 @@ function RouteComponent() {
             <div className="flex items-start gap-2">
               <Checkbox.Item id="chbx-1" defaultChecked />
               <div className="flex flex-col gap-1">
-                <Label htmlFor="chbx-1">Accept Terms and conditions</Label>
+                <Label htmlFor="chbx-1">Accept Terms and Conditions</Label>
                 <p className="text-muted-foreground text-xs">
                   By clicking this checkbox, you agree to the terms and conditions.
                 </p>
