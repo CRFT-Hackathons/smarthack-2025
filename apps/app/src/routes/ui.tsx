@@ -265,7 +265,7 @@ function RouteComponent() {
           <div className="flex flex-col gap-4">
             <Label>
               <Checkbox.Item />
-              Accept terms and conditions
+              Accept terms and Conditions
             </Label>
 
             <Label>
