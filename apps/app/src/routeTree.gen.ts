@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as UiRouteImport } from './routes/ui'
 import { Route as FormsRouteImport } from './routes/forms'
-import { Route as DbRouteImport } from './routes/db'
 import { Route as dashboardLayoutRouteImport } from './routes/(dashboard)/layout'
 import { Route as authLayoutRouteImport } from './routes/(auth)/layout'
 import { Route as dashboardIndexRouteImport } from './routes/(dashboard)/index'
@@ -28,11 +27,6 @@ const UiRoute = UiRouteImport.update({
 const FormsRoute = FormsRouteImport.update({
   id: '/forms',
   path: '/forms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DbRoute = DbRouteImport.update({
-  id: '/db',
-  path: '/db',
   getParentRoute: () => rootRouteImport,
 } as any)
 const dashboardLayoutRoute = dashboardLayoutRouteImport.update({
@@ -70,7 +64,6 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/db': typeof DbRoute
   '/forms': typeof FormsRoute
   '/ui': typeof UiRoute
   '/forgot-password': typeof authForgotPasswordRoute
@@ -80,7 +73,6 @@ export interface FileRoutesByFullPath {
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
-  '/db': typeof DbRoute
   '/forms': typeof FormsRoute
   '/ui': typeof UiRoute
   '/forgot-password': typeof authForgotPasswordRoute
@@ -93,7 +85,6 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/(auth)': typeof authLayoutRouteWithChildren
   '/(dashboard)': typeof dashboardLayoutRouteWithChildren
-  '/db': typeof DbRoute
   '/forms': typeof FormsRoute
   '/ui': typeof UiRoute
   '/(auth)/forgot-password': typeof authForgotPasswordRoute
@@ -105,7 +96,6 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/db'
     | '/forms'
     | '/ui'
     | '/forgot-password'
@@ -115,7 +105,6 @@ export interface FileRouteTypes {
     | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/db'
     | '/forms'
     | '/ui'
     | '/forgot-password'
@@ -127,7 +116,6 @@ export interface FileRouteTypes {
     | '__root__'
     | '/(auth)'
     | '/(dashboard)'
-    | '/db'
     | '/forms'
     | '/ui'
     | '/(auth)/forgot-password'
@@ -140,7 +128,6 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   authLayoutRoute: typeof authLayoutRouteWithChildren
   dashboardLayoutRoute: typeof dashboardLayoutRouteWithChildren
-  DbRoute: typeof DbRoute
   FormsRoute: typeof FormsRoute
   UiRoute: typeof UiRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
@@ -160,13 +147,6 @@ declare module '@tanstack/react-router' {
       path: '/forms'
       fullPath: '/forms'
       preLoaderRoute: typeof FormsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/db': {
-      id: '/db'
-      path: '/db'
-      fullPath: '/db'
-      preLoaderRoute: typeof DbRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(dashboard)': {
@@ -252,7 +232,6 @@ const dashboardLayoutRouteWithChildren = dashboardLayoutRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   authLayoutRoute: authLayoutRouteWithChildren,
   dashboardLayoutRoute: dashboardLayoutRouteWithChildren,
-  DbRoute: DbRoute,
   FormsRoute: FormsRoute,
   UiRoute: UiRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,

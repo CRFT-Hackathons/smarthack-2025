@@ -12,12 +12,16 @@ import {
   Combobox,
   DataList,
   Dialog,
+  Empty,
   Field,
   Form,
   Frame,
   Group,
   Heading,
   Input,
+  InputGroup,
+  Kbd,
+  KbdGroup,
   Label,
   Menu,
   Pagination,
@@ -45,6 +49,7 @@ import AlignLeft from "~icons/iconoir/align-left";
 import AlignRight from "~icons/iconoir/align-right";
 import ChevronsUpDown from "~icons/iconoir/arrow-separate-vertical";
 import Bold from "~icons/iconoir/bold";
+import Book from "~icons/iconoir/book";
 import CheckCircle from "~icons/iconoir/check-circle";
 import Copy from "~icons/iconoir/copy";
 import DollarSign from "~icons/iconoir/dollar";
@@ -52,6 +57,7 @@ import InfoCircle from "~icons/iconoir/info-circle";
 import Italic from "~icons/iconoir/italic";
 import ArrowUpLeft from "~icons/iconoir/long-arrow-up-left";
 import Ellipsis from "~icons/iconoir/more-horiz";
+import RouteIcon from "~icons/iconoir/path-arrow";
 import Pause from "~icons/iconoir/pause";
 import Percentage from "~icons/iconoir/percentage";
 import Play from "~icons/iconoir/play";
@@ -1908,6 +1914,152 @@ function RouteComponent() {
                 </Field.Group>
               </Field.FieldSet>
             </form>
+          </div>
+
+          <Card.Root>
+            <Card.Panel>
+              <Empty.Root>
+                <Empty.Header>
+                  <Empty.Media variant="icon">
+                    <RouteIcon />
+                  </Empty.Media>
+                  <Empty.Title>No upcoming meetings</Empty.Title>
+                  <Empty.Description>Create a meeting to get started.</Empty.Description>
+                </Empty.Header>
+                <Empty.Content>
+                  <div className="flex gap-2">
+                    <Button size="sm">Create meeting</Button>
+                    <Button variant="outline" size="sm">
+                      <Book className="opacity-72" />
+                      View docs
+                    </Button>
+                  </div>
+                </Empty.Content>
+              </Empty.Root>
+            </Card.Panel>
+          </Card.Root>
+
+          <div className="flex flex-col gap-4">
+            <div>
+              <p className="mb-2 text-muted-foreground text-sm">Single keys:</p>
+              <div className="flex gap-2">
+                <Kbd>K</Kbd>
+                <Kbd>⌘</Kbd>
+                <Kbd>⌃</Kbd>
+                <Kbd>⇧</Kbd>
+              </div>
+            </div>
+
+            <div>
+              <p className="mb-2 text-muted-foreground text-sm">Key combinations:</p>
+              <div className="flex gap-2">
+                <KbdGroup>
+                  <Kbd>⌘</Kbd>
+                  <Kbd>K</Kbd>
+                </KbdGroup>
+                <KbdGroup>
+                  <Kbd>⌘</Kbd>
+                  <Kbd>Shift</Kbd>
+                  <Kbd>P</Kbd>
+                </KbdGroup>
+                <KbdGroup>
+                  <Kbd>Ctrl</Kbd>
+                  <Kbd>Alt</Kbd>
+                  <Kbd>Delete</Kbd>
+                </KbdGroup>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex max-w-md flex-col gap-4">
+            <InputGroup.Root>
+              <InputGroup.Input
+                type="search"
+                placeholder="rizesql"
+                aria-label="Set your URL"
+              />
+              <InputGroup.Addon>
+                <InputGroup.Text>app.com/</InputGroup.Text>
+              </InputGroup.Addon>
+            </InputGroup.Root>
+
+            <InputGroup.Root>
+              <InputGroup.Input
+                type="text"
+                placeholder="coss"
+                aria-label="Enter your domain"
+              />
+              <InputGroup.Addon>
+                <InputGroup.Text>https://</InputGroup.Text>
+              </InputGroup.Addon>
+              <InputGroup.Addon align="inline-end">
+                <InputGroup.Text>.com</InputGroup.Text>
+              </InputGroup.Addon>
+            </InputGroup.Root>
+
+            <InputGroup.Root>
+              <InputGroup.Input type="search" placeholder="Type to search…" />
+              <InputGroup.Addon align="inline-end">
+                <Chip variant="info">Chip</Chip>
+              </InputGroup.Addon>
+            </InputGroup.Root>
+
+            <InputGroup.Root>
+              <InputGroup.Input type="search" placeholder="Search…" />
+              <InputGroup.Addon align="inline-end">
+                <Kbd>⌘K</Kbd>
+              </InputGroup.Addon>
+            </InputGroup.Root>
+
+            <InputGroup.Root>
+              <InputGroup.Textarea placeholder="Ask, Search or Chat…" />
+
+              <InputGroup.Addon align="block-end">
+                <Menu.Root>
+                  <Tooltip.Root>
+                    <Tooltip.Trigger
+                      render={
+                        <Menu.Trigger
+                          render={
+                            <Button
+                              variant="ghost"
+                              size="icon-sm"
+                              className="rounded-full"
+                              aria-label="Add files"
+                            />
+                          }
+                        >
+                          <Plus />
+                        </Menu.Trigger>
+                      }
+                    />
+                    <Tooltip.Popup>Add files and more</Tooltip.Popup>
+                  </Tooltip.Root>
+                  <Menu.Popup align="start">
+                    <Menu.Item>Add photos &amp; files</Menu.Item>
+                    <Menu.Item>Create image</Menu.Item>
+                    <Menu.Item>Thinking</Menu.Item>
+                    <Menu.Item>Deep research</Menu.Item>
+                  </Menu.Popup>
+                </Menu.Root>
+
+                <Tooltip.Root>
+                  <Tooltip.Trigger
+                    render={
+                      <Button
+                        variant="default"
+                        className="ml-auto rounded-full"
+                        size="icon-sm"
+                        aria-label="Send"
+                      >
+                        <ArrowUpLeft />
+                      </Button>
+                    }
+                  />
+                  <Tooltip.Popup>Send</Tooltip.Popup>
+                </Tooltip.Root>
+              </InputGroup.Addon>
+            </InputGroup.Root>
           </div>
         </Card.Panel>
       </Card.Root>

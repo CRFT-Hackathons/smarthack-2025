@@ -5,15 +5,22 @@ import { cn } from "../cn";
 export namespace Textarea {
   export interface Variant {
     size: "sm" | "default" | "lg" | number;
+    unstyled: boolean;
   }
   export interface Props extends React.ComponentProps<"textarea">, Partial<Variant> {}
 }
-export function Textarea({ className, size = "default", ...props }: Textarea.Props) {
+export function Textarea({
+  className,
+  size = "default",
+  unstyled = false,
+  ...props
+}: Textarea.Props) {
   return (
     <span
       data-slot="textarea-control"
       className={cn(
-        "relative inline-flex w-full rounded-md border border-input bg-primary bg-clip-padding text-base shadow-xs ring-ring/24 transition-shadow before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-md)-1px)] has-focus-visible:has-aria-invalid:ring-danger-a3 has-aria-invalid:border-danger-9 has-focus-visible:border-ring has-disabled:opacity-64 has-focus-visible:ring-[3px] sm:text-sm [&:has(:disabled,:focus-visible,[aria-invalid])]:shadow-none",
+        !unstyled &&
+          "relative inline-flex w-full rounded-md border border-input bg-primary bg-clip-padding text-base shadow-xs ring-ring/24 transition-shadow before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-md)-1px)] has-focus-visible:has-aria-invalid:ring-danger-a3 has-aria-invalid:border-danger-9 has-focus-visible:border-ring has-disabled:opacity-64 has-focus-visible:ring-[3px] sm:text-sm [&:has(:disabled,:focus-visible,[aria-invalid])]:shadow-none",
         className,
       )}
     >
