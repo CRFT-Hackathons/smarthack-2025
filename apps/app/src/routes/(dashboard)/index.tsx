@@ -9,7 +9,7 @@ export const Route = createFileRoute("/(dashboard)/")({
 function RouteComponent() {
   return (
     <div>
-      Hello "/(dashboard)/"!
+      Hello "/(dashboard)/"
       <Button onClick={() => authKit.sdk.passkey.addPasskey()}>add passkey</Button>
     </div>
   );
