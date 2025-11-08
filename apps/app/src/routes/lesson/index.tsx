@@ -1,6 +1,6 @@
 // app/routes/lesson.tsx (sau cum se numește fișierul tău)
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import React from "react";
 
 // --- Import lessons data directly ---
@@ -30,7 +30,6 @@ import {
   AlertDescription,
   AlertTitle,
 } from "../../components/ui/8bit/alert";
-import { Label } from "../../components/ui/8bit/label";
 // --- Importuri DIALOG (MODAL) ---
 import {
   Dialog,
@@ -38,8 +37,8 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogFooter,
 } from "../../components/ui/8bit/dialog";
+import Dialogue from "../../components/ui/8bit/blocks/dialogue";
 
 // --- Definirea Tipurilor ---
 interface Lesson {
@@ -62,10 +61,23 @@ function LessonBrowserPage() {
   const [stylePrompt, setStylePrompt] = useState("");
   const [highlightedText, setHighlightedText] = useState<string | null>(null);
   const [clarificationQuestion, setClarificationQuestion] = useState("");
-  const [clarificationResponse, setClarificationResponse] = useState<
-    string | null
-  >(null);
+  const [conversationHistory, setConversationHistory] = useState<
+    Array<{ role: "user" | "assistant"; content: string }>
+  >([]);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+
+  // Scroll to bottom whenever conversation history changes
+  useEffect(() => {
+    if (scrollAreaRef.current) {
+      const scrollContainer = scrollAreaRef.current.querySelector(
+        "[data-radix-scroll-area-viewport]"
+      );
+      if (scrollContainer) {
+        scrollContainer.scrollTop = scrollContainer.scrollHeight;
+      }
+    }
+  }, [conversationHistory, clarificationMutation.isPending]);
 
   // --- Handlere ---
   const handleLessonSelect = (lesson: Lesson) => {
@@ -74,7 +86,7 @@ function LessonBrowserPage() {
     setStylePrompt("");
     setHighlightedText(null);
     setClarificationQuestion("");
-    setClarificationResponse(null);
+    setConversationHistory([]);
     setDialogOpen(false);
     personalizeMutation.reset();
     clarificationMutation.reset();
@@ -83,7 +95,7 @@ function LessonBrowserPage() {
   const handlePersonalizeSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setHighlightedText(null);
-    setClarificationResponse(null);
+    setConversationHistory([]);
     setDialogOpen(false);
 
     if (!selectedLesson || !stylePrompt.trim()) return;
@@ -98,7 +110,7 @@ function LessonBrowserPage() {
           if (data.success) {
             setDisplayedText(data.newLessonText ?? null);
           } else {
-            alert(`Eroare la personalizare: ${data.error || 'Eroare necunoscută'}`);
+            alert(`Eroare la personalizare: ${data.error}`);
           }
         },
         onError: (error) => {
@@ -120,7 +132,7 @@ function LessonBrowserPage() {
     if (text.length > 0 && !dialogOpen) {
       setHighlightedText(text);
       setClarificationQuestion("");
-      setClarificationResponse(null);
+      setConversationHistory([]);
       clarificationMutation.reset();
 
       // Use requestAnimationFrame for better performance
@@ -132,7 +144,6 @@ function LessonBrowserPage() {
 
   const handleClarificationSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setClarificationResponse(null);
 
     if (!highlightedText || !selectedLesson || !clarificationQuestion.trim()) {
       alert(
@@ -141,22 +152,44 @@ function LessonBrowserPage() {
       return;
     }
 
+    // Add user question to conversation history
+    const userMessage = clarificationQuestion;
+    setConversationHistory((prev) => [
+      ...prev,
+      { role: "user", content: userMessage },
+    ]);
+    setClarificationQuestion("");
+
     clarificationMutation.mutate(
       {
         lessonContent: selectedLesson.text,
         highlightedText: highlightedText,
-        question: clarificationQuestion,
+        question: userMessage,
       },
       {
         onSuccess: (data) => {
           if (data.success) {
-            setClarificationResponse(data.clarificationText ?? null);
+            // Add AI response to conversation history
+            setConversationHistory((prev) => [
+              ...prev,
+              {
+                role: "assistant",
+                content:
+                  data.clarificationText ?? "Eroare: Nu am primit un răspuns.",
+              },
+            ]);
           } else {
-            setClarificationResponse(`Eroare de la AI: ${data.error || 'Eroare necunoscută'}`);
+            setConversationHistory((prev) => [
+              ...prev,
+              { role: "assistant", content: `Eroare de la AI: ${data.error}` },
+            ]);
           }
         },
         onError: (error) => {
-          setClarificationResponse(`Eroare de rețea: ${error.message}`);
+          setConversationHistory((prev) => [
+            ...prev,
+            { role: "assistant", content: `Eroare de rețea: ${error.message}` },
+          ]);
         },
       }
     );
@@ -212,18 +245,19 @@ function LessonBrowserPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <form
-                onSubmit={handlePersonalizeSubmit}
-                className="flex space-x-2"
-              >
+              <form onSubmit={handlePersonalizeSubmit} className="flex gap-8">
                 <Input
                   id="stylePrompt"
                   value={stylePrompt}
                   onChange={(e) => setStylePrompt(e.target.value)}
                   placeholder="Ce stil dorești pentru această lecție?"
-                  className="flex-1"
+                  className="h-12 flex-1"
                 />
-                <Button type="submit" disabled={personalizeMutation.isPending}>
+                <Button
+                  type="submit"
+                  disabled={personalizeMutation.isPending}
+                  className="h-11"
+                >
                   {personalizeMutation.isPending
                     ? "Se personalizează..."
                     : "Personalizează"}
@@ -232,7 +266,6 @@ function LessonBrowserPage() {
             </CardContent>
           </Card>
 
-          {/* --- 3. Markdown Previewer (MODIFICAT) --- */}
           <Card>
             <CardHeader>
               <CardTitle>{selectedLesson.title}</CardTitle>
@@ -245,7 +278,6 @@ function LessonBrowserPage() {
               )}
             </CardHeader>
             <CardContent>
-              {/* --- MODIFICARE: Am eliminat <DialogTrigger> --- */}
               <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
                 <article
                   onMouseUp={handleTextSelection}
@@ -254,71 +286,102 @@ function LessonBrowserPage() {
                   <Streamdown>{displayedText}</Streamdown>
                 </article>
 
-                {/* --- MODIFICARE: Am eliminat 'onInteractOutside' --- */}
-                <DialogContent className="sm:max-w-[600px]">
-                  <form onSubmit={handleClarificationSubmit}>
-                    <DialogHeader>
-                      <DialogTitle>AI, explică-mi!</DialogTitle>
-                      <DialogDescription>Ai selectat:</DialogDescription>
-                      <div className="mt-2 p-3 bg-gray-100 dark:bg-gray-800 rounded border-l-4 border-gray-400 dark:border-gray-600">
-                        <p className="text-sm text-gray-700 dark:text-gray-300 italic">
-                          "{highlightedText?.substring(0, 150)}..."
-                        </p>
-                      </div>
-                    </DialogHeader>
+                <DialogContent className="sm:max-w-[1000px] max-h-[92vh] flex flex-col">
+                  <DialogHeader>
+                    <DialogTitle>AI, explică-mi!</DialogTitle>
+                    <DialogDescription>Ai selectat:</DialogDescription>
+                    <div className="mt-2 p-3 bg-gray-100 dark:bg-gray-800 rounded border-l-4 border-gray-400 dark:border-gray-600">
+                      <p className="text-sm text-gray-700 dark:text-gray-300 italic">
+                        "{highlightedText?.substring(0, 150)}..."
+                      </p>
+                    </div>
+                  </DialogHeader>
 
-                <div className="grid gap-4 py-4">
-                  <Label
-                    htmlFor="clarificationQuestion"
-                    className="font-semibold"
+                  {/* Conversation History */}
+                  <ScrollArea
+                    ref={scrollAreaRef}
+                    className="flex-1 my-4 max-h-[600px] overflow-scroll"
                   >
-                    Care este întrebarea ta?
-                  </Label>
-                  <Textarea
-                    id="clarificationQuestion"
-                    value={clarificationQuestion}
-                    onChange={(e) =>
-                      setClarificationQuestion(e.target.value)
-                    }
-                    placeholder="Ex: 'Poți să-mi dai un alt exemplu?', 'Ce înseamnă acest termen?'"
-                    className="h-24"
-                  />
-                </div>
+                    <div className="space-y-4 px-4">
+                      {conversationHistory.length === 0 && (
+                        <div className="text-center text-sm text-muted-foreground py-8">
+                          Pune o întrebare despre textul selectat
+                        </div>
+                      )}
+                      {conversationHistory.map((message, index) => (
+                        <div key={index}>
+                          {message.role === "assistant" ? (
+                            <Dialogue
+                              player={true}
+                              avatarFallback="AI"
+                              avatarSrc="https://imgcdn.stablediffusionweb.com/2024/9/12/3e17fdb4-90a1-434c-83cc-d827a0e91fdf.jpg"
+                              title="Relu"
+                              description={
+                                <div className="prose prose-sm max-w-none dark:prose-invert">
+                                  <Streamdown>{message.content}</Streamdown>
+                                </div>
+                              }
+                            />
+                          ) : (
+                            <Dialogue
+                              player={false}
+                              avatarSrc="https://i.pinimg.com/736x/5e/cc/84/5ecc84508755b72406a0182fce0b6e46.jpg"
+                              avatarFallback="TU"
+                              title="Tu"
+                              description={message.content}
+                            />
+                          )}
+                        </div>
+                      ))}
+                      {clarificationMutation.isPending && (
+                        <Dialogue
+                          player={true}
+                          avatarSrc="https://imgcdn.stablediffusionweb.com/2024/9/12/3e17fdb4-90a1-434c-83cc-d827a0e91fdf.jpg"
+                          avatarFallback="AI"
+                          title="Relu"
+                          description="Se gândește..."
+                        />
+                      )}
+                    </div>
+                  </ScrollArea>
 
-                <DialogFooter>
-                  <Button
-                    type="submit"
-                    disabled={clarificationMutation.isPending}
+                  {/* Input Form */}
+                  <form
+                    onSubmit={handleClarificationSubmit}
+                    className="border-t pt-4"
                   >
-                    {clarificationMutation.isPending
-                      ? "Se gândește..."
-                      : "Întreabă AI-ul"}
-                  </Button>
-                </DialogFooter>
-              </form>
-
-              <div className="mt-4">
-                {clarificationMutation.isPending && (
-                  <p>Se încarcă răspunsul...</p>
-                )}
-
-                    {clarificationResponse && (
-                      <ScrollArea className="h-[250px] w-full rounded-md border p-4">
-                        <Alert
-                          variant={
-                            clarificationMutation.data?.success
-                              ? "default"
-                              : "destructive"
+                    <div className="flex gap-2">
+                      <Textarea
+                        id="clarificationQuestion"
+                        value={clarificationQuestion}
+                        onChange={(e) =>
+                          setClarificationQuestion(e.target.value)
+                        }
+                        placeholder="Pune o întrebare..."
+                        className="flex-1 min-h-[60px] max-h-[120px]"
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" && !e.shiftKey) {
+                            e.preventDefault();
+                            handleClarificationSubmit(e as any);
                           }
-                        >
-                          <AlertTitle>Răspunsul AI-ului:</AlertTitle>
-                          <AlertDescription className="prose prose-sm max-w-none">
-                            <Streamdown>{clarificationResponse}</Streamdown>
-                          </AlertDescription>
-                        </Alert>
-                      </ScrollArea>
-                    )}
-                  </div>
+                        }}
+                      />
+                      <Button
+                        type="submit"
+                        disabled={
+                          clarificationMutation.isPending ||
+                          !clarificationQuestion.trim()
+                        }
+                        className="self-end"
+                      >
+                        Trimite
+                      </Button>
+                    </div>
+                    <p className="text-xs text-muted-foreground mt-2">
+                      Apasă Enter pentru a trimite, Shift+Enter pentru linie
+                      nouă
+                    </p>
+                  </form>
                 </DialogContent>
               </Dialog>
             </CardContent>
