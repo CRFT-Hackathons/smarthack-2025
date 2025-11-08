@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as UiRouteImport } from './routes/ui'
 import { Route as TestCurriculumRouteImport } from './routes/test-curriculum'
 import { Route as SkillTreeRouteImport } from './routes/skill-tree'
+import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as dashboardLayoutRouteImport } from './routes/(dashboard)/layout'
 import { Route as authLayoutRouteImport } from './routes/(auth)/layout'
 import { Route as dashboardIndexRouteImport } from './routes/(dashboard)/index'
@@ -33,6 +34,11 @@ const TestCurriculumRoute = TestCurriculumRouteImport.update({
 const SkillTreeRoute = SkillTreeRouteImport.update({
   id: '/skill-tree',
   path: '/skill-tree',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
 const dashboardLayoutRoute = dashboardLayoutRouteImport.update({
@@ -70,6 +76,7 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
+  '/profile': typeof ProfileRoute
   '/skill-tree': typeof SkillTreeRoute
   '/test-curriculum': typeof TestCurriculumRoute
   '/ui': typeof UiRoute
@@ -80,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
+  '/profile': typeof ProfileRoute
   '/skill-tree': typeof SkillTreeRoute
   '/test-curriculum': typeof TestCurriculumRoute
   '/ui': typeof UiRoute
@@ -93,6 +101,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/(auth)': typeof authLayoutRouteWithChildren
   '/(dashboard)': typeof dashboardLayoutRouteWithChildren
+  '/profile': typeof ProfileRoute
   '/skill-tree': typeof SkillTreeRoute
   '/test-curriculum': typeof TestCurriculumRoute
   '/ui': typeof UiRoute
@@ -105,6 +114,7 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/profile'
     | '/skill-tree'
     | '/test-curriculum'
     | '/ui'
@@ -115,6 +125,7 @@ export interface FileRouteTypes {
     | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/profile'
     | '/skill-tree'
     | '/test-curriculum'
     | '/ui'
@@ -127,6 +138,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/(auth)'
     | '/(dashboard)'
+    | '/profile'
     | '/skill-tree'
     | '/test-curriculum'
     | '/ui'
@@ -140,6 +152,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   authLayoutRoute: typeof authLayoutRouteWithChildren
   dashboardLayoutRoute: typeof dashboardLayoutRouteWithChildren
+  ProfileRoute: typeof ProfileRoute
   SkillTreeRoute: typeof SkillTreeRoute
   TestCurriculumRoute: typeof TestCurriculumRoute
   UiRoute: typeof UiRoute
@@ -167,6 +180,13 @@ declare module '@tanstack/react-router' {
       path: '/skill-tree'
       fullPath: '/skill-tree'
       preLoaderRoute: typeof SkillTreeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(dashboard)': {
@@ -252,6 +272,7 @@ const dashboardLayoutRouteWithChildren = dashboardLayoutRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   authLayoutRoute: authLayoutRouteWithChildren,
   dashboardLayoutRoute: dashboardLayoutRouteWithChildren,
+  ProfileRoute: ProfileRoute,
   SkillTreeRoute: SkillTreeRoute,
   TestCurriculumRoute: TestCurriculumRoute,
   UiRoute: UiRoute,

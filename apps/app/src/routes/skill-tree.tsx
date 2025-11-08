@@ -105,11 +105,12 @@ function SkillTreePage() {
           Click pe subcapitole pentru a le marca ca finalizate • Progresie verticală pe coloane
         </p>
       </div>
-      <div className="flex-1">
+      <div className="flex-2">
         <SkillTree
           data={skillTreeData}
           onSubchapterClick={handleSubchapterClick}
           completedSubchapters={completedSubchapters}
+          
         />
       </div>
     </div>

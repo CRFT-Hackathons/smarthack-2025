@@ -3,7 +3,6 @@ import {
   ReactFlow,
   Background,
   Controls,
-  MiniMap,
   type Node,
   type Edge,
   type NodeTypes,
@@ -14,6 +13,8 @@ import {
   type NodeProps,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
+import { Alert, AlertTitle, AlertDescription } from "~/components/ui/8bit/alert";
+import "~/components/ui/8bit/styles/retro.css";
 
 // Types for the skill tree data structure
 interface Subcapitol {
@@ -45,25 +46,26 @@ function ChapterNode({ data }: NodeProps<Node<ChapterNodeData>>) {
       <Handle 
         type="target" 
         position={Position.Top} 
-        className="w-3 h-3 bg-blue-500!" 
+        className="w-3 h-3 bg-foreground!" 
         isConnectable={true}
       />
-      <div className="min-w-[200px] border-2 border-blue-500 bg-blue-50 dark:bg-blue-950 shadow-lg hover:shadow-xl transition-shadow rounded-2xl">
-        <div className="p-4">
-          <div className="font-bold text-lg text-blue-900 dark:text-blue-100">
-            {data.label}
-          </div>
-          {data.description && (
-            <div className="text-sm text-blue-700 dark:text-blue-300 mt-1">
-              {data.description}
-            </div>
-          )}
-        </div>
-      </div>
+      <Alert 
+        {...({ font: "retro" } as any)}
+        className="w-[260px] bg-background text-foreground border-foreground"
+      >
+        <AlertTitle className="text-foreground text-xs leading-tight">
+          {data.label}
+        </AlertTitle>
+        {data.description && (
+          <AlertDescription className="text-muted-foreground text-[10px] mt-1 leading-tight">
+            {data.description}
+          </AlertDescription>
+        )}
+      </Alert>
       <Handle 
         type="source" 
         position={Position.Bottom} 
-        className="w-3 h-3 bg-blue-500!" 
+        className="w-3 h-3 bg-foreground!" 
         isConnectable={true}
       />
     </>
@@ -86,17 +88,18 @@ function SubchapterNode({ data }: NodeProps<Node<SubchapterNodeData>>) {
       <Handle 
         type="target" 
         position={Position.Top} 
-        className={`w-3 h-3 ${isCompleted ? 'bg-green-500!' : 'bg-purple-500!'}`}
+        className={`w-3 h-3 ${isCompleted ? 'bg-green-400!' : 'bg-foreground!'}`}
         isConnectable={true}
       />
-      <div
-        className={`min-w-[180px] border-2 shadow-md hover:shadow-lg transition-all cursor-pointer rounded-2xl ${
+      <Alert
+        {...({ font: "retro" } as any)}
+        className={`w-[300px] cursor-pointer transition-colors ${
           isCompleted
-            ? "border-green-500 bg-green-50 dark:bg-green-950"
-            : "border-purple-500 bg-purple-50 dark:bg-purple-950"
+            ? "bg-green-900/20 text-green-400 border-green-400"
+            : "bg-background text-foreground border-foreground hover:bg-muted"
         }`}
         onClick={() => data.onClick?.(data.id)}
-        onKeyDown={(e) => {
+        onKeyDown={(e: React.KeyboardEvent) => {
           if (e.key === "Enter" || e.key === " ") {
             data.onClick?.(data.id);
           }
@@ -104,38 +107,24 @@ function SubchapterNode({ data }: NodeProps<Node<SubchapterNodeData>>) {
         role="button"
         tabIndex={0}
       >
-        <div className="p-3">
-          <div className="flex items-center justify-between mb-1">
-            <div
-              className={`font-semibold text-sm ${
-                isCompleted
-                  ? "text-green-900 dark:text-green-100"
-                  : "text-purple-900 dark:text-purple-100"
-              }`}
-            >
-              {data.label}
-            </div>
-            {isCompleted && (
-              <span className="text-green-600 dark:text-green-400">✓</span>
-            )}
-          </div>
-          {data.description && (
-            <div
-              className={`text-xs ${
-                isCompleted
-                  ? "text-green-700 dark:text-green-300"
-                  : "text-purple-700 dark:text-purple-300"
-              }`}
-            >
-              {data.description}
-            </div>
-          )}
-        </div>
-      </div>
+        <AlertTitle className={`text-[10px] flex items-center justify-between leading-tight ${
+          isCompleted ? "text-green-400" : "text-foreground"
+        }`}>
+          <span>{data.label}</span>
+          {isCompleted && <span className="ml-2 shrink-0">✓</span>}
+        </AlertTitle>
+        {data.description && (
+          <AlertDescription className={`text-[9px] mt-1 leading-tight ${
+            isCompleted ? "text-green-400/70" : "text-muted-foreground"
+          }`}>
+            {data.description}
+          </AlertDescription>
+        )}
+      </Alert>
       <Handle 
         type="source" 
         position={Position.Bottom} 
-        className={`w-3 h-3 ${isCompleted ? 'bg-green-500!' : 'bg-purple-500!'}`}
+        className={`w-3 h-3 ${isCompleted ? 'bg-green-400!' : 'bg-foreground!'}`}
         isConnectable={true}
       />
     </>
@@ -148,16 +137,22 @@ interface RootNodeData extends Record<string, unknown> {
 
 function RootNode({ data }: NodeProps<Node<RootNodeData>>) {
   return (
-    <div className="relative">
-      <div className="min-w-[250px] border-4 border-amber-500 bg-linear-to-br from-amber-50 to-yellow-50 dark:from-amber-950 dark:to-yellow-950 shadow-2xl rounded-2xl">
-        <div className="p-6">
-          <div className="font-bold text-2xl text-amber-900 dark:text-amber-100 text-center">
-            {data.label}
-          </div>
-        </div>
-      </div>
-      <Handle type="source" position={Position.Bottom} className="w-3 h-3" />
-    </div>
+    <>
+      <Alert 
+        {...({ font: "retro" } as any)}
+        className="w-[300px] bg-background text-foreground border-foreground shadow-2xl cursor-default"
+      >
+        <AlertTitle className="text-foreground text-xs text-center w-full leading-tight">
+          {data.label}
+        </AlertTitle>
+      </Alert>
+      <Handle 
+        type="source" 
+        position={Position.Bottom} 
+        className="w-3 h-3 bg-foreground!" 
+        isConnectable={true}
+      />
+    </>
   );
 }
 
@@ -184,9 +179,9 @@ export function SkillTree({
     const nodes: Node[] = [];
     const edges: Edge[] = [];
 
-    const horizontalSpacing = 380; // Space between chapter columns
-    const verticalSpacing = 200; // Space from root to first chapter
-    const subchapterVerticalSpacing = 160; // Space between subchapters
+    const horizontalSpacing = 400; // Space between chapter columns
+    const verticalSpacing = 220; // Space from root to first chapter
+    const subchapterVerticalSpacing = 180; // Space between subchapters
 
     // Get the first subject (assuming single subject for now)
     const firstEntry = Object.entries(data)[0];
@@ -230,7 +225,7 @@ export function SkillTree({
         target: chapterId,
         type: "smoothstep",
         animated: false,
-        style: { stroke: "#3b82f6", strokeWidth: 2 },
+        style: { stroke: "#6b7280", strokeWidth: 2 },
       });
 
       // Create subchapter nodes in vertical progression
@@ -263,11 +258,11 @@ export function SkillTree({
           id: `vertical-${sourceId}-${subchapterId}`,
           source: sourceId,
           target: subchapterId,
-          type: "default",
+          type: "smoothstep",
           animated: !isCompleted,
           style: {
-            stroke: isCompleted ? "#22c55e" : "#a855f7",
-            strokeWidth: 3,
+            stroke: isCompleted ? "#4ade80" : "#6b7280",
+            strokeWidth: 2,
           },
         });
 
@@ -305,15 +300,6 @@ export function SkillTree({
           className="bg-gray-100 dark:bg-gray-800"
         />
         <Controls className="bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700" />
-        <MiniMap
-          className="bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700"
-          nodeColor={(node) => {
-            if (node.type === "root") return "#f59e0b";
-            if (node.type === "chapter") return "#3b82f6";
-            const nodeData = node.data as SubchapterNodeData;
-            return nodeData.completed ? "#22c55e" : "#a855f7";
-          }}
-        />
       </ReactFlow>
     </div>
   );
