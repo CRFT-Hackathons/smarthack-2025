@@ -1,7 +1,7 @@
 "use client";
 
-import PixelarticonsChevronDown from "~icons/pixelarticons/chevron-down";
 import PixelarticonsNotification from "~icons/pixelarticons/notification";
+import PixelarticonsAvatar from "~icons/pixelarticons/avatar";
 import PixelarticonsCoin from "~icons/pixelarticons/coin";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
@@ -20,7 +20,7 @@ export default function Header() {
   const xpProgress = 57;
 
   return (
-    <header className="border-b border-primary/30 bg-card sticky top-0 z-50 backdrop-blur-md">
+    <header className="border-b border-primary/30 bg-card/80 sticky top-0 z-50 backdrop-blur-md">
       <div className="px-6 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-12">
@@ -61,7 +61,7 @@ export default function Header() {
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <div className="flex flex-col gap-1 cursor-help">
+                    <div className="flex flex-col gap-1">
                       <Progress value={xpProgress} className="h-2 w-24" />
                     </div>
                   </TooltipTrigger>
@@ -73,8 +73,8 @@ export default function Header() {
             </div>
 
             <Button variant="outline">
-              <PixelarticonsCoin className="size-6" />
-              <span className="font-semibold text-sm">1234</span>
+              <PixelarticonsCoin className="size-6 text-yellow-500" />
+              <span className="font-semibold text-sm">1337</span>
             </Button>
 
             <Button variant="outline" size="icon" className="relative p-6">
@@ -89,23 +89,14 @@ export default function Header() {
 
             <ThemeSelector />
 
-            {/* User Avatar */}
-            <Link
-              to="/profile"
-              className="flex items-center gap-2 px-3 py-2 border hover:border-primary/60 transition-colors"
-              style={{ borderColor: "var(--primary)" }}
-            >
-              <div
-                className="w-8 h-8 border-2 flex items-center justify-center text-sm font-bold"
-                style={{
-                  borderColor: "var(--primary)",
-                  backgroundColor: "var(--card)",
-                  color: "var(--primary)",
-                }}
+            <Link to="/profile">
+              <Button
+                variant="outline"
+                className="py-4 flex items-center gap-2"
               >
-                L1
-              </div>
-              <PixelarticonsChevronDown className="w-4 h-4" />
+                <PixelarticonsAvatar className="size-6" />
+                <span className="font-semibold text-sm">elpepe777</span>
+              </Button>
             </Link>
           </div>
         </div>

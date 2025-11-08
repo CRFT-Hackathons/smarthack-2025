@@ -115,11 +115,12 @@ function ProfilePage() {
 
   // Sample player data
   const playerData = {
-    playerName: "DragonSlayer",
+    playerName: "David Avram",
+    nickname: "elpepe777",
     avatarSrc: "/placeholder-avatar.png",
     avatarFallback: "DS",
     level: 15,
-    playerClass: "Warrior",
+    playerClass: "Knight",
     stats: {
       health: {
         current: 850,
