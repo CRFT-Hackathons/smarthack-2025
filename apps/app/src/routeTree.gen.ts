@@ -16,6 +16,7 @@ import { Route as QuickBattleLayoutRouteImport } from './routes/quick-battle/lay
 import { Route as ProfileLayoutRouteImport } from './routes/profile/layout'
 import { Route as PracticeLayoutRouteImport } from './routes/practice/layout'
 import { Route as LessonLayoutRouteImport } from './routes/lesson/layout'
+import { Route as LeaderboardLayoutRouteImport } from './routes/leaderboard/layout'
 import { Route as BattleRoyaleLayoutRouteImport } from './routes/battle-royale/layout'
 import { Route as ArenaLayoutRouteImport } from './routes/arena/layout'
 import { Route as dashboardLayoutRouteImport } from './routes/(dashboard)/layout'
@@ -24,6 +25,7 @@ import { Route as QuickBattleIndexRouteImport } from './routes/quick-battle/inde
 import { Route as ProfileIndexRouteImport } from './routes/profile/index'
 import { Route as PracticeIndexRouteImport } from './routes/practice/index'
 import { Route as LessonIndexRouteImport } from './routes/lesson/index'
+import { Route as LeaderboardIndexRouteImport } from './routes/leaderboard/index'
 import { Route as BattleRoyaleIndexRouteImport } from './routes/battle-royale/index'
 import { Route as ArenaIndexRouteImport } from './routes/arena/index'
 import { Route as dashboardIndexRouteImport } from './routes/(dashboard)/index'
@@ -67,6 +69,11 @@ const LessonLayoutRoute = LessonLayoutRouteImport.update({
   path: '/lesson',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LeaderboardLayoutRoute = LeaderboardLayoutRouteImport.update({
+  id: '/leaderboard',
+  path: '/leaderboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BattleRoyaleLayoutRoute = BattleRoyaleLayoutRouteImport.update({
   id: '/battle-royale',
   path: '/battle-royale',
@@ -104,6 +111,11 @@ const LessonIndexRoute = LessonIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => LessonLayoutRoute,
+} as any)
+const LeaderboardIndexRoute = LeaderboardIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LeaderboardLayoutRoute,
 } as any)
 const BattleRoyaleIndexRoute = BattleRoyaleIndexRouteImport.update({
   id: '/',
@@ -144,6 +156,7 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/arena': typeof ArenaLayoutRouteWithChildren
   '/battle-royale': typeof BattleRoyaleLayoutRouteWithChildren
+  '/leaderboard': typeof LeaderboardLayoutRouteWithChildren
   '/lesson': typeof LessonLayoutRouteWithChildren
   '/practice': typeof PracticeLayoutRouteWithChildren
   '/profile': typeof ProfileLayoutRouteWithChildren
@@ -157,6 +170,7 @@ export interface FileRoutesByFullPath {
   '/': typeof dashboardIndexRoute
   '/arena/': typeof ArenaIndexRoute
   '/battle-royale/': typeof BattleRoyaleIndexRoute
+  '/leaderboard/': typeof LeaderboardIndexRoute
   '/lesson/': typeof LessonIndexRoute
   '/practice/': typeof PracticeIndexRoute
   '/profile/': typeof ProfileIndexRoute
@@ -173,6 +187,7 @@ export interface FileRoutesByTo {
   '/': typeof dashboardIndexRoute
   '/arena': typeof ArenaIndexRoute
   '/battle-royale': typeof BattleRoyaleIndexRoute
+  '/leaderboard': typeof LeaderboardIndexRoute
   '/lesson': typeof LessonIndexRoute
   '/practice': typeof PracticeIndexRoute
   '/profile': typeof ProfileIndexRoute
@@ -185,6 +200,7 @@ export interface FileRoutesById {
   '/(dashboard)': typeof dashboardLayoutRouteWithChildren
   '/arena': typeof ArenaLayoutRouteWithChildren
   '/battle-royale': typeof BattleRoyaleLayoutRouteWithChildren
+  '/leaderboard': typeof LeaderboardLayoutRouteWithChildren
   '/lesson': typeof LessonLayoutRouteWithChildren
   '/practice': typeof PracticeLayoutRouteWithChildren
   '/profile': typeof ProfileLayoutRouteWithChildren
@@ -198,6 +214,7 @@ export interface FileRoutesById {
   '/(dashboard)/': typeof dashboardIndexRoute
   '/arena/': typeof ArenaIndexRoute
   '/battle-royale/': typeof BattleRoyaleIndexRoute
+  '/leaderboard/': typeof LeaderboardIndexRoute
   '/lesson/': typeof LessonIndexRoute
   '/practice/': typeof PracticeIndexRoute
   '/profile/': typeof ProfileIndexRoute
@@ -209,6 +226,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/arena'
     | '/battle-royale'
+    | '/leaderboard'
     | '/lesson'
     | '/practice'
     | '/profile'
@@ -222,6 +240,7 @@ export interface FileRouteTypes {
     | '/'
     | '/arena/'
     | '/battle-royale/'
+    | '/leaderboard/'
     | '/lesson/'
     | '/practice/'
     | '/profile/'
@@ -238,6 +257,7 @@ export interface FileRouteTypes {
     | '/'
     | '/arena'
     | '/battle-royale'
+    | '/leaderboard'
     | '/lesson'
     | '/practice'
     | '/profile'
@@ -249,6 +269,7 @@ export interface FileRouteTypes {
     | '/(dashboard)'
     | '/arena'
     | '/battle-royale'
+    | '/leaderboard'
     | '/lesson'
     | '/practice'
     | '/profile'
@@ -262,6 +283,7 @@ export interface FileRouteTypes {
     | '/(dashboard)/'
     | '/arena/'
     | '/battle-royale/'
+    | '/leaderboard/'
     | '/lesson/'
     | '/practice/'
     | '/profile/'
@@ -274,6 +296,7 @@ export interface RootRouteChildren {
   dashboardLayoutRoute: typeof dashboardLayoutRouteWithChildren
   ArenaLayoutRoute: typeof ArenaLayoutRouteWithChildren
   BattleRoyaleLayoutRoute: typeof BattleRoyaleLayoutRouteWithChildren
+  LeaderboardLayoutRoute: typeof LeaderboardLayoutRouteWithChildren
   LessonLayoutRoute: typeof LessonLayoutRouteWithChildren
   PracticeLayoutRoute: typeof PracticeLayoutRouteWithChildren
   ProfileLayoutRoute: typeof ProfileLayoutRouteWithChildren
@@ -335,6 +358,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LessonLayoutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/leaderboard': {
+      id: '/leaderboard'
+      path: '/leaderboard'
+      fullPath: '/leaderboard'
+      preLoaderRoute: typeof LeaderboardLayoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/battle-royale': {
       id: '/battle-royale'
       path: '/battle-royale'
@@ -390,6 +420,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/lesson/'
       preLoaderRoute: typeof LessonIndexRouteImport
       parentRoute: typeof LessonLayoutRoute
+    }
+    '/leaderboard/': {
+      id: '/leaderboard/'
+      path: '/'
+      fullPath: '/leaderboard/'
+      preLoaderRoute: typeof LeaderboardIndexRouteImport
+      parentRoute: typeof LeaderboardLayoutRoute
     }
     '/battle-royale/': {
       id: '/battle-royale/'
@@ -494,6 +531,17 @@ const BattleRoyaleLayoutRouteChildren: BattleRoyaleLayoutRouteChildren = {
 const BattleRoyaleLayoutRouteWithChildren =
   BattleRoyaleLayoutRoute._addFileChildren(BattleRoyaleLayoutRouteChildren)
 
+interface LeaderboardLayoutRouteChildren {
+  LeaderboardIndexRoute: typeof LeaderboardIndexRoute
+}
+
+const LeaderboardLayoutRouteChildren: LeaderboardLayoutRouteChildren = {
+  LeaderboardIndexRoute: LeaderboardIndexRoute,
+}
+
+const LeaderboardLayoutRouteWithChildren =
+  LeaderboardLayoutRoute._addFileChildren(LeaderboardLayoutRouteChildren)
+
 interface LessonLayoutRouteChildren {
   LessonIndexRoute: typeof LessonIndexRoute
 }
@@ -546,6 +594,7 @@ const rootRouteChildren: RootRouteChildren = {
   dashboardLayoutRoute: dashboardLayoutRouteWithChildren,
   ArenaLayoutRoute: ArenaLayoutRouteWithChildren,
   BattleRoyaleLayoutRoute: BattleRoyaleLayoutRouteWithChildren,
+  LeaderboardLayoutRoute: LeaderboardLayoutRouteWithChildren,
   LessonLayoutRoute: LessonLayoutRouteWithChildren,
   PracticeLayoutRoute: PracticeLayoutRouteWithChildren,
   ProfileLayoutRoute: ProfileLayoutRouteWithChildren,

@@ -45,7 +45,7 @@ function Card({ ...props }: BitCardProps) {
       <ShadcnCard
         {...props}
         className={cn(
-          "rounded-none border-0 w-full",
+          "rounded-none border-0 !w-full",
           font !== "normal" && "retro",
           className
         )}

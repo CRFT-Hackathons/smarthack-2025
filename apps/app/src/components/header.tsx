@@ -38,21 +38,21 @@ export default function Header() {
               <a href="#" className="hover:text-primary transition-colors">
                 Courses
               </a>
-              <a href="#" className="hover:text-primary transition-colors">
+              <Link to="/practice" className="hover:text-primary transition-colors">
                 Training
-              </a>
+              </Link>
               <Link to="/arena" className="hover:text-primary transition-colors">
                 Arena
               </Link>
               <a href="#" className="hover:text-primary transition-colors">
                 Guilds
               </a>
-              <a
-                href="#"
-                className="text-muted-foreground hover:text-primary transition-colors"
+              <Link
+                to="/leaderboard"
+                className="hover:text-primary transition-colors"
               >
                 Leaderboard
-              </a>
+              </Link>
             </nav>
           </div>
 
@@ -61,7 +61,8 @@ export default function Header() {
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <div className="flex flex-col gap-1">
+                    <div className="flex flex-col gap-1 text-center">
+                      <span className="pb-1 font-semibold">Level 1</span>
                       <Progress value={xpProgress} className="h-2 w-24" />
                     </div>
                   </TooltipTrigger>

@@ -16,9 +16,9 @@ import {
 import { Checkbox } from "~/components/ui/8bit/checkbox";
 import { Label } from "~/components/ui/8bit/label";
 import { Input } from "~/components/ui/8bit/input";
-import { Slider } from "~/components/ui/8bit/slider";
 import { Progress } from "~/components/ui/8bit/progress";
-import { Alert, AlertTitle, AlertDescription } from "~/components/ui/8bit/alert";
+import DifficultySelect, { type Difficulty } from "~/components/ui/8bit/blocks/difficulty-select";
+import GameOver from "~/components/ui/8bit/blocks/game-over";
 import "~/components/ui/8bit/styles/retro.css";
 
 // --- Types ---
@@ -39,7 +39,7 @@ interface Question {
   correctAnswer: number;
 }
 
-type GameStatus = "setup" | "loading" | "playing" | "results";
+type GameStatus = "setup" | "loading" | "playing" | "gameOver" | "results";
 
 // --- Main Component ---
 function PracticeTestPage() {
@@ -48,7 +48,21 @@ function PracticeTestPage() {
   // Setup state
   const [selectedTitles, setSelectedTitles] = useState<Set<string>>(new Set());
   const [numQuestions, setNumQuestions] = useState(5);
-  const [difficulty, setDifficulty] = useState(5);
+  const [difficulty, setDifficulty] = useState<Difficulty>("normal");
+
+  // Convert difficulty to numeric value for API
+  const getDifficultyNumber = (diff: Difficulty): number => {
+    switch (diff) {
+      case "easy":
+        return 3;
+      case "normal":
+        return 5;
+      case "hard":
+        return 8;
+      default:
+        return 5;
+    }
+  };
 
   // Quiz state
   const [gameStatus, setGameStatus] = useState<GameStatus>("setup");
@@ -104,7 +118,7 @@ function PracticeTestPage() {
       {
         lessonTexts: selectedLessonTexts,
         numberOfQuestions: numQuestions,
-        difficulty: difficulty,
+        difficulty: getDifficultyNumber(difficulty),
       },
       {
         onSuccess: (data) => {
@@ -141,10 +155,14 @@ function PracticeTestPage() {
 
     const nextIndex = currentQuestionIndex + 1;
     if (nextIndex >= quiz.length) {
-      setGameStatus("results");
+      setGameStatus("gameOver");
     } else {
       setCurrentQuestionIndex(nextIndex);
     }
+  };
+
+  const viewResults = () => {
+    setGameStatus("results");
   };
 
   const resetQuiz = () => {
@@ -202,12 +220,14 @@ function PracticeTestPage() {
             <div className="mt-6" />
             
             <Card>
-              <CardHeader>
+              <CardHeader className="text-center">
                 <CardTitle>2. Setează Opțiunile Testului</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="grid w-full max-w-sm items-center gap-1.5">
-                  <Label htmlFor="numQuestions">Număr de Întrebări</Label>
+              <CardContent className="flex flex-col items-center space-y-6">
+                <div className="flex flex-col items-center gap-2 w-full max-w-sm">
+                  <Label htmlFor="numQuestions" className="text-lg font-semibold">
+                    Număr de Întrebări
+                  </Label>
                   <Input
                     type="number"
                     id="numQuestions"
@@ -216,25 +236,25 @@ function PracticeTestPage() {
                     min="1"
                     max="20"
                     required
+                    className="text-center"
                   />
                 </div>
-                <div className="grid w-full max-w-sm items-center gap-1.5">
-                  <Label htmlFor="difficulty">Dificultate: {difficulty}/10</Label>
-                  <Slider
-                    id="difficulty"
-                    value={[difficulty]}
-                    onValueChange={(value) => setDifficulty(value[0] ?? 5)}
-                    min={1}
-                    max={10}
-                    step={1}
+                
+                <div className="flex justify-center items-center w-full max-w-sm">
+                  <DifficultySelect
+                    value={difficulty}
+                    onChange={setDifficulty}
+                    title="Dificultate"
+                    vertical={false}
+                    className="flex justify-center items-center"
                   />
                 </div>
               </CardContent>
-              <CardFooter>
+              <CardFooter className="flex justify-center">
                 <Button
                   type="submit"
                   disabled={quizMutation.isPending || isLoadingLessons}
-                  className="w-full"
+                  className="w-full max-w-sm"
                 >
                   {quizMutation.isPending
                     ? "Se generează testul..."
@@ -293,88 +313,81 @@ function PracticeTestPage() {
           </Card>
         );
 
-      case "results":
+      case "gameOver": {
         const percentage = Math.round((score / quiz.length) * 100);
         const passed = percentage >= 60;
+        
+        return (
+          <GameOver
+            title={passed ? "🎉 Felicitări! 🎉" : "📚 Mai încearcă! 📚"}
+            score={score}
+            total={quiz.length}
+            percentage={percentage}
+            showProgress={true}
+            onRetry={resetQuiz}
+            onViewResults={viewResults}
+          />
+        );
+      }
+
+      case "results": {
+        const percentage = Math.round((score / quiz.length) * 100);
         
         return (
           <Card>
             <CardHeader>
               <CardTitle className="text-3xl text-center">
-                Rezultatul Testului
+                📊 Revizuire Detaliată
               </CardTitle>
+              <CardDescription className="text-center text-lg mt-2">
+                Scor: {score}/{quiz.length} ({percentage}%)
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
-              {passed ? (
-                <Alert variant="default" className="text-center">
-                  <AlertTitle className="text-2xl">Felicitări! </AlertTitle>
-                  <AlertDescription className="text-lg mt-2 justify-items-center">
-                    Ai trecut testul cu succes!
-                  </AlertDescription>
-                </Alert>
-              ) : (
-                <Alert variant="destructive" className="text-center">
-                  <AlertTitle className="text-2xl">Mai încearcă!</AlertTitle>
-                  <AlertDescription className="text-lg text-center mt-2">
-                    Ai nevoie de mai multă practică.
-                  </AlertDescription>
-                </Alert>
-              )}
+              <div className="space-y-4">
+                {quiz.map((question, index) => {
+                  const userAnswer = userAnswers[index];
+                  const isCorrect = userAnswer === question.correctAnswer;
+                  const userAnswerText = question.possibleAnswers.find(
+                    (a) => a.id === userAnswer
+                  )?.text || "N/A";
+                  const correctAnswerText = question.possibleAnswers.find(
+                    (a) => a.id === question.correctAnswer
+                  )?.text || "N/A";
 
-              <div className="text-center space-y-4">
-                <div className="text-6xl font-bold">{percentage}%</div>
-                <div className="text-xl">
-                  Scor Final: {score} din {quiz.length} răspunsuri corecte
-                </div>
-                <Progress value={percentage} className="h-2" />
-              </div>
-
-              <div className="mt-8">
-                <h4 className="text-lg font-semibold mb-4">Revizuire Răspunsuri:</h4>
-                <div className="space-y-4">
-                  {quiz.map((question, index) => {
-                    const userAnswer = userAnswers[index];
-                    const isCorrect = userAnswer === question.correctAnswer;
-                    const userAnswerText = question.possibleAnswers.find(
-                      (a) => a.id === userAnswer
-                    )?.text || "N/A";
-                    const correctAnswerText = question.possibleAnswers.find(
-                      (a) => a.id === question.correctAnswer
-                    )?.text || "N/A";
-
-                    return (
-                      <div
-                        key={index}
-                        className={`p-4 border-2 rounded ${
-                          isCorrect
-                            ? "border-green-500 bg-green-500/10"
-                            : "border-red-500 bg-red-500/10"
-                        }`}
-                      >
-                        <p className="font-semibold mb-2">
-                          {index + 1}. {question.question}
+                  return (
+                    <div
+                      key={index}
+                      className={`p-4 border-[3px] rounded ${
+                        isCorrect
+                          ? "border-green-500 bg-green-500/10"
+                          : "border-red-500 bg-red-500/10"
+                      }`}
+                    >
+                      <p className="font-semibold mb-2">
+                        {index + 1}. {question.question}
+                      </p>
+                      <p className={isCorrect ? "text-green-600" : "text-red-600"}>
+                        {isCorrect ? "✓" : "✗"} Răspunsul tău: {userAnswerText}
+                      </p>
+                      {!isCorrect && (
+                        <p className="text-green-600">
+                          ✓ Răspuns corect: {correctAnswerText}
                         </p>
-                        <p className={isCorrect ? "text-green-600" : "text-red-600"}>
-                          {isCorrect ? "✓" : "✗"} Răspunsul tău: {userAnswerText}
-                        </p>
-                        {!isCorrect && (
-                          <p className="text-green-600">
-                            ✓ Răspuns corect: {correctAnswerText}
-                          </p>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </CardContent>
             <CardFooter>
-              <Button onClick={resetQuiz} className="w-full justify-items-center">
-              Încearcă din nou
+              <Button onClick={resetQuiz} className="w-full">
+                🔄 Încearcă din nou
               </Button>
             </CardFooter>
           </Card>
         );
+      }
 
       default:
         return null;
