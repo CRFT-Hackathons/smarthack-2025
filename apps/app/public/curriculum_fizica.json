@@ -1,0 +1,461 @@
+{
+  "curriculum": [
+    {
+      "title": "Lecția 1: Introducere în studiul fizicii",
+      "description": "O privire de ansamblu asupra conceptelor de bază ale fizicii și rolul său în înțelegerea lumii."
+    },
+    {
+      "title": "Lecția 2: Corpuri fizice. Starea fizică a unui corp. Fenomene fizice",
+      "description": "Definirea corpurilor fizice, stărilor de agregare și tipurilor de fenomene fizice."
+    },
+    {
+      "title": "Lecția 3: Mărimi fizice, unități de măsură",
+      "description": "Noțiuni despre mărimile fizice măsurabile, unitățile de măsură și Sistemul Internațional."
+    },
+    {
+      "title": "Lecția 4: Măsurarea directă a lungimii",
+      "description": "Prezentarea instrumentelor și metodelor de măsurare directă a lungimilor, incluzând multiplii și submultiplii."
+    },
+    {
+      "title": "Lecția 5: Măsurarea directă a ariei",
+      "description": "Metode de determinare a ariei unor suprafețe și unitățile de măsură specifice."
+    },
+    {
+      "title": "Lecția 6: Măsurarea directă a volumului",
+      "description": "Instrumente și tehnici pentru măsurarea directă a volumelor de lichide și solide."
+    },
+    {
+      "title": "Lecția 7: Măsurarea directă a timpului",
+      "description": "Conceptele fundamentale ale timpului, unități și instrumente de măsură, precum și perioada de oscilație."
+    },
+    {
+      "title": "Lecția 8: Erori de măsurare, surse de erori",
+      "description": "Definirea erorilor de măsurare, factori care le influențează și clasificarea tipurilor de erori."
+    },
+    {
+      "title": "Lecția 9: Prelucrarea datelor experimentale",
+      "description": "Metode de înregistrare și prelucrare a datelor experimentale, calculul valorii medii și al erorilor."
+    },
+    {
+      "title": "Lecția 10: Determinarea indirectă a ariei și a volumului",
+      "description": "Formule de calcul pentru ariile și volumele corpurilor geometrice regulate."
+    },
+    {
+      "title": "Sinteză recapitulativă - Unitatea 1",
+      "description": "Revizuirea conceptelor fundamentale din fizică, stări, fenomene, mărimi, măsurări și erori."
+    },
+    {
+      "title": "Test sumativ - Unitatea 1",
+      "description": "Evaluarea cunoștințelor dobândite în unitatea 'Concepte de bază în fizică'."
+    },
+    {
+      "title": "Lecția 1: Corp. Mobil. Reper. Sistem de referință",
+      "description": "Definiții și aplicații ale conceptelor de corp, mobil, reper și sistem de referință în fizică."
+    },
+    {
+      "title": "Lecția 2: Mișcare și repaus. Traiectorie",
+      "description": "Analiza stărilor de mișcare și repaus, precum și a conceptului de traiectorie."
+    },
+    {
+      "title": "Lecția 3: Distanța parcursă. Durata mișcării",
+      "description": "Definirea și măsurarea distanței parcurse și a duratei unui eveniment în mișcare."
+    },
+    {
+      "title": "Lecția 4: Viteza medie. Unități de măsură. Caracteristicile vitezei (direcție, sens)",
+      "description": "Introducerea vitezei medii, unităților de măsură și a caracteristicilor vectoriale ale vitezei."
+    },
+    {
+      "title": "Lecția 5: Mișcarea rectilinie și uniformă. Reprezentarea grafică a mișcării",
+      "description": "Studiul mișcării rectilinii uniforme și modalitățile de reprezentare grafică a acesteia."
+    },
+    {
+      "title": "Lecția 6: Punerea în mișcare și oprirea unui corp. Accelerația medie",
+      "description": "Explicarea fenomenelor de accelerare și decelerare și definirea accelerației medii."
+    },
+    {
+      "title": "Extindere: Mișcarea rectilinie uniform variată",
+      "description": "Descrierea calitativă a mișcării rectilinii uniform variate și conceptul de accelerație gravitațională."
+    },
+    {
+      "title": "Lecția 7: Inerția, proprietate generală a corpurilor",
+      "description": "Prezentarea inerției ca proprietate fundamentală a corpurilor și aplicații practice."
+    },
+    {
+      "title": "Lecția 8: Masa, măsură directă a inerției. Unități de măsură",
+      "description": "Definirea masei ca măsură a inerției și unitățile de măsură corespunzătoare."
+    },
+    {
+      "title": "Lecția 9: Măsurarea directă a masei corpurilor; cântărirea",
+      "description": "Metode și instrumente pentru măsurarea directă a masei corpurilor prin cântărire."
+    },
+    {
+      "title": "Lecția 10: Densitatea corpurilor, unitate de măsură",
+      "description": "Introducerea densității ca mărime fizică, unitățile de măsură și metode de determinare."
+    },
+    {
+      "title": "Lecția 11: Interacțiunea; efectele interacțiunii",
+      "description": "Definirea interacțiunii și a efectelor sale dinamice și statice asupra corpurilor."
+    },
+    {
+      "title": "Lecția 12: Forța, măsură a interacțiunii",
+      "description": "Forța ca mărime fizică ce caracterizează interacțiunea, unități de măsură și reprezentarea ei."
+    },
+    {
+      "title": "Lecția 13: Exemple de forțe (greutatea, forța de frecare, forța elastică). Unități de măsură",
+      "description": "Studiul principalelor tipuri de forțe: greutatea, forța de frecare și forța elastică."
+    },
+    {
+      "title": "Lecția 14: Măsurarea forțelor. Dinamometrul",
+      "description": "Măsurarea forțelor cu ajutorul dinamometrului și etalonarea acestuia."
+    },
+    {
+      "title": "Lecția 15: Relația dintre masă și greutate",
+      "description": "Analiza diferențelor dintre masă și greutate și relația fundamentală dintre ele."
+    },
+    {
+      "title": "Extindere: Dependența accelerației gravitaționale de altitudine și de latitudine",
+      "description": "Variația accelerației gravitaționale în funcție de altitudine și latitudine."
+    },
+    {
+      "title": "Sinteză recapitulativă - Unitatea 2",
+      "description": "Revizuirea conceptelor fundamentale din fenomene mecanice."
+    },
+    {
+      "title": "Test sumativ - Unitatea 2",
+      "description": "Evaluarea cunoștințelor dobândite în unitatea 'Fenomene mecanice'."
+    },
+    {
+      "title": "Lecția 1: Stare termică. Contact termic. Echilibru termic",
+      "description": "Definirea stării termice, conceptul de contact termic și atingerea echilibrului termic."
+    },
+    {
+      "title": "Lecția 2: Temperatura. Măsurarea temperaturii. Scări de temperatură",
+      "description": "Introducerea temperaturii, instrumente de măsură și scări de temperatură (Celsius, Kelvin)."
+    },
+    {
+      "title": "Lecția 3: Modificarea stării termice. Transmiterea căldurii. Încălzire, răcire",
+      "description": "Procesele de încălzire și răcire, transferul și conductibilitatea căldurii."
+    },
+    {
+      "title": "Lecția 4: Dilatare. Contracție",
+      "description": "Studiul fenomenelor de dilatare și contracție termică la corpuri solide, lichide și gazoase."
+    },
+    {
+      "title": "Lecția 5: Transformări de stare de agregare",
+      "description": "Prezentarea detaliată a transformărilor de fază: topire, solidificare, vaporizare, condensare, sublimare, desublimare."
+    },
+    {
+      "title": "Lecția 6: Anomalia termică a apei. Circuitul apei în natură",
+      "description": "Analiza comportamentului anormal al apei la schimbări de temperatură și rolul circuitului apei în natură."
+    },
+    {
+      "title": "Sinteză recapitulativă - Unitatea 3",
+      "description": "Revizuirea conceptelor fundamentale din fenomene termice."
+    },
+    {
+      "title": "Test sumativ - Unitatea 3",
+      "description": "Evaluarea cunoștințelor dobândite în unitatea 'Fenomene termice'."
+    },
+    {
+      "title": "Lecția 1: Magneți, interacțiuni între magneți, poli magnetici",
+      "description": "Proprietățile magneților, atracția și respingerea polilor, magnetizarea corpurilor."
+    },
+    {
+      "title": "Lecția 2: Magnetismul terestru. Busola",
+      "description": "Câmpul magnetic terestru, funcționarea busolei și aplicații în orientare."
+    },
+    {
+      "title": "Lecția 3: Structura atomică a substanței",
+      "description": "Descrierea atomului și a moleculei, mișcarea termică și divizibilitatea materiei."
+    },
+    {
+      "title": "Lecția 4: Fenomenul de electrizare (experimental). Sarcina electrică",
+      "description": "Studiul electrizării prin frecare, contact și influență, și conceptul de sarcină electrică."
+    },
+    {
+      "title": "Lecția 5: Fulgerul. Curentul electric",
+      "description": "Analiza fulgerului și trăsnetului ca descărcări electrice și introducerea curentului electric."
+    },
+    {
+      "title": "Lecția 6: Generatoare, consumatori, circuite electrice",
+      "description": "Componentele circuitului electric simplu: generatoare, consumatori și întrerupătoare."
+    },
+    {
+      "title": "Lecția 7: Conductoare și izolatoare electrice",
+      "description": "Identificarea materialelor conductoare și izolatoare electric și rolul lor în circuite."
+    },
+    {
+      "title": "Lecția 8: Circuitul electric simplu. Elemente de circuit. Simboluri",
+      "description": "Reprezentarea schematică a circuitelor electrice folosind simboluri convenționale."
+    },
+    {
+      "title": "Lecția 9: Gruparea becurilor în serie și în paralel",
+      "description": "Studiul comportamentului becurilor grupate în serie și în paralel."
+    },
+    {
+      "title": "Lecția 10: Norme de protecție împotriva electrocutării (din cauze naturale și artificiale)",
+      "description": "Măsuri de siguranță electrică și prevenirea electrocutării în diverse contexte."
+    },
+    {
+      "title": "Sinteză recapitulativă - Unitatea 4",
+      "description": "Revizuirea conceptelor fundamentale din fenomene electrice și magnetice."
+    },
+    {
+      "title": "Test sumativ - Unitatea 4",
+      "description": "Evaluarea cunoștințelor dobândite în unitatea 'Fenomene electrice și magnetice'."
+    },
+    {
+      "title": "Lecția 1: Lumina: surse de lumină, corpuri transparente, translucide, opace",
+      "description": "Definirea luminii, clasificarea surselor și a corpurilor în funcție de interacțiunea cu lumina."
+    },
+    {
+      "title": "Lecția 2: Propagarea rectilinie a luminii. Viteza luminii",
+      "description": "Studiul propagării rectilinii a luminii, tipurile de fascicule și viteza luminii în diferite medii."
+    },
+    {
+      "title": "Lecția 3: Umbra",
+      "description": "Explicarea fenomenului de formare a umbrei și penumbrei și aplicații practice."
+    },
+    {
+      "title": "Lecția 4: Producerea eclipselor",
+      "description": "Mecanismul astronomic al producerii eclipselor de Soare și de Lună."
+    },
+    {
+      "title": "Lecția 5: Devierea fasciculelor de lumină: reflexia și refracția",
+      "description": "Analiza fenomenelor de reflexie și refracție a luminii, legile acestora și reflexia totală."
+    },
+    {
+      "title": "Exerciții recapitulative - Unitatea 5",
+      "description": "Exerciții și probleme pentru consolidarea cunoștințelor despre fenomene optice."
+    },
+    {
+      "title": "Sinteză recapitulativă - Unitatea 5",
+      "description": "Revizuirea conceptelor fundamentale din fenomene optice."
+    },
+    {
+      "title": "Test sumativ - Unitatea 5",
+      "description": "Evaluarea cunoștințelor dobândite în unitatea 'Fenomene optice'."
+    }
+  ],
+  "skillTree": {
+    "Fizică": {
+      "capitolul_1": {
+        "titlu": "Concepte de bază în fizică",
+        "subcapitole": [
+          {
+            "titlu": "Introducere în studiul fizicii",
+            "descriere": "Înțelegerea fizicii ca știință a naturii, metodele de cercetare (observație, experiment) și importanța sa în viața cotidiană și tehnologie."
+          },
+          {
+            "titlu": "Corpuri fizice. Starea fizică a unui corp. Fenomene fizice",
+            "descriere": "Definirea corpurilor fizice și a proprietăților lor. Analiza stărilor fizice (mecanică, termică, electrostatică, magnetică, optică) și a fenomenelor fizice asociate (mecanice, termice, optice, electrice, magnetice)."
+          },
+          {
+            "titlu": "Mărimi fizice, unități de măsură",
+            "descriere": "Noțiunea de mărime fizică, măsurarea directă și indirectă, Sistemul Internațional de Unități (SI) și unitățile fundamentale, multiplii și submultiplii."
+          },
+          {
+            "titlu": "Măsurarea directă a lungimii",
+            "descriere": "Instrumente de măsură pentru lungime (riglă, ruletă, șubler, micrometru, telemetru cu laser), multiplii și submultiplii metrului, lungimi de referință în Univers și reguli pentru micșorarea erorilor."
+          },
+          {
+            "titlu": "Măsurarea directă a ariei",
+            "descriere": "Determinarea ariei prin numărare de pătrate, multiplii și submultiplii metrului pătrat, unități speciale (ar, hectar, pogon) și reguli pentru micșorarea erorilor."
+          },
+          {
+            "titlu": "Măsurarea directă a volumului",
+            "descriere": "Instrumente de măsură pentru volum (cilindru gradat, cană gradată, pipetă, flacon), multiplii și submultiplii metrului cub, litrul."
+          },
+          {
+            "titlu": "Măsurarea directă a timpului",
+            "descriere": "Definirea timpului ca mărime fizică fundamentală, unități de măsură (secundă, minut, oră, zi, an, deceniu, secol, mileniu), instrumente (ceas, cronometru, metronom), oscilație și perioada de oscilație."
+          },
+          {
+            "titlu": "Erori de măsurare, surse de erori",
+            "descriere": "Definiția erorii de măsurare, eroarea absolută și relativă, exactitatea și precizia măsurării. Clasificarea erorilor (grosolane, sistematice, accidentale, de rotunjire, de citire) și modalități de micșorare a acestora."
+          },
+          {
+            "titlu": "Prelucrarea datelor experimentale",
+            "descriere": "Metode de înregistrare a datelor experimentale (tabel), calculul valorii medii a unei mărimi fizice măsurate, abaterea absolută și eroarea absolută medie. Scrierea rezultatului măsurării unei mărimi fizice."
+          },
+          {
+            "titlu": "Determinarea indirectă a ariei și a volumului",
+            "descriere": "Utilizarea formulelor geometrice pentru calculul ariilor (pătrat, dreptunghi, romb, paralelogram, triunghi, cerc) și volumelor (cub, paralelipiped, cilindru, con, sferă) ale corpurilor regulate."
+          }
+        ]
+      },
+      "capitolul_2": {
+        "titlu": "Fenomene mecanice",
+        "subcapitole": [
+          {
+            "titlu": "Corp. Mobil. Reper. Sistem de referință",
+            "descriere": "Noțiunile de corp fizic, mobil, reper și sistem de referință. Importanța sistemului de referință în definirea poziției și mișcării unui corp."
+          },
+          {
+            "titlu": "Mișcare și repaus. Traiectorie",
+            "descriere": "Definirea stărilor de mișcare și repaus în raport cu un sistem de referință. Traiectoria ca drum parcurs (rectilinie, curbilinie)."
+          },
+          {
+            "titlu": "Distanța parcursă. Durata mișcării",
+            "descriere": "Conceptul de distanță parcursă ca lungime a traiectoriei și durata mișcării ca interval de timp al evenimentului."
+          },
+          {
+            "titlu": "Viteza medie. Unități de măsură. Caracteristicile vitezei",
+            "descriere": "Viteza ca mărime fizică, definiția vitezei medii, unitățile de măsură (m/s, km/h) și caracteristicile vectoriale (direcție, sens)."
+          },
+          {
+            "titlu": "Mișcarea rectilinie și uniformă. Reprezentarea grafică a mișcării",
+            "descriere": "Definirea mișcării rectilinii și uniforme, legea de mișcare și reprezentarea grafică a coordonatei în funcție de timp."
+          },
+          {
+            "titlu": "Punerea în mișcare și oprirea unui corp. Accelerația medie",
+            "descriere": "Fenomenele de mișcare accelerată și decelerată (încetinită). Definirea accelerației medii și unitatea de măsură (m/s²)."
+          },
+          {
+            "titlu": "Mișcarea rectilinie uniform variată (descriere calitativă)",
+            "descriere": "Descrierea mișcării rectilinii uniform accelerate și decelerate, variația vitezei în timp și accelerația gravitațională."
+          },
+          {
+            "titlu": "Inerția, proprietate generală a corpurilor",
+            "descriere": "Definirea inerției ca proprietate a corpurilor de a-și menține starea de mișcare sau repaus și de a se opune schimbărilor, cu exemple din viața cotidiană."
+          },
+          {
+            "titlu": "Masa, lessonsmăsură directă a inerției. Unități de măsură",
+            "descriere": "Masa ca mărime fizică fundamentală, măsură directă a inerției, unitatea de măsură (kilogram) și multiplii acesteia."
+          },
+          {
+            "titlu": "Măsurarea directă a masei corpurilor; cântărirea",
+            "descriere": "Instrumente de măsură a masei (balanțe), procesul de cântărire, etalonarea și surse de erori."
+          },
+          {
+            "titlu": "Densitatea corpurilor, unitate de măsură",
+            "descriere": "Definirea densității ca raport masă/volum, unități de măsură (kg/m³, g/cm³) și metode de determinare experimentală a densității substanțelor."
+          },
+          {
+            "titlu": "Interacțiunea; efectele interacțiunii",
+            "descriere": "Definirea interacțiunii (prin contact direct sau la distanță) și a efectelor sale (dinamice - schimbarea stării de mișcare, și statice - deformarea corpurilor)."
+          },
+          {
+            "titlu": "Forța, măsură a interacțiunii",
+            "descriere": "Forța ca mărime fizică ce caracterizează interacțiunea, unitatea de măsură (Newton), caracteristicile (valoare numerică, direcție, sens, punct de aplicație) și tipurile de forțe (de contact, la distanță)."
+          },
+          {
+            "titlu": "Exemple de forțe (greutatea, forța de frecare, forța elastică). Unități de măsură",
+            "descriere": "Studiul detaliat al greutății, forței de frecare la alunecare și forței elastice (legea lui Hooke), cu unitățile de măsură corespunzătoare."
+          },
+          {
+            "titlu": "Măsurarea forțelor. Dinamometrul",
+            "descriere": "Principiul de funcționare și utilizarea dinamometrului pentru măsurarea forțelor, etalonarea și deformarea resortului."
+          },
+          {
+            "titlu": "Relația dintre masă și greutate",
+            "descriere": "Diferențierea dintre masă (mărime fundamentală a inerției) și greutate (forță de interacțiune cu Pământul), relația G=m·g și conceptul de accelerație gravitațională (g)."
+          },
+          {
+            "titlu": "Dependența accelerației gravitaționale de altitudine și de latitudine",
+            "descriere": "Variația valorii accelerației gravitaționale și, implicit, a greutății, în funcție de distanța față de centrul Pământului și de latitudine, din cauza formei Pământului."
+          }
+        ]
+      },
+      "capitolul_3": {
+        "titlu": "Fenomene termice",
+        "subcapitole": [
+          {
+            "titlu": "Stare termică. Contact termic. Echilibru termic",
+            "descriere": "Definirea stării termice și evaluarea ei subiectivă/obiectivă. Conceptul de contact termic și evoluția sistemelor spre echilibru termic prin răcire/încălzire."
+          },
+          {
+            "titlu": "Temperatura. Măsurarea temperaturii. Scări de temperatură",
+            "descriere": "Temperatura ca mărime fizică asociată stării termice. Instrumente de măsură (termometre). Scări de temperatură (Celsius, Kelvin, Fahrenheit) și relații de conversie."
+          },
+          {
+            "titlu": "Modificarea stării termice. Transmiterea căldurii. Încălzire, răcire",
+            "descriere": "Căldura ca energie transferată în procesele de încălzire/răcire. Transmiterea căldurii prin conductibilitate termică. Materiale conductoare și izolatoare termic."
+          },
+          {
+            "titlu": "Dilatare. Contracție",
+            "descriere": "Fenomenele de dilatare (creștere a volumului prin încălzire) și contracție (micșorare a volumului prin răcire) la corpuri solide, lichide și gazoase. Aplicații în tehnică (pirometru)."
+          },
+          {
+            "titlu": "Transformări de stare de agregare",
+            "descriere": "Cele patru stări de agregare ale materiei (solidă, lichidă, gazoasă, plasmă). Procesele de transformare de fază: topire, solidificare, vaporizare, condensare, sublimare, desublimare. Căldura sensibilă și latentă."
+          },
+          {
+            "titlu": "Anomalia termică a apei. Circuitul apei în natură",
+            "descriere": "Comportamentul specific al apei (densitatea maximă la 4°C). Importanța anomaliei termice a apei pentru viața acvatică și circuitul apei în natură (vaporizare, condensare, topire)."
+          }
+        ]
+      },
+      "capitolul_4": {
+        "titlu": "Fenomene electrice și magnetice",
+        "subcapitole": [
+          {
+            "titlu": "Magneți, interacțiuni între magneți, poli magnetici",
+            "descriere": "Proprietățile magneților (permanenți, temporari), polii magnetici (Nord, Sud) și interacțiunile dintre ei (atracție, respingere). Procesul de magnetizare."
+          },
+          {
+            "titlu": "Magnetismul terestru. Busola",
+            "descriere": "Câmpul magnetic terestru, liniile de câmp magnetic. Pământul ca un magnet uriaș. Funcționarea busolei și aplicații ale magnetismului în natură și medicină."
+          },
+          {
+            "titlu": "Structura atomică a substanței",
+            "descriere": "Divizibilitatea materiei. Atomul și structura sa (nucleu cu protoni, electroni), molecula, mișcarea termică a particulelor. Substanțe naturale și artificiale."
+          },
+          {
+            "titlu": "Fenomenul de electrizare (experimental). Sarcina electrică",
+            "descriere": "Procesele de electrizare (prin frecare, contact, influență). Sarcina electrică (pozitivă, negativă) și unitatea de măsură (Coulomb)."
+          },
+          {
+            "titlu": "Fulgerul. Curentul electric",
+            "descriere": "Fulgerul și trăsnetul ca descărcări electrice naturale. Curentul electric ca mișcare ordonată de sarcini electrice. Rolul paratrăsnetului în protecție."
+          },
+          {
+            "titlu": "Generatoare, consumatori, circuite electrice",
+            "descriere": "Elementele unui circuit electric: generatorul (baterie, acumulator), consumatorul (bec, aparat), întrerupătorul. Circuite închise și deschise. Tipuri de baterii."
+          },
+          {
+            "titlu": "Conductoare și izolatoare electrice",
+            "descriere": "Clasificarea materialelor în conductoare (metale, soluții de săruri) și izolatoare (lemn uscat, plastic). Conceptul de scurtcircuit și pericolul său."
+          },
+          {
+            "titlu": "Circuitul electric simplu. Elemente de circuit. Simboluri",
+            "descriere": "Reprezentarea schematică a circuitelor electrice folosind simboluri convenționale pentru generator, consumator, întrerupător, ampermetru, voltmetru. Sensul curentului electric."
+          },
+          {
+            "titlu": "Gruparea becurilor în serie și în paralel",
+            "descriere": "Studiul efectelor grupării becurilor în serie (intensitate luminoasă redusă, întrerupere totală la defect) și în paralel (intensitate constantă, funcționare independentă)."
+          },
+          {
+            "titlu": "Norme de protecție împotriva electrocutării",
+            "descriere": "Rolul siguranței electrice (fuzibilă) în protejarea circuitelor. Norme și sfaturi practice pentru prevenirea electrocutării din cauze naturale (fulger) și artificiale."
+          }
+        ]
+      },
+      "capitolul_5": {
+        "titlu": "Fenomene optice",
+        "subcapitole": [
+          {
+            "titlu": "Lumina: surse de lumină, corpuri transparente, translucide, opace",
+            "descriere": "Definirea luminii. Clasificarea surselor de lumină (naturale, artificiale, punctiforme). Interacțiunea luminii cu corpurile (transparente, translucide, opace)."
+          },
+          {
+            "titlu": "Propagarea rectilinie a luminii. Viteza luminii",
+            "descriere": "Principiul propagării rectilinii a luminii în medii omogene și izotrope. Fascicule de lumină (rază, paralel, divergent, convergent). Viteza luminii în vid și în medii, anul lumină."
+          },
+          {
+            "titlu": "Umbra",
+            "descriere": "Fenomenul de formare a umbrei și penumbrei, în funcție de tipul sursei de lumină (punctiformă sau nepunctiformă) și a corpului opac. Aplicații (ceasul solar)."
+          },
+          {
+            "titlu": "Producerea eclipselor",
+            "descriere": "Mecanismul astronomic al eclipselor de Soare și de Lună, explicat prin propagarea rectilinie a luminii și pozițiile relative ale Soarelui, Pământului și Lunii."
+          },
+          {
+            "titlu": "Devierea fasciculelor de lumină: reflexia și refracția",
+            "descriere": "Fenomenul de reflexie a luminii (legile reflexiei, imaginea virtuală în oglinda plană). Fenomenul de refracție a luminii (modificarea direcției la trecerea prin medii diferite). Fenomenul de reflexie totală."
+          }
+        ]
+      }
+    }
+  }
+}
