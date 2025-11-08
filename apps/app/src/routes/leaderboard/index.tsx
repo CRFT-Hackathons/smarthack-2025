@@ -11,28 +11,28 @@ export const Route = createFileRoute("/leaderboard/")({
 const mockPlayers: LeaderboardPlayer[] = [
   {
     id: "1",
-    name: "elpepe777",
-    score: 15420,
-    isCurrentPlayer: true,
-    avatarFallback: "EP",
-  },
-  {
-    id: "2",
     name: "DragonSlayer",
-    score: 14890,
+    score: 15420,
     avatarFallback: "DS",
   },
   {
-    id: "3",
+    id: "2",
     name: "MathWizard",
-    score: 13750,
+    score: 14890,
     avatarFallback: "MW",
   },
   {
-    id: "4",
+    id: "3",
     name: "CodeMaster",
-    score: 12980,
+    score: 13750,
     avatarFallback: "CM",
+  },
+  {
+    id: "4",
+    name: "elpepe777",
+    score: 12980,
+    isCurrentPlayer: true,
+    avatarFallback: "EP",
   },
   {
     id: "5",
@@ -117,7 +117,7 @@ function LeaderboardPage() {
         maxPlayers={15}
         showRank={true}
         showAvatar={true}
-        currentPlayerId="1"
+        currentPlayerId="4"
         title=""
       />
 
