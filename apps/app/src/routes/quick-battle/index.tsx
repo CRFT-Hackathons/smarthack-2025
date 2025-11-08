@@ -292,25 +292,28 @@ function BattleQuizPage() {
       {/* Randarea stării curente a jocului */}
       {renderGameContent()}
 
-      {/* --- Jurnalul Bătăliei --- */}
+       {/* --- Jurnalul Bătăliei --- */}
       {gameStatus !== "idle" && (
-        <Card className="mt-8">
-          <CardHeader>
-            <CardTitle>Jurnalul Bătăliei</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ScrollArea className="h-40 w-full border-b-4 border-r-4 border-black p-4 bg-white">
-              <div className="flex flex-col-reverse">
-                {battleLog.map((log, index) => (
-                  <p key={index} className="pb-2 mb-2 border-b border-gray-400">
-                    {log}
-                  </p>
-                ))}
-              </div>
-            </ScrollArea>
-          </CardContent>
-        </Card>
-      )}
+        <div className="mt-6">
+         <Card className="gap-1!">
+           <CardHeader className="pb-4">
+             <CardTitle>Jurnalul Bătăliei</CardTitle>
+           </CardHeader>
+           <CardContent className="pt-0">
+             <ScrollArea className="h-40 w-full">
+               <div className="flex flex-col-reverse">
+                 {battleLog.map((log, index) => (
+                   <p key={index} className="pb-2 mb-2 border-b border-border text-sm">
+                     {log}
+                   </p>
+                 ))}
+               </div>
+             </ScrollArea>
+           </CardContent>
+         </Card>
+        </div>
+      
+       )}
     </div>
   );
 }
