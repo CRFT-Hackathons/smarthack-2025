@@ -450,13 +450,14 @@
 
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { useGenerateCurriculum, useGenerateLesson } from "./api/helper/gemini";
+import { useGenerateCurriculum, useGenerateLesson, usePersonalizeLesson } from "./api/helper/gemini";
 import React from "react";
 
 export const Route = createFileRoute("/test-curriculum")({
   component: TestCurriculumPage,
 });
-// --- Definirea Tipurilor (Aceleași ca înainte) ---
+// --- Definirea Tipurilor ---
+
 type CurriculumItem = {
   title: string;
   description: string;
@@ -471,12 +472,10 @@ interface CurriculumSuccessResponse {
   fileUri: string;
   fileMimeType: string;
 }
-
 interface CurriculumErrorResponse {
   success: false;
   error: string;
 }
-
 type CurriculumApiResponse =
   | CurriculumSuccessResponse
   | CurriculumErrorResponse;
@@ -488,26 +487,65 @@ interface LessonSuccessResponse {
     image: string | null;
   };
 }
-
 interface LessonErrorResponse {
   success: false;
   error: string;
 }
-
 type LessonApiResponse = LessonSuccessResponse | LessonErrorResponse;
-// ----------------------------------------------------
 
-// Componenta principală a paginii
+// --- NOILE TIPURI PENTRU PERSONALIZARE ---
+interface PersonalizeSuccessResponse {
+  success: true;
+  newLessonText: string;
+}
+interface PersonalizeErrorResponse {
+  success: false;
+  error: string;
+}
+type PersonalizeApiResponse =
+  | PersonalizeSuccessResponse
+  | PersonalizeErrorResponse;
+
+// --- Stiluri Ajutătoare ---
+const sectionStyle: React.CSSProperties = {
+  marginBottom: "2rem",
+  border: "1px solid #ddd",
+  padding: "1.5rem",
+  borderRadius: "8px",
+};
+
+const preStyle = (success: boolean): React.CSSProperties => ({
+  background: "#f4f4f4",
+  padding: "1rem",
+  borderRadius: "8px",
+  whiteSpace: "pre-wrap",
+  border: success ? "2px solid green" : "2px solid red",
+  marginTop: "1rem",
+});
+
+const buttonStyle: React.CSSProperties = {
+  padding: "0.5rem 1rem",
+  fontSize: "1rem",
+  cursor: "pointer",
+};
+
+// --- Componenta Principală ---
 function TestCurriculumPage() {
   // Hook-urile pentru mutații
   const curriculumMutation = useGenerateCurriculum();
-  const lessonMutation = useGenerateLesson(); // <-- Noul hook
+  const lessonMutation = useGenerateLesson();
+  const personalizeMutation = usePersonalizeLesson(); 
 
   // Stocăm răspunsurile de la server
   const [curriculumApiResponse, setCurriculumApiResponse] =
     useState<CurriculumApiResponse | null>(null);
   const [lessonApiResponse, setLessonApiResponse] =
-    useState<LessonApiResponse | null>(null); // <-- Noul state
+    useState<LessonApiResponse | null>(null);
+
+  // --- STATE NOU PENTRU PERSONALIZARE ---
+  const [personalizeApiResponse, setPersonalizeApiResponse] =
+    useState<PersonalizeApiResponse | null>(null);
+  const [stylePrompt, setStylePrompt] = useState(""); // Inputul pentru stil
 
   /**
    * Handler pentru trimiterea formularului de generare curriculum
@@ -516,8 +554,11 @@ function TestCurriculumPage() {
     e: React.FormEvent<HTMLFormElement>
   ) => {
     e.preventDefault();
-    setCurriculumApiResponse(null); // Resetează răspunsul anterior
-    setLessonApiResponse(null); // Resetează și răspunsul lecției
+    // Resetează toate stările
+    setCurriculumApiResponse(null);
+    setLessonApiResponse(null);
+    setPersonalizeApiResponse(null); // <-- Resetează și personalizarea
+    setStylePrompt("");
 
     const formData = new FormData(e.currentTarget);
 
@@ -537,35 +578,31 @@ function TestCurriculumPage() {
   };
 
   /**
-   * Handler pentru generarea unei lecții pentru prima intrare din curriculum
+   * Handler pentru generarea unei lecții
    */
   const handleGenerateFirstLesson = () => {
-    setLessonApiResponse(null); // Resetează răspunsul anterior al lecției
+    // Resetează stările următoare
+    setLessonApiResponse(null);
+    setPersonalizeApiResponse(null); // <-- Resetează și personalizarea
+    setStylePrompt("");
 
-    // Verifică dacă avem un curriculum generat cu succes
     if (
       !curriculumApiResponse ||
       !curriculumApiResponse.success ||
-      !curriculumApiResponse.curriculum ||
       curriculumApiResponse.curriculum.length === 0
     ) {
       alert("Te rog generează mai întâi programa școlară.");
       return;
     }
 
-    // Extrage prima lecție și detaliile fișierului
     const firstLesson = curriculumApiResponse.curriculum[0];
-    const fileUri = curriculumApiResponse.fileUri;
-    const fileMimeType = curriculumApiResponse.fileMimeType;
+    const { fileUri, fileMimeType } = curriculumApiResponse;
 
     if (!fileUri || !fileMimeType) {
-      alert(
-        "URI-ul sau tipul MIME al fișierului lipsesc din răspunsul programei."
-      );
+      alert("URI-ul sau tipul MIME lipsesc din răspunsul programei.");
       return;
     }
 
-    // Apelează mutația pentru generarea lecției
     lessonMutation.mutate(
       {
         title: firstLesson.title,
@@ -589,24 +626,55 @@ function TestCurriculumPage() {
     );
   };
 
+  /**
+   * --- NOUL HANDLER ---
+   * Handler pentru personalizarea lecției
+   */
+  const handlePersonalizeSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setPersonalizeApiResponse(null); // Resetează răspunsul anterior
+
+    if (!lessonApiResponse?.success) {
+      alert("Trebuie să generezi o lecție înainte de a o personaliza.");
+      return;
+    }
+    if (!stylePrompt.trim()) {
+      alert("Te rog introdu un stil de personalizare.");
+      return;
+    }
+
+    const currentLessonText = lessonApiResponse.lesson.text;
+
+    personalizeMutation.mutate(
+      {
+        lessonContent: currentLessonText,
+        stylePrompt: stylePrompt,
+      },
+      {
+        onSuccess: (data) => {
+          setPersonalizeApiResponse(data);
+        },
+        onError: (error) => {
+          setPersonalizeApiResponse({
+            success: false,
+            error: error.message || "Eroare la personalizare.",
+          });
+        },
+      }
+    );
+  };
+
+  // --- JSX ---
   return (
     <div style={{ padding: "2rem", fontFamily: "sans-serif", lineHeight: 1.6 }}>
-      <h2>📚 Testare Generator Programă și Lecții</h2>
+      <h2>📚 Testare Pipeline Complet</h2>
       <p>
-        Încarcă un fișier PDF sau TXT pentru a genera programa și arborele de
-        competențe, apoi poți genera o lecție pentru prima intrare din programă.
+        Urmează pașii: 1. Generează programa, 2. Generează o lecție, 3.
+        Personalizează lecția.
       </p>
 
-      {/* --- Formular pentru Generare Curriculum --- */}
-      <form
-        onSubmit={handleGenerateCurriculumSubmit}
-        style={{
-          marginBottom: "2rem",
-          border: "1px solid #ddd",
-          padding: "1.5rem",
-          borderRadius: "8px",
-        }}
-      >
+      {/* --- PASUL 1: GENERARE CURRICULUM --- */}
+      <form onSubmit={handleGenerateCurriculumSubmit} style={sectionStyle}>
         <h3>1. Generează Programă</h3>
         <div style={{ marginBottom: "1rem" }}>
           <label htmlFor="manualFile">Fișier Manual:</label>
@@ -619,131 +687,156 @@ function TestCurriculumPage() {
             style={{ marginLeft: "0.5rem" }}
           />
         </div>
-
         <button
           type="submit"
           disabled={curriculumMutation.isPending}
-          style={{
-            padding: "0.5rem 1rem",
-            fontSize: "1rem",
-            cursor: "pointer",
-          }}
+          style={buttonStyle}
         >
           {curriculumMutation.isPending
-            ? "Se generează programa..."
+            ? "Se generează..."
             : "Generează Programă"}
         </button>
       </form>
 
-      {/* --- Secțiunea de Rezultate Curriculum --- */}
-      <div style={{ marginTop: "2rem" }}>
-        <h3>Răspuns Generare Programă:</h3>
-
-        {curriculumMutation.isPending && <p>Se încarcă, te rog așteaptă...</p>}
-
-        {curriculumApiResponse && (
-          <pre
-            style={{
-              background: "#f4f4f4",
-              padding: "1rem",
-              borderRadius: "8px",
-              whiteSpace: "pre-wrap",
-              border: curriculumApiResponse.success
-                ? "2px solid green"
-                : "2px solid red",
-            }}
-          >
+      {/* --- Răspuns Curriculum --- */}
+      {curriculumApiResponse && (
+        <div style={{ marginTop: "1rem" }}>
+          <h3>Răspuns Pasul 1:</h3>
+          <pre style={preStyle(curriculumApiResponse.success)}>
             {JSON.stringify(curriculumApiResponse, null, 2)}
           </pre>
+        </div>
+      )}
+
+      {/* --- PASUL 2: GENERARE LECȚIE --- */}
+      {curriculumApiResponse?.success &&
+        curriculumApiResponse.curriculum.length > 0 && (
+          <div style={sectionStyle}>
+            <h3>2. Generează o Lecție</h3>
+            <p>
+              Vom genera lecția pentru:{" "}
+              <strong>"{curriculumApiResponse.curriculum[0].title}"</strong>
+            </p>
+            <button
+              onClick={handleGenerateFirstLesson}
+              disabled={lessonMutation.isPending}
+              style={{ ...buttonStyle, background: "darkblue", color: "white" }}
+            >
+              {lessonMutation.isPending
+                ? "Se generează..."
+                : "Generează Prima Lecție"}
+            </button>
+          </div>
         )}
 
-        {/* --- Buton pentru Generare Lecție (vizibil doar după succes curriculum) --- */}
-        {curriculumApiResponse?.success &&
-          curriculumApiResponse.curriculum.length > 0 && (
+      {/* --- Răspuns Lecție --- */}
+      {lessonApiResponse && (
+        <div style={{ marginTop: "1rem" }}>
+          <h3>Răspuns Pasul 2 (Lecția Originală):</h3>
+          <pre style={preStyle(lessonApiResponse.success)}>
+            {JSON.stringify(lessonApiResponse, null, 2)}
+          </pre>
+
+          {/* Afișarea lecției originale */}
+          {lessonApiResponse.success && (
             <div
               style={{
-                marginTop: "1.5rem",
-                border: "1px solid #ccc",
-                padding: "1.5rem",
+                marginTop: "1rem",
+                border: "1px solid #007bff",
+                padding: "1rem",
                 borderRadius: "8px",
               }}
             >
-              <h3>2. Generează o Lecție</h3>
-              <p>
-                Poți genera o lecție pentru prima intrare din programa generată:{" "}
-                <strong>"{curriculumApiResponse.curriculum[0].title}"</strong>
-              </p>
-              <button
-                onClick={handleGenerateFirstLesson}
-                disabled={lessonMutation.isPending}
-                style={{
-                  padding: "0.5rem 1rem",
-                  fontSize: "1rem",
-                  cursor: "pointer",
-                  background: "darkblue",
-                  color: "white",
-                }}
-              >
-                {lessonMutation.isPending
-                  ? "Se generează lecția..."
-                  : "Generează Prima Lecție"}
-              </button>
+              <h4>Lecția Generată (Originală):</h4>
+              {lessonApiResponse.lesson.image && (
+                <img
+                  src={lessonApiResponse.lesson.image}
+                  alt="Ilustrație lecție"
+                  style={{
+                    maxWidth: "300px",
+                    height: "auto",
+                    display: "block",
+                    marginBottom: "1rem",
+                  }}
+                />
+              )}
+              <pre style={{ whiteSpace: "pre-wrap", fontFamily: "sans-serif" }}>
+                {lessonApiResponse.lesson.text}
+              </pre>
             </div>
           )}
-      </div>
+        </div>
+      )}
 
-      {/* --- Secțiunea de Rezultate Lecție --- */}
-      <div style={{ marginTop: "2rem" }}>
-        <h3>Răspuns Generare Lecție:</h3>
-        {lessonMutation.isPending && (
-          <p>Se generează lecția, te rog așteaptă...</p>
-        )}
+      {/* --- PASUL 3: PERSONALIZARE LECȚIE (NOU) --- */}
+      {lessonApiResponse?.success && (
+        <div style={sectionStyle}>
+          <h3>3. Personalizează Lecția</h3>
+          <p>Rescrie lecția generată mai sus cu un stil nou.</p>
+          <form onSubmit={handlePersonalizeSubmit}>
+            <label
+              htmlFor="stylePrompt"
+              style={{ display: "block", marginBottom: "0.5rem" }}
+            >
+              Stil dorit:
+            </label>
+            <input
+              id="stylePrompt"
+              type="text"
+              value={stylePrompt}
+              onChange={(e) => setStylePrompt(e.target.value)}
+              placeholder="Ex: 'simplifică pentru un copil de 10 ani', 'adaugă exemple cu animale'"
+              style={{ width: "400px", padding: "0.5rem" }}
+            />
+            <button
+              type="submit"
+              disabled={personalizeMutation.isPending}
+              style={{
+                ...buttonStyle,
+                marginLeft: "0.5rem",
+                background: "green",
+                color: "white",
+              }}
+            >
+              {personalizeMutation.isPending
+                ? "Se personalizează..."
+                : "Personalizează"}
+            </button>
+          </form>
+        </div>
+      )}
 
-        {lessonApiResponse && (
-          <pre
-            style={{
-              background: "#f4f4f4",
-              padding: "1rem",
-              borderRadius: "8px",
-              whiteSpace: "pre-wrap",
-              border: lessonApiResponse.success
-                ? "2px solid green"
-                : "2px solid red",
-            }}
-          >
-            {JSON.stringify(lessonApiResponse, null, 2)}
-          </pre>
-        )}
+      {/* --- Răspuns Personalizare (NOU) --- */}
+      {personalizeApiResponse && (
+        <div style={{ marginTop: "1rem" }}>
+          <h3>Răspuns Pasul 3 (Personalizare):</h3>
 
-        {/* Afișarea lecției detaliate, inclusiv imaginea */}
-        {lessonApiResponse?.success && (
-          <div
-            style={{
-              marginTop: "1rem",
-              border: "1px solid #007bff",
-              padding: "1rem",
-              borderRadius: "8px",
-            }}
-          >
-            <h4>Lecția Generată:</h4>
-            {lessonApiResponse.lesson.image && (
-              <img
-                src={lessonApiResponse.lesson.image}
-                alt="Ilustrație lecție"
-                style={{
-                  maxWidth: "300px",
-                  height: "auto",
-                  display: "block",
-                  marginBottom: "1rem",
-                }}
-              />
-            )}
-            <pre style={{ whiteSpace: "pre-wrap", fontFamily: "sans-serif" }}>
-              {lessonApiResponse.lesson.text}
+          {/* Afișarea textului personalizat */}
+          {personalizeApiResponse.success && (
+            <div
+              style={{
+                marginTop: "1rem",
+                border: "1px solid green",
+                padding: "1rem",
+                borderRadius: "8px",
+                background: "#e6ffed",
+              }}
+            >
+              <h4>Textul Personalizat:</h4>
+              <pre style={{ whiteSpace: "pre-wrap", fontFamily: "sans-serif" }}>
+                {personalizeApiResponse.newLessonText}
+              </pre>
+            </div>
+          )}
+
+          {/* Afișarea erorii, dacă există */}
+          {!personalizeApiResponse.success && (
+            <pre style={preStyle(false)}>
+              {JSON.stringify(personalizeApiResponse, null, 2)}
             </pre>
-          </div>
-        )}
-      </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }
