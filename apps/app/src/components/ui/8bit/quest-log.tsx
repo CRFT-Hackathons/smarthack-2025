@@ -81,7 +81,7 @@ function QuestItem({ quest }: { quest: Quest }) {
 
               <Badge
                 variant={getStatusBadgeVariant(quest.status)}
-                className="text-[9px]"
+                className="text-[14px]"
               >
                 {quest.status.toUpperCase()}
               </Badge>

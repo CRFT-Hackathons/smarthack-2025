@@ -160,33 +160,30 @@ export default function PlayerProfileCard({
         )}
 
         {/* Custom Stats */}
-        {customStats.length > 0 && (
-          <div className="space-y-2">
-            {customStats.map((stat, index) => {
-              const percentage = stat.max
-                ? Math.round((stat.value / stat.max) * 100)
-                : 0;
+        {customStats.length > 0 &&
+          customStats.map((stat, index) => {
+            const percentage = stat.max
+              ? Math.round((stat.value / stat.max) * 100)
+              : 0;
 
-              return (
-                <div key={index} className="space-y-1">
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium">{stat.label}</span>
-                    <span className="text-[9px] sm:text-xs text-muted-foreground retro">
-                      {stat.value}
-                      {stat.max ? `/${stat.max}` : ""}
-                    </span>
-                  </div>
-                  <Progress
-                    value={percentage}
-                    variant={stat.variant || "retro"}
-                    progressBg={stat.color || "bg-primary"}
-                    className="h-2"
-                  />
+            return (
+              <div key={`${stat.label}-${index}`} className="space-y-1">
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-medium">{stat.label}</span>
+                  <span className="text-[9px] sm:text-xs text-muted-foreground retro">
+                    {stat.value}
+                    {stat.max ? `/${stat.max}` : ""}
+                  </span>
                 </div>
-              );
-            })}
-          </div>
-        )}
+                <Progress
+                  value={percentage}
+                  variant={stat.variant || "retro"}
+                  progressBg={stat.color || "bg-primary"}
+                  className="h-2"
+                />
+              </div>
+            );
+          })}
       </CardContent>
     </Card>
   );

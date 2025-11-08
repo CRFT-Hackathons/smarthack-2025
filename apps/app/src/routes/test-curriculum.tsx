@@ -450,7 +450,11 @@
 
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { useGenerateCurriculum, useGenerateLesson, usePersonalizeLesson } from "./api/helper/gemini";
+import {
+  useGenerateCurriculum,
+  useGenerateLesson,
+  usePersonalizeLesson,
+} from "./api/helper/gemini";
 import React from "react";
 
 export const Route = createFileRoute("/test-curriculum")({
@@ -534,7 +538,7 @@ function TestCurriculumPage() {
   // Hook-urile pentru mutații
   const curriculumMutation = useGenerateCurriculum();
   const lessonMutation = useGenerateLesson();
-  const personalizeMutation = usePersonalizeLesson(); 
+  const personalizeMutation = usePersonalizeLesson();
 
   // Stocăm răspunsurile de la server
   const [curriculumApiResponse, setCurriculumApiResponse] =
