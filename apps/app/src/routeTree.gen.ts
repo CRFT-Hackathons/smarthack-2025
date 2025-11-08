@@ -94,6 +94,7 @@ export interface FileRoutesByFullPath {
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
+  '/profile': typeof ProfileRoute
   '/quiz-battle': typeof QuizBattleRoute
   '/skill-tree': typeof SkillTreeRoute
   '/test-curriculum': typeof TestCurriculumRoute
@@ -109,6 +110,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/(auth)': typeof authLayoutRouteWithChildren
   '/(dashboard)': typeof dashboardLayoutRouteWithChildren
+  '/profile': typeof ProfileRoute
   '/quiz-battle': typeof QuizBattleRoute
   '/skill-tree': typeof SkillTreeRoute
   '/test-curriculum': typeof TestCurriculumRoute
@@ -123,6 +125,7 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/profile'
     | '/quiz-battle'
     | '/skill-tree'
     | '/test-curriculum'
@@ -135,6 +138,7 @@ export interface FileRouteTypes {
     | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/profile'
     | '/quiz-battle'
     | '/skill-tree'
     | '/test-curriculum'
@@ -149,6 +153,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/(auth)'
     | '/(dashboard)'
+    | '/profile'
     | '/quiz-battle'
     | '/skill-tree'
     | '/test-curriculum'
@@ -164,6 +169,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   authLayoutRoute: typeof authLayoutRouteWithChildren
   dashboardLayoutRoute: typeof dashboardLayoutRouteWithChildren
+  ProfileRoute: typeof ProfileRoute
   QuizBattleRoute: typeof QuizBattleRoute
   SkillTreeRoute: typeof SkillTreeRoute
   TestCurriculumRoute: typeof TestCurriculumRoute
@@ -202,6 +208,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SkillTreeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
     '/quiz-battle': {
       id: '/quiz-battle'
       path: '/quiz-battle'
@@ -292,6 +303,7 @@ const dashboardLayoutRouteWithChildren = dashboardLayoutRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   authLayoutRoute: authLayoutRouteWithChildren,
   dashboardLayoutRoute: dashboardLayoutRouteWithChildren,
+  ProfileRoute: ProfileRoute,
   QuizBattleRoute: QuizBattleRoute,
   SkillTreeRoute: SkillTreeRoute,
   TestCurriculumRoute: TestCurriculumRoute,
