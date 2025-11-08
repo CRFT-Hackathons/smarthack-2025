@@ -11,7 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as UiRouteImport } from './routes/ui'
 import { Route as TestCurriculumRouteImport } from './routes/test-curriculum'
-import { Route as FormsRouteImport } from './routes/forms'
+import { Route as SkillTreeRouteImport } from './routes/skill-tree'
 import { Route as dashboardLayoutRouteImport } from './routes/(dashboard)/layout'
 import { Route as authLayoutRouteImport } from './routes/(auth)/layout'
 import { Route as dashboardIndexRouteImport } from './routes/(dashboard)/index'
@@ -30,9 +30,9 @@ const TestCurriculumRoute = TestCurriculumRouteImport.update({
   path: '/test-curriculum',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FormsRoute = FormsRouteImport.update({
-  id: '/forms',
-  path: '/forms',
+const SkillTreeRoute = SkillTreeRouteImport.update({
+  id: '/skill-tree',
+  path: '/skill-tree',
   getParentRoute: () => rootRouteImport,
 } as any)
 const dashboardLayoutRoute = dashboardLayoutRouteImport.update({
@@ -70,7 +70,7 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/forms': typeof FormsRoute
+  '/skill-tree': typeof SkillTreeRoute
   '/test-curriculum': typeof TestCurriculumRoute
   '/ui': typeof UiRoute
   '/forgot-password': typeof authForgotPasswordRoute
@@ -80,7 +80,7 @@ export interface FileRoutesByFullPath {
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
-  '/forms': typeof FormsRoute
+  '/skill-tree': typeof SkillTreeRoute
   '/test-curriculum': typeof TestCurriculumRoute
   '/ui': typeof UiRoute
   '/forgot-password': typeof authForgotPasswordRoute
@@ -93,7 +93,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/(auth)': typeof authLayoutRouteWithChildren
   '/(dashboard)': typeof dashboardLayoutRouteWithChildren
-  '/forms': typeof FormsRoute
+  '/skill-tree': typeof SkillTreeRoute
   '/test-curriculum': typeof TestCurriculumRoute
   '/ui': typeof UiRoute
   '/(auth)/forgot-password': typeof authForgotPasswordRoute
@@ -105,7 +105,7 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/forms'
+    | '/skill-tree'
     | '/test-curriculum'
     | '/ui'
     | '/forgot-password'
@@ -115,7 +115,7 @@ export interface FileRouteTypes {
     | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/forms'
+    | '/skill-tree'
     | '/test-curriculum'
     | '/ui'
     | '/forgot-password'
@@ -127,7 +127,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/(auth)'
     | '/(dashboard)'
-    | '/forms'
+    | '/skill-tree'
     | '/test-curriculum'
     | '/ui'
     | '/(auth)/forgot-password'
@@ -140,7 +140,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   authLayoutRoute: typeof authLayoutRouteWithChildren
   dashboardLayoutRoute: typeof dashboardLayoutRouteWithChildren
-  FormsRoute: typeof FormsRoute
+  SkillTreeRoute: typeof SkillTreeRoute
   TestCurriculumRoute: typeof TestCurriculumRoute
   UiRoute: typeof UiRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
@@ -162,11 +162,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TestCurriculumRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/forms': {
-      id: '/forms'
-      path: '/forms'
-      fullPath: '/forms'
-      preLoaderRoute: typeof FormsRouteImport
+    '/skill-tree': {
+      id: '/skill-tree'
+      path: '/skill-tree'
+      fullPath: '/skill-tree'
+      preLoaderRoute: typeof SkillTreeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(dashboard)': {
@@ -252,7 +252,7 @@ const dashboardLayoutRouteWithChildren = dashboardLayoutRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   authLayoutRoute: authLayoutRouteWithChildren,
   dashboardLayoutRoute: dashboardLayoutRouteWithChildren,
-  FormsRoute: FormsRoute,
+  SkillTreeRoute: SkillTreeRoute,
   TestCurriculumRoute: TestCurriculumRoute,
   UiRoute: UiRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,

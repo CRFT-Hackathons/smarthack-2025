@@ -20,7 +20,7 @@ export default defineConfig(async (cfg) => {
   }
 
   return {
-    server: { port: 8080 },
+    server: { port: 8081 },
     plugins: [
       devtools({
         eventBusConfig: { debug: false },

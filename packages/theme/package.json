@@ -14,6 +14,7 @@
     },
     "./css": "./src/index.css",
     "./tailwind": "./src/tailwind.css",
+    "./8bit": "./src/8bit-tailwind.css",
     "./types/icons": "./src/react.d.ts"
   },
   "scripts": {
