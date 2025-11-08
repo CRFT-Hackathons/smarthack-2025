@@ -37,8 +37,10 @@ export const sdk = betterAuth<BetterAuthOptions>({
   },
 
   trustedOrigins: [
+    "https://studio.project.localhost",
     "https://app.project.localhost",
     "http://localhost:8080",
+    "http://localhost:8081",
     "http://localhost",
   ],
 });
