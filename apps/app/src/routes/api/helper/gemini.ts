@@ -100,6 +100,17 @@
 // **Pasul 2 (Generare Lecție)**
 // `Client (Click pe lecție)` ➡️ `POST /api/generateLesson (cu **fileUri**)` ➡️ `Server (Folosește fileUri, Generează Lecție)` ➡️ `Client (Primește JSON-ul lecției și îl afișează)`
 
+// ### generateCurriculum -> recieves a Blob pdf,
+//                        -> returns {curriculum, skillTree, fileUri, fileMimeType}
+
+// ### generateLesson -> receives a title, description, fileUri, fileMimeType
+//                     -> return lesson
+// ### pesonalizedLessonEndpoint -> receives lessonContent, stylePrompt
+// -> returns newLessonText
+
+// ### generatePracticeQuiz -> receives a list of lessonTexts, and a number of questions, and a difficulty level out of 10
+//                         -> returns a list of `number of questions` of different questions of the following type {"question", "possibleAnswers":["answe1","answe2","answer3"], "correctAnswer": "answer1"}
+
 import {
   queryOptions,
   useMutation,
@@ -439,5 +450,156 @@ export function useGenerateLesson() {
     mutationFn: (
       payload: LessonPayload // Folosește tipul
     ) => generateLessonEndpoint({ data: payload }),
+  });
+}
+
+const personalizePayloadSchema = v.object({
+  lessonContent: v.pipe(
+    v.string(),
+    v.minLength(1, "Textul lecției nu poate fi gol.")
+  ),
+  stylePrompt: v.pipe(
+    v.string(),
+    v.minLength(1, "Stilul de personalizare nu poate fi gol.")
+  ),
+});
+
+type PersonalizePayload = v.InferOutput<typeof personalizePayloadSchema>;
+
+/// {lessonContent:string, stylePrompt:string}
+export const personalizeLessonEndpoint = createServerFn({
+  method: "POST",
+})
+  .inputValidator(personalizePayloadSchema)
+  .handler(async ({ data }) => {
+    try {
+      // 'data' este acum obiectul JSON validat (data.lessonContent, data.stylePrompt)
+
+      // Construim prompt-ul pentru rescriere
+      const prompt = `
+        Ești un asistent de personalizare a lecțiilor. Sarcina ta este să rescrii un text de lecție dat pentru a se potrivi unui stil specific cerut de utilizator.
+        Păstrează limba română.
+
+        --- STILUL DORIT ---
+        ${data.stylePrompt}
+
+        --- LECȚIA ORIGINALĂ (de rescris) ---
+        ${data.lessonContent}
+
+        --- LECȚIA RESCRISĂ (returnează doar textul rescris și adaptat stilului) ---
+      `;
+
+      // Apelăm API-ul Gemini doar pentru generare de text
+      const textResponse = await ai.models.generateContent({
+        model: "gemini-2.5-flash", // Flash este perfect pentru rescrieri rapide
+        contents: prompt,
+      });
+      const newLessonText = textResponse.text;
+
+      return { success: true, newLessonText: newLessonText };
+    } catch (e: any) {
+      console.error(e);
+      return { success: false, error: e.message };
+    }
+  });
+
+// Hook-ul pentru client (pe care îl vom folosi în pagina de test)
+export function usePersonalizeLesson() {
+  return useMutation({
+    mutationFn: (payload: PersonalizePayload) =>
+      personalizeLessonEndpoint({ data: payload }),
+  });
+}
+
+const quizPayloadSchema = v.object({
+  lessonTexts: v.array(
+    v.pipe(v.string(), v.minLength(1, "Textul lecției nu poate fi gol."))
+  ),
+  numberOfQuestions: v.pipe(
+    v.number(),
+    v.integer(),
+    v.minValue(1, "Trebuie să fie cel puțin o întrebare.")
+  ),
+  difficulty: v.pipe(
+    v.number(),
+    v.integer(),
+    v.minValue(1, "Dificultatea minimă este 1."),
+    v.maxValue(10, "Dificultatea maximă este 10.")
+  ),
+});
+
+// Extrage tipul TypeScript din schema valibot
+type QuizPayload = v.InferOutput<typeof quizPayloadSchema>;
+
+export const generateQuizEndpoint = createServerFn({
+  method: "POST",
+  // Folosim 'input' pentru a valida și a evita eroarea "Body already read"
+})
+  .inputValidator(quizPayloadSchema)
+  .handler(async ({ data }) => {
+    try {
+      // 'data' este acum obiectul JSON validat
+      console.log("Started generating quiz");
+      // Combină toate textele lecțiilor într-un singur string pentru context
+      const combinedContent = data.lessonTexts.join(
+        "\n\n--- SFÂRȘITUL LECȚIEI ---\n\n"
+      );
+
+      // Construim prompt-ul pentru generarea quiz-ului
+      const prompt = `
+        Ești un asistent specializat în crearea de teste grilă în limba română.
+        Sarcina ta este să generezi un test bazat EXCLUSIV pe următorul conținut al lecțiilor.
+
+        CERINȚE SPECIFICE:
+        1.  Limbă: Exclusiv în limba română.
+        2.  Număr de întrebări: Exact ${data.numberOfQuestions}.
+        3.  Dificultate: ${data.difficulty} (pe o scară de la 1 la 10, unde 10 este foarte dificil).
+        4.  Răspunsuri: Generează 3 sau 4 răspunsuri posibile pentru fiecare întrebare.
+        5.  Corectitudine: Asigură-te că 'correctAnswer' este EXACT identic cu unul dintre id-urile din 'possibleAnswers'.
+
+        FORMAT DE IEȘIRE OBLIGATORIU:
+        Returnează NUMAI un array JSON. Fiecare obiect din array trebuie să aibă următorul format EXACT:
+        {
+          "question": "Textul întrebării tale...",
+          "possibleAnswers": [{id:1,text:"Răspuns A"}, {id:2,text:"Răspuns B"}, {id:3,text:"Răspuns C"}],
+          "correctAnswer": 1
+        }
+
+        --- CONȚINUTUL LECȚIILOR PENTRU QUIZ ---
+        ${combinedContent}
+      `;
+
+      // Apelăm API-ul Gemini
+      const response = await ai.models.generateContent({
+        model: "gemini-2.5-flash",
+        contents: prompt,
+        config: {
+          responseMimeType: "application/json", // Cerem JSON direct
+        },
+      });
+      console.log("Quiz ended generating");
+
+      // Validare suplimentară a răspunsului (opțional, dar recomandat)
+      const quizArray = JSON.parse(response.text as string);
+      if (!Array.isArray(quizArray)) {
+        throw new Error("API-ul nu a returnat un array JSON.");
+      }
+
+      return { success: true, quiz: quizArray };
+    } catch (e: any) {
+      console.error(e);
+      // Printează răspunsul brut dacă parsarea JSON eșuează
+      if (e instanceof SyntaxError) {
+        console.error("Răspuns brut de la AI:", e.message);
+      }
+      return { success: false, error: e.message };
+    }
+  });
+
+// Hook-ul pentru client
+export function useGenerateQuiz() {
+  return useMutation({
+    mutationFn: (payload: QuizPayload) =>
+      generateQuizEndpoint({ data: payload }),
   });
 }

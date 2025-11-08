@@ -42,12 +42,12 @@ function RootDocument(props: Readonly<{ children: React.ReactNode }>) {
       <head>
         <HeadContent />
       </head>
-      <body className="antialiased grid min-h-svh max-w-dvw grid-rows-[1fr_auto]">
+      <body className="retro antialiased grid min-h-svh max-w-dvw grid-rows-[1fr_auto]">
         {/*<Toast.Provider>*/}
         {props.children}
 
         <footer className="mx-auto text-muted-foreground">
-          <small>© 2025 app.project. All rights reserved.</small>
+          <small>© 2025 crft. All rights reserved.</small>
         </footer>
         {/*</Toast.Provider>*/}
 

@@ -1,11 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
+@import url("https://db.onlinewebfonts.com/c/320cca572227f02a57aa55f479564218?family=Minecraft");
 
 .retro {
-  font-family:
-    "Press Start 2P",
-    system-ui,
-    -apple-system,
-    sans-serif;
-  line-height: 1.5;
-  letter-spacing: 0.5px;
+  font-family: "Minecraft";
 }

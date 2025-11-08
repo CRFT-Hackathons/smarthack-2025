@@ -78,7 +78,9 @@ const getSystemTheme = createIsomorphicFn()
   .server((): Resolved => "light")
   .client(
     (): Resolved =>
-      window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
+      window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light"
   );
 
 const updateThemeClass = createClientOnlyFn((themeMode: Mode) => {
@@ -108,7 +110,9 @@ const setupPreferredListener = createClientOnlyFn(() => {
 
 const getNextTheme = createClientOnlyFn((current: Mode) => {
   const themes: Mode[] =
-    getSystemTheme() === "dark" ? ["auto", "light", "dark"] : ["auto", "dark", "light"];
+    getSystemTheme() === "dark"
+      ? ["auto", "light", "dark"]
+      : ["auto", "dark", "light"];
   return themes[(themes.indexOf(current) + 1) % themes.length] as Mode;
 });
 
@@ -124,7 +128,8 @@ const themeDetectorScript = (() => {
         : "auto";
 
       if (validTheme === "auto") {
-        const autoTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
+        const autoTheme = window.matchMedia("(prefers-color-scheme: dark)")
+          .matches
           ? "dark"
           : "light";
         document.documentElement.setAttribute("data-auto", "true");
@@ -133,7 +138,8 @@ const themeDetectorScript = (() => {
         document.documentElement.setAttribute("data-theme", validTheme);
       }
     } catch {
-      const autoTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
+      const autoTheme = window.matchMedia("(prefers-color-scheme: dark)")
+        .matches
         ? "dark"
         : "light";
       document.documentElement.setAttribute("data-auto", "true");
@@ -151,14 +157,18 @@ type ThemeContextProps = {
   palette: Palette;
   setPalette: (palette: Palette) => void;
 };
-const ThemeContext = React.createContext<ThemeContextProps | undefined>(undefined);
+const ThemeContext = React.createContext<ThemeContextProps | undefined>(
+  undefined
+);
 
 type ThemeProviderProps = {
   children: React.ReactNode;
 };
 export function ThemeProvider({ children }: ThemeProviderProps) {
   const [themeMode, setThemeMode] = React.useState<Mode>(getStoredThemeMode);
-  const [themePalette, setThemePalette] = React.useState<Palette>(getStoredThemePalette);
+  const [themePalette, setThemePalette] = React.useState<Palette>(
+    getStoredThemePalette
+  );
 
   React.useEffect(() => {
     if (themeMode !== "auto") return;
