@@ -14,10 +14,12 @@ import { Route as TestQuizRouteImport } from './routes/test-quiz'
 import { Route as TestCurriculumRouteImport } from './routes/test-curriculum'
 import { Route as QuickBattleLayoutRouteImport } from './routes/quick-battle/layout'
 import { Route as ProfileLayoutRouteImport } from './routes/profile/layout'
+import { Route as BattleRoyaleLayoutRouteImport } from './routes/battle-royale/layout'
 import { Route as dashboardLayoutRouteImport } from './routes/(dashboard)/layout'
 import { Route as authLayoutRouteImport } from './routes/(auth)/layout'
 import { Route as QuickBattleIndexRouteImport } from './routes/quick-battle/index'
 import { Route as ProfileIndexRouteImport } from './routes/profile/index'
+import { Route as BattleRoyaleIndexRouteImport } from './routes/battle-royale/index'
 import { Route as dashboardIndexRouteImport } from './routes/(dashboard)/index'
 import { Route as authSignUpRouteImport } from './routes/(auth)/sign-up'
 import { Route as authSignInRouteImport } from './routes/(auth)/sign-in'
@@ -49,6 +51,11 @@ const ProfileLayoutRoute = ProfileLayoutRouteImport.update({
   path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BattleRoyaleLayoutRoute = BattleRoyaleLayoutRouteImport.update({
+  id: '/battle-royale',
+  path: '/battle-royale',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const dashboardLayoutRoute = dashboardLayoutRouteImport.update({
   id: '/(dashboard)',
   getParentRoute: () => rootRouteImport,
@@ -66,6 +73,11 @@ const ProfileIndexRoute = ProfileIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => ProfileLayoutRoute,
+} as any)
+const BattleRoyaleIndexRoute = BattleRoyaleIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => BattleRoyaleLayoutRoute,
 } as any)
 const dashboardIndexRoute = dashboardIndexRouteImport.update({
   id: '/',
@@ -94,6 +106,7 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
+  '/battle-royale': typeof BattleRoyaleLayoutRouteWithChildren
   '/profile': typeof ProfileLayoutRouteWithChildren
   '/quick-battle': typeof QuickBattleLayoutRouteWithChildren
   '/test-curriculum': typeof TestCurriculumRoute
@@ -103,6 +116,7 @@ export interface FileRoutesByFullPath {
   '/sign-in': typeof authSignInRoute
   '/sign-up': typeof authSignUpRoute
   '/': typeof dashboardIndexRoute
+  '/battle-royale/': typeof BattleRoyaleIndexRoute
   '/profile/': typeof ProfileIndexRoute
   '/quick-battle/': typeof QuickBattleIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -115,6 +129,7 @@ export interface FileRoutesByTo {
   '/sign-in': typeof authSignInRoute
   '/sign-up': typeof authSignUpRoute
   '/': typeof dashboardIndexRoute
+  '/battle-royale': typeof BattleRoyaleIndexRoute
   '/profile': typeof ProfileIndexRoute
   '/quick-battle': typeof QuickBattleIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -123,6 +138,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/(auth)': typeof authLayoutRouteWithChildren
   '/(dashboard)': typeof dashboardLayoutRouteWithChildren
+  '/battle-royale': typeof BattleRoyaleLayoutRouteWithChildren
   '/profile': typeof ProfileLayoutRouteWithChildren
   '/quick-battle': typeof QuickBattleLayoutRouteWithChildren
   '/test-curriculum': typeof TestCurriculumRoute
@@ -132,6 +148,7 @@ export interface FileRoutesById {
   '/(auth)/sign-in': typeof authSignInRoute
   '/(auth)/sign-up': typeof authSignUpRoute
   '/(dashboard)/': typeof dashboardIndexRoute
+  '/battle-royale/': typeof BattleRoyaleIndexRoute
   '/profile/': typeof ProfileIndexRoute
   '/quick-battle/': typeof QuickBattleIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -139,6 +156,7 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/battle-royale'
     | '/profile'
     | '/quick-battle'
     | '/test-curriculum'
@@ -148,6 +166,7 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/sign-up'
     | '/'
+    | '/battle-royale/'
     | '/profile/'
     | '/quick-battle/'
     | '/api/auth/$'
@@ -160,6 +179,7 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/sign-up'
     | '/'
+    | '/battle-royale'
     | '/profile'
     | '/quick-battle'
     | '/api/auth/$'
@@ -167,6 +187,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/(auth)'
     | '/(dashboard)'
+    | '/battle-royale'
     | '/profile'
     | '/quick-battle'
     | '/test-curriculum'
@@ -176,6 +197,7 @@ export interface FileRouteTypes {
     | '/(auth)/sign-in'
     | '/(auth)/sign-up'
     | '/(dashboard)/'
+    | '/battle-royale/'
     | '/profile/'
     | '/quick-battle/'
     | '/api/auth/$'
@@ -184,6 +206,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   authLayoutRoute: typeof authLayoutRouteWithChildren
   dashboardLayoutRoute: typeof dashboardLayoutRouteWithChildren
+  BattleRoyaleLayoutRoute: typeof BattleRoyaleLayoutRouteWithChildren
   ProfileLayoutRoute: typeof ProfileLayoutRouteWithChildren
   QuickBattleLayoutRoute: typeof QuickBattleLayoutRouteWithChildren
   TestCurriculumRoute: typeof TestCurriculumRoute
@@ -229,6 +252,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfileLayoutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/battle-royale': {
+      id: '/battle-royale'
+      path: '/battle-royale'
+      fullPath: '/battle-royale'
+      preLoaderRoute: typeof BattleRoyaleLayoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/(dashboard)': {
       id: '/(dashboard)'
       path: ''
@@ -256,6 +286,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/profile/'
       preLoaderRoute: typeof ProfileIndexRouteImport
       parentRoute: typeof ProfileLayoutRoute
+    }
+    '/battle-royale/': {
+      id: '/battle-royale/'
+      path: '/'
+      fullPath: '/battle-royale/'
+      preLoaderRoute: typeof BattleRoyaleIndexRouteImport
+      parentRoute: typeof BattleRoyaleLayoutRoute
     }
     '/(dashboard)/': {
       id: '/(dashboard)/'
@@ -323,6 +360,17 @@ const dashboardLayoutRouteWithChildren = dashboardLayoutRoute._addFileChildren(
   dashboardLayoutRouteChildren,
 )
 
+interface BattleRoyaleLayoutRouteChildren {
+  BattleRoyaleIndexRoute: typeof BattleRoyaleIndexRoute
+}
+
+const BattleRoyaleLayoutRouteChildren: BattleRoyaleLayoutRouteChildren = {
+  BattleRoyaleIndexRoute: BattleRoyaleIndexRoute,
+}
+
+const BattleRoyaleLayoutRouteWithChildren =
+  BattleRoyaleLayoutRoute._addFileChildren(BattleRoyaleLayoutRouteChildren)
+
 interface ProfileLayoutRouteChildren {
   ProfileIndexRoute: typeof ProfileIndexRoute
 }
@@ -349,6 +397,7 @@ const QuickBattleLayoutRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   authLayoutRoute: authLayoutRouteWithChildren,
   dashboardLayoutRoute: dashboardLayoutRouteWithChildren,
+  BattleRoyaleLayoutRoute: BattleRoyaleLayoutRouteWithChildren,
   ProfileLayoutRoute: ProfileLayoutRouteWithChildren,
   QuickBattleLayoutRoute: QuickBattleLayoutRouteWithChildren,
   TestCurriculumRoute: TestCurriculumRoute,
