@@ -4,6 +4,7 @@
 @import "dither-plugin";
 @import "@project/theme/8bit";
 @import "@xyflow/react/dist/style.css";
+@plugin '@tailwindcss/typography';
 
 .bg-image {
   position: relative;
