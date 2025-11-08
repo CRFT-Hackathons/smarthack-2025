@@ -606,3 +606,66 @@ export function useGenerateQuiz() {
       generateQuizEndpoint({ data: payload }),
   });
 }
+
+// --- Schema de validare pentru datele primite ---
+const clarificationPayloadSchema = v.object({
+  lessonContent: v.pipe(
+    v.string(),
+    v.minLength(1, "Textul lecției nu poate fi gol.")
+  ),
+  highlightedText: v.pipe(
+    v.string(),
+    v.minLength(1, "Textul subliniat nu poate fi gol.")
+  ),
+  question: v.pipe(v.string(), v.minLength(1, "Întrebarea nu poate fi goală.")),
+});
+
+// Extrage tipul TypeScript
+type ClarificationPayload = v.InferOutput<typeof clarificationPayloadSchema>;
+
+export const generateClarificationEndpoint = createServerFn({
+  method: "POST",
+})
+  .inputValidator(clarificationPayloadSchema)
+  .handler(async ({ data }) => {
+    try {
+      // 'data' este obiectul JSON validat
+
+      const prompt = `
+        Ești un asistent academic specializat în a oferi clarificări. Un student citește o lecție, a subliniat o porțiune de text și are o întrebare specifică despre acea porțiune.
+        Sarcina ta este să răspunzi la întrebarea studentului, folosind textul subliniat ca punct focal și contextul întregii lecții.
+        Răspunde clar și concis, în limba română.
+
+        --- CONTEXTUL ÎNTREGII LECȚII ---
+        ${data.lessonContent}
+
+        --- TEXTUL SUBLINIAT DE STUDENT ---
+        ${data.highlightedText}
+
+        --- ÎNTREBAREA STUDENTULUI ---
+        ${data.question}
+
+        --- CLARIFICAREA TA (răspunde direct la întrebare) ---
+      `;
+      const ai = getAi();
+      // Apelăm API-ul Gemini
+      const textResponse = await ai.models.generateContent({
+        model: "gemini-2.5-flash",
+        contents: prompt,
+      });
+      const clarificationText = textResponse.text;
+
+      return { success: true, clarificationText: clarificationText };
+    } catch (e: any) {
+      console.error(e);
+      return { success: false, error: e.message };
+    }
+  });
+
+// Hook-ul pentru client
+export function useGenerateClarification() {
+  return useMutation({
+    mutationFn: (payload: ClarificationPayload) =>
+      generateClarificationEndpoint({ data: payload }),
+  });
+}
