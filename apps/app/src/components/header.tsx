@@ -85,7 +85,9 @@ export default function Header() {
                   style={{ backgroundColor: "var(--destructive)" }}
                 />
               )}
-            </button>
+            </Button>
+
+            <ThemeSelector />
 
             {/* User Avatar */}
             <Link
