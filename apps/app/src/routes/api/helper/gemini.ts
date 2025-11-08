@@ -441,3 +441,61 @@ export function useGenerateLesson() {
     ) => generateLessonEndpoint({ data: payload }),
   });
 }
+
+const personalizePayloadSchema = v.object({
+  lessonContent: v.pipe(
+    v.string(),
+    v.minLength(1, "Textul lecției nu poate fi gol.")
+  ),
+  stylePrompt: v.pipe(
+    v.string(),
+    v.minLength(1, "Stilul de personalizare nu poate fi gol.")
+  ),
+});
+
+type PersonalizePayload = v.InferOutput<typeof personalizePayloadSchema>;
+
+/// {lessonContent:string, stylePrompt:string}
+export const personalizeLessonEndpoint = createServerFn({
+  method: "POST",
+})
+  .inputValidator(personalizePayloadSchema)
+  .handler(async ({ data }) => {
+    try {
+      // 'data' este acum obiectul JSON validat (data.lessonContent, data.stylePrompt)
+
+      // Construim prompt-ul pentru rescriere
+      const prompt = `
+        Ești un asistent de personalizare a lecțiilor. Sarcina ta este să rescrii un text de lecție dat pentru a se potrivi unui stil specific cerut de utilizator.
+        Păstrează limba română.
+
+        --- STILUL DORIT ---
+        ${data.stylePrompt}
+
+        --- LECȚIA ORIGINALĂ (de rescris) ---
+        ${data.lessonContent}
+
+        --- LECȚIA RESCRISĂ (returnează doar textul rescris și adaptat stilului) ---
+      `;
+
+      // Apelăm API-ul Gemini doar pentru generare de text
+      const textResponse = await ai.models.generateContent({
+        model: "gemini-2.5-flash", // Flash este perfect pentru rescrieri rapide
+        contents: prompt,
+      });
+      const newLessonText = textResponse.text;
+
+      return { success: true, newLessonText: newLessonText };
+    } catch (e: any) {
+      console.error(e);
+      return { success: false, error: e.message };
+    }
+  });
+
+// Hook-ul pentru client (pe care îl vom folosi în pagina de test)
+export function usePersonalizeLesson() {
+  return useMutation({
+    mutationFn: (payload: PersonalizePayload) =>
+      personalizeLessonEndpoint({ data: payload }),
+  });
+}
