@@ -1,0 +1,81 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
+
+.retro {
+  font-family:
+    "Press Start 2P",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  line-height: 1.5;
+  letter-spacing: 0.5px;
+}
+
+[data-theme="light"] {
+  --radius: 0rem;
+  --primary: oklch(0.5 0.2 60);
+  --primary-foreground: oklch(0 0 0);
+  --background: oklch(0.7 0 0);
+  --foreground: oklch(0 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0 0 0);
+  --secondary: oklch(0.7 0 0);
+  --secondary-foreground: oklch(0 0 0);
+  --muted: oklch(0.7 0 0);
+  --muted-foreground: oklch(0 0 0);
+  --accent: oklch(0.5 0.2 60);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.5 0.3 20);
+  --border: oklch(0.5 0.2 60);
+  --input: oklch(0.7 0 0);
+  --ring: oklch(0.7 0 0);
+  --chart-1: oklch(0.7 0 0);
+  --chart-2: oklch(0.5 0.2 60);
+  --chart-3: oklch(0.9 0 0);
+  --chart-4: oklch(0.7 0 0);
+  --chart-5: oklch(0.5 0.3 280);
+  --sidebar: oklch(0.9 0 0);
+  --sidebar-foreground: oklch(0 0 0);
+  --sidebar-primary: oklch(0.5 0.3 280);
+  --sidebar-primary-foreground: oklch(0 0 0);
+  --sidebar-accent: oklch(0.6 0.3 30);
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(0.7 0 0);
+  --sidebar-ring: oklch(0.5 0.3 280);
+}
+
+[data-theme="dark"] {
+  --primary: oklch(0.4 0.2 60);
+  --primary-foreground: oklch(0.9 0 0);
+  --background: oklch(0.2 0 0);
+  --foreground: oklch(0.9 0 0);
+  --card: oklch(0.4 0 0);
+  --card-foreground: oklch(0.9 0 0);
+  --popover: oklch(0.4 0 0);
+  --popover-foreground: oklch(0.9 0 0);
+  --secondary: oklch(0.4 0 0);
+  --secondary-foreground: oklch(0.9 0 0);
+  --muted: oklch(0.4 0 0);
+  --muted-foreground: oklch(0.7 0 0);
+  --accent: oklch(0.4 0.2 60);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.4 0.3 20);
+  --border: oklch(0.4 0 0);
+  --input: oklch(0.4 0 0);
+  --ring: oklch(0 0 0);
+  --chart-1: oklch(0 0 0);
+  --chart-2: oklch(0.4 0.2 60);
+  --chart-3: oklch(0.7 0 0);
+  --chart-4: oklch(0.4 0 0);
+  --chart-5: oklch(0.5 0.3 280);
+  --sidebar: oklch(0.4 0 0);
+  --sidebar-foreground: oklch(0.9 0 0);
+  --sidebar-primary: oklch(0.5 0.3 280);
+  --sidebar-primary-foreground: oklch(0.9 0 0);
+  --sidebar-accent: oklch(0.5 0.3 20);
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(0.4 0 0);
+  --sidebar-ring: oklch(0.5 0.3 280);
+
+}
