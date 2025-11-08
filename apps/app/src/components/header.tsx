@@ -1,6 +1,7 @@
 "use client";
 
 import PixelarticonsChevronDown from "~icons/pixelarticons/chevron-down";
+import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 
 export default function Header() {
@@ -26,9 +27,9 @@ export default function Header() {
             </div>
 
             <nav className="hidden md:flex gap-8 text-sm">
-              <a href="#" className="hover:text-primary transition-colors">
+              <Link to="/" className="hover:text-primary transition-colors">
                 Dashboard
-              </a>
+              </Link>
               <a href="#" className="hover:text-primary transition-colors">
                 Courses
               </a>
@@ -94,7 +95,8 @@ export default function Header() {
             </button>
 
             {/* User Avatar */}
-            <button
+            <Link
+              to="/profile"
               className="flex items-center gap-2 px-3 py-2 border hover:border-primary/60 transition-colors"
               style={{ borderColor: "var(--primary)" }}
             >
@@ -109,7 +111,7 @@ export default function Header() {
                 L1
               </div>
               <PixelarticonsChevronDown className="w-4 h-4" />
-            </button>
+            </Link>
           </div>
         </div>
       </div>
