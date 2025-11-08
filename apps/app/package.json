@@ -13,6 +13,7 @@
     "typecheck": "tsc"
   },
   "dependencies": {
+    "@google/genai": "^1.29.0",
     "@project/auth-kit": "workspace:*",
     "@project/db": "workspace:*",
     "@project/theme": "workspace:*",

@@ -1,0 +1,443 @@
+// ## 1\. Endpoint 1: `/api/generateCurriculum`
+
+// Acesta este "Pasul 1: Încărcarea și Planificarea".
+
+// ### ➡️ Workflow
+
+// 1.  **Clientul (Browser):** Utilizatorul selectează un fișier PDF (`manual.pdf`) în formular. Hook-ul `useGenerateCurriculum` împachetează acest fișier într-un obiect **`FormData`**.
+
+// 2.  **Trimitere:** Clientul trimite acest `FormData` (care conține fișierul binar) către server.
+
+// 3.  **Serverul (Endpoint 1):**
+
+//       * Primește `FormData`.
+//       * Execută `uploadManual(ai, file)`. Această funcție ia PDF-ul și îl încarcă pe serverele Google.
+//       * Google procesează fișierul și returnează un **`fileUri`** (un fel de ID intern, ex: `files/abc123def456`) și un `fileMimeType`.
+//       * Apoi, serverul execută `generateCurriculum(ai, filePart)`. Acesta trimite la Gemini prompt-ul tău complex împreună cu *referința* către fișierul proaspăt încărcat (`fileUri`).
+
+// 4.  **Răspunsul Serverului:** Endpoint-ul returnează clientului un obiect JSON mare care conține tot ce are nevoie pentru pasul următor:
+
+//     ```json
+//     {
+//       "success": true,
+//       "curriculum": [
+//         { "title": "Lecția 1: Introducere", "description": "..." },
+//         { "title": "Lecția 2: Subiectul A", "description": "..." }
+//       ],
+//       "skillTree": {
+//         "matematica": {
+//           "capitolul_1": { ... }
+//         }
+//       },
+//       "fileUri": "files/abc123def456",
+//       "fileMimeType": "application/pdf"
+//     }
+//     ```
+
+// ### ⬅️ Legătura
+
+// Clientul primește acest JSON. Componenta ta React va salva în `useState`:
+
+// 1.  `curriculum` (pentru a afișa lista de lecții).
+// 2.  `skillTree` (pentru a afișa arborele).
+// 3.  **`fileUri` și `fileMimeType`** (acestea sunt "cheile" secrete pe care le vei folosi mai târziu).
+
+// -----
+
+// ## 2\. Endpoint 2: `/api/generateLesson`
+
+// Acesta este "Pasul 2: Generarea la Cerere".
+
+// ### ➡️ Workflow
+
+// 1.  **Clientul (Browser):** Utilizatorul a văzut lista de lecții și dă click pe "Lecția 2: Subiectul A".
+
+// 2.  **Clientul (Acțiune):** Handler-ul `handleLessonClick` creează un obiect **`JSON`** simplu. Acesta combină informațiile lecției (din `curriculum`) cu "cheile" salvate în `useState`:
+
+//     ```json
+//     {
+//       "title": "Lecția 2: Subiectul A",
+//       "description": "...",
+//       "fileUri": "files/abc123def456",      // <-- Folosește cheia salvată
+//       "fileMimeType": "application/pdf"   // <-- Folosește cheia salvată
+//     }
+//     ```
+
+// 3.  **Trimitere:** Clientul trimite acest obiect `JSON` către server (NU un `FormData`).
+
+// 4.  **Serverul (Endpoint 2):**
+
+//       * Primește obiectul `JSON` (`data`).
+//       * **NU** mai încarcă niciun fișier.
+//       * Folosește `createPartFromUri(data.fileUri, data.fileMimeType)` pentru a-i spune lui Gemini: "Folosește fișierul pe care l-am încărcat mai devreme la acest ID".
+//       * Execută `generateLesson(ai, filePart, data.title, data.description)`.
+
+// 5.  **Răspunsul Serverului:** Endpoint-ul returnează un JSON simplu care conține doar lecția generată:
+
+//     ```json
+//     {
+//       "success": true,
+//       "lesson": {
+//         "text": "**Introducere:** O scurtă prezentare...\n**Concepte Cheie:**...",
+//         "image": "/generated-images/lesson-8f9a.png"
+//       }
+//     }
+//     ```
+
+// ### ⬅️ Legătura
+
+// Clientul primește acest JSON și îl folosește pentru a seta `selectedLesson` în `useState`, afișând imediat textul și imaginea noii lecții.
+
+// -----
+
+// ## Rezumat Workflow (Schema)
+
+// Iată cum se leagă totul:
+
+// **Pasul 1 (Generare Programă)**
+// `Client (PDF)` ➡️ `POST /api/generateCurriculum` ➡️ `Server (Încarcă PDF la Google, Generează JSON)` ➡️ ` Client (Primește curriculum, skillTree, și **fileUri**)  `
+
+// **Pasul 2 (Generare Lecție)**
+// `Client (Click pe lecție)` ➡️ `POST /api/generateLesson (cu **fileUri**)` ➡️ `Server (Folosește fileUri, Generează Lecție)` ➡️ `Client (Primește JSON-ul lecției și îl afișează)`
+
+import {
+  queryOptions,
+  useMutation,
+  useQueryClient,
+} from "@tanstack/react-query";
+import { createServerFn } from "@tanstack/react-start";
+import * as v from "valibot";
+import { GoogleGenAI, createPartFromUri } from "@google/genai";
+import fs from "fs";
+import path from "path";
+import crypto from "crypto";
+import { Blob } from "buffer";
+
+/**
+ * HELPER 1: Încarcă manualul primit de la client
+ * @param {GoogleGenAI} ai - Instanța clientului AI
+ * @param {File} fileObject - Obiectul File (Blob) primit din request.
+ * @returns {object} Partea de fișier { uri, mimeType } pentru prompt-uri.
+ */
+async function uploadManual(ai, fileObject) {
+  const displayName = fileObject.name;
+  const mimeType = fileObject.type;
+
+  console.log(`  Uploading ${displayName} (${mimeType})...`);
+
+  // Trimite obiectul File/Blob direct
+  const file = await ai.files.upload({
+    file: fileObject,
+    config: {
+      displayName: displayName,
+      mimeType: mimeType,
+    },
+  });
+
+  // Așteaptă procesarea...
+  let getFile = await ai.files.get({ name: file.name });
+  while (getFile.state === "PROCESSING") {
+    process.stdout.write("  . processing");
+    await new Promise((resolve) => setTimeout(resolve, 3000));
+    getFile = await ai.files.get({ name: file.name });
+  }
+  process.stdout.write("\n");
+
+  if (getFile.state === "FAILED") {
+    throw new Error("File processing failed.");
+  }
+
+  console.log(`  ✅ File uploaded and processed: ${getFile.uri}`);
+
+  // Returnează URI-ul și tipul MIME pentru a fi folosite mai târziu
+  return {
+    uri: getFile.uri,
+    mimeType: getFile.mimeType,
+  };
+}
+
+/**
+ * HELPER 2: Generează o imagine și o salvează într-un folder public
+ * @returns {string | null} Calea URL relativă către imagine (ex: /generated-images/imagine.png)
+ */
+async function generateLessonImage(ai, prompt) {
+  try {
+    const imagePrompt = `O pictogramă simplă, generală și atractivă vizual, care reprezintă conceptul de: "${prompt}". Fără text.`;
+    const response = await ai.models.generateImages({
+      model: "imagen-3.0-generate-002",
+      prompt: imagePrompt,
+      config: { numberOfImages: 1 },
+    });
+
+    if (!response?.generatedImages || response.generatedImages.length === 0) {
+      console.log(
+        `  ⚠️  Imaginea pentru "${prompt}" nu a fost generată. (API-ul a returnat un array gol)`
+      );
+      return null;
+    }
+
+    if (response.generatedImages[0].safetyAttributes?.blocked) {
+      console.log(`  ❌ Imaginea pentru "${prompt}" a fost BLOCATĂ.`);
+      console.log(
+        `     Motiv: ${response.generatedImages[0].safetyAttributes.reason}`
+      ); // Afișează motivul blocării
+      return null;
+    }
+
+    const imageData = response?.generatedImages?.[0]?.image?.imageBytes;
+    if (imageData) {
+      // Creează folderul public dacă nu există
+      const publicDir = path.join(process.cwd(), "public", "generated-images");
+      if (!fs.existsSync(publicDir)) {
+        fs.mkdirSync(publicDir, { recursive: true });
+      }
+
+      // Salvează fișierul
+      const filename = `lesson-image-${crypto
+        .randomBytes(4)
+        .toString("hex")}.png`;
+      const filePath = path.join(publicDir, filename);
+      fs.writeFileSync(filePath, imageData, "base64");
+
+      // Returnează calea web, nu calea de pe disc
+      return `/generated-images/${filename}`;
+    }
+  } catch (e) {
+    console.error(`  ❌ Image generation failed: ${e.message}`);
+  }
+  return null;
+}
+
+/**
+ * -----------------------------------------------------------------
+ * PIPELINE 1: GENERATE CURRICULUM
+ * @param {GoogleGenAI} ai - The AI client instance.
+ * @param {object} filePart - The file part from uploadManual.
+ * @returns {Array<object>} An array of lesson objects (e.g., [{ title, description }]).
+ * -----------------------------------------------------------------
+ */
+export async function generateCurriculum(ai, filePart) {
+  //   const prompt = `
+  //     Based on the attached manual, analyze its structure and content.
+  //     Generate a custom curriculum as a list of lessons.
+  //     Return ONLY a JSON array, where each object has a "title" and a "description".
+
+  //     Example format:
+  //     [
+  //       { "title": "Lesson 1: Introduction", "description": "An overview of the core concepts." },
+  //       { "title": "Lesson 2: Core Topic A", "description": "Exploring the first major topic." }
+  //     ]
+  //   `;
+
+  const prompt = `
+      Bazat pe manualul atașat, analizează structura și conținutul acestuia.
+      IMPORTANT: Tot textul de ieșire trebuie să fie **exclusiv în limba română**.
+  
+      Returnează NUMAI un singur obiect JSON care conține două chei principale: "curriculum" și "skillTree".
+  
+      1.  Cheia "curriculum" trebuie să conțină o listă simplă de lecții (un array de obiecte cu "title" și "description"). Aceasta este pentru o vizualizare rapidă.
+      2.  Cheia "skillTree" trebuie să conțină un arbore de competențe detaliat, grupat pe capitole și subcapitole, exact ca în exemplul "matematica". Cheia de top (ex: "matematica") trebuie să fie numele materiei principale din manual.
+  
+      Exemplu de format EXACT de urmat, si asigarate ca ai generat un JSON valid: 
+      {
+        "curriculum": [
+          { "title": "Lecția 1: Introducere în Numere Naturale", "description": "O privire de ansamblu asupra conceptelor de bază." },
+          { "title": "Lecția 2: Divizibilitatea", "description": "Explorarea divizorilor, multiplilor și criteriilor." }
+        ],
+        "skillTree": {
+          "numele_materiei_din_manual": {
+            "capitolul_1": {
+              "titlu": "Numere naturale",
+              "subcapitole": [
+                {
+                  "titlu": "Împărțirea cu rest",
+                  "descriere": "Definiție, teorema împărțirii cu rest, proprietăți."
+                },
+                {
+                  "titlu": "Divizibilitatea numerelor naturale",
+                  "descriere": "Divizori, multipli, criterii de divizibilitate."
+                }
+              ]
+            },
+            "capitolul_2": {
+              "titlu": "Numere întregi",
+              "subcapitole": [
+                {
+                  "titlu": "Mulțimea numerelor întregi",
+                  "descriere": "Definiție, reprezentare pe axa numerelor, modul."
+                }
+              ]
+            }
+          }
+        }
+      }
+      `;
+
+  const response = await ai.models.generateContent({
+    model: "gemini-2.5-flash", // Flash is great for this
+    contents: [prompt, filePart],
+    config: {
+      responseMimeType: "application/json", // Request JSON output
+    },
+  });
+
+  try {
+    const curriculum = JSON.parse(response.text);
+    console.log(`  ✅ Curriculum generated with ${curriculum.length} lessons.`);
+    return curriculum;
+  } catch (e) {
+    console.error("  ❌ Failed to parse curriculum JSON:", e);
+    console.error("  Raw response:", response.text);
+    return [];
+  }
+}
+
+/**
+ * -----------------------------------------------------------------
+ * PIPELINE 2: GENERATE LESSON
+ * @param {GoogleGenAI} ai - The AI client instance.
+ * @param {object} filePart - The file part from uploadManual.
+ * @param {string} lessonTitle - The title of the lesson to generate.
+ * @param {string} lessonDescription - The description for context.
+ * @returns {object} An object containing the lesson text and image filename.
+ * -----------------------------------------------------------------
+ */
+export async function generateLesson(
+  ai,
+  filePart,
+  lessonTitle,
+  lessonDescription
+) {
+  //   const prompt = `
+  //     Using the attached manual as the ONLY source of truth, create a detailed lesson
+  //     about the topic: "${lessonTitle}" (${lessonDescription}).
+
+  //     The lesson should include:
+  //     1.  **Introduction:** A brief one-paragraph overview.
+  //     2.  **Key Concepts:** 3-5 bullet points explaining the main ideas from the manual.
+  //     3.  **Practical Example:** One clear example based on the manual's content.
+  //     4.  **Quick Quiz:** A single multiple-choice question to check understanding.
+  //   `;
+  const prompt = `
+    Folosind manualul atașat ca UNICĂ sursă de adevăr, creează o lecție detaliată
+    despre subiectul: "${lessonTitle}" (${lessonDescription}).
+
+    IMPORTANT: Tot textul de ieșire trebuie să fie **exclusiv în limba română**.
+
+    Lecția trebuie să includă:
+    1.  **Introducere:** O scurtă prezentare generală de un paragraf.
+    2.  **Concepte Cheie:** 3-5 puncte cheie care explică ideile principale din manual.
+    3.  **Exemplu Practic:** Un exemplu clar bazat pe conținutul manualului.
+    4.  **Test Rapid:** O singură întrebare grilă pentru verificarea cunoștințelor.
+  `;
+
+  // 1. Generate the lesson text
+  const textResponse = await ai.models.generateContent({
+    model: "gemini-2.5-flash",
+    contents: [prompt, filePart],
+  });
+  const lessonText = textResponse.text;
+
+  // 2. Generate an image for the lesson
+  const imageFilename = await generateLessonImage(ai, lessonTitle);
+
+  return {
+    text: lessonText,
+    image: imageFilename,
+  };
+}
+
+// Inițializează AI (folosind cheia din .env.local)
+const ai = new GoogleGenAI({
+  vertexai: false,
+  apiKey: process.env.GEMINI_API_KEY!,
+});
+
+export const generateCurriculumEndpoint = createServerFn({
+  method: "POST",
+})
+  .inputValidator(v.any())
+  .handler(async ({ data }) => {
+    try {
+      // 3. 'data' conține deja FormData, nu mai e nevoie de 'await request.formData()'
+      const formData = data as FormData;
+      const file = formData.get("manualFile") as File | null;
+
+      if (!file) {
+        throw new Error("Fișierul manualului (manualFile) lipsește.");
+      }
+
+      // Restul logicii tale...
+      const filePart = await uploadManual(ai, file);
+      const fileForPrompt = createPartFromUri(filePart.uri, filePart.mimeType);
+      const generatedData = await generateCurriculum(ai, fileForPrompt);
+
+      return {
+        success: true,
+        curriculum: generatedData.curriculum,
+        skillTree: generatedData.skillTree,
+        fileUri: filePart.uri,
+        fileMimeType: filePart.mimeType,
+      };
+    } catch (e: any) {
+      console.error(e);
+      return { success: false, error: e.message };
+    }
+  });
+
+// Hook-ul pentru client
+export function useGenerateCurriculum() {
+  return useMutation({
+    mutationFn: (formData: FormData) =>
+      generateCurriculumEndpoint({
+        data: formData, // TanStack Start trimite automat FormData
+      }),
+  });
+}
+
+const lessonPayloadSchema = v.object({
+  title: v.string(),
+  description: v.string(),
+  fileUri: v.string(),
+  fileMimeType: v.string(),
+});
+
+// Extrage tipul TypeScript din schema valibot
+type LessonPayload = v.InferOutput<typeof lessonPayloadSchema>;
+
+export const generateLessonEndpoint = createServerFn({
+  method: "POST",
+})
+  .inputValidator(lessonPayloadSchema)
+  .handler(async ({ data }) => {
+    try {
+      // 'data' este acum obiectul JSON trimis de client,
+      // deja validat și tipat corect ca 'LessonPayload'.
+      // NU mai este nevoie de 'await request.json()'.
+
+      // 1. Recreează filePart din URI-ul salvat
+      const filePart = createPartFromUri(data.fileUri, data.fileMimeType);
+
+      // 2. Generează lecția
+      const lesson = await generateLesson(
+        ai,
+        filePart,
+        data.title,
+        data.description
+      );
+
+      return { success: true, lesson: lesson };
+    } catch (e: any) {
+      console.error(e);
+      return { success: false, error: e.message };
+    }
+  });
+
+// Hook-ul pentru client (acum folosește tipul LessonPayload)
+export function useGenerateLesson() {
+  return useMutation({
+    mutationFn: (
+      payload: LessonPayload // Folosește tipul
+    ) => generateLessonEndpoint({ data: payload }),
+  });
+}
