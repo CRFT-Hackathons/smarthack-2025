@@ -1,8 +1,7 @@
-// app/routes/1v1-battle.tsx
+'use client';
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import React from "react";
-import { useGenerateQuiz } from "./api/helper/gemini";
+import { useGenerateQuiz } from "~/routes/api/helper/gemini";
 import {
   Card,
   CardContent,
@@ -10,15 +9,15 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "../components/ui/8bit/card";
-import { Button } from "../components/ui/8bit/button";
-import { Progress } from "../components/ui/8bit/progress";
-import { Alert, AlertTitle } from "../components/ui/8bit/alert";
-import { ScrollArea } from "../components/ui/8bit/scroll-area";
-import { Textarea } from "../components/ui/8bit/textarea";
-// Importă hook-ul de generare a quiz-ului
+} from "~/components/ui/8bit/card";
+import { Button } from "~/components/ui/8bit/button";
+import { Progress } from "~/components/ui/8bit/progress";
+import { Alert, AlertTitle } from "~/components/ui/8bit/alert";
+import { ScrollArea } from "~/components/ui/8bit/scroll-area";
+import { Textarea } from "~/components/ui/8bit/textarea";
+import "~/components/ui/8bit/styles/retro.css";
 
-export const Route = createFileRoute("/quiz-battle")({
+export const Route = createFileRoute("/quick-battle/")({
   component: BattleQuizPage,
 });
 // --- Tipuri de Date (Neschimbate) ---
@@ -100,6 +99,8 @@ function BattleQuizPage() {
 
   const handleAnswer = (selectedAnswerId: number) => {
     const question = quiz[currentQuestionIndex];
+    if (!question) return;
+    
     const isPlayerCorrect = selectedAnswerId === question.correctAnswer;
     const playerAnswerText =
       question.possibleAnswers.find((ans) => ans.id === selectedAnswerId)
@@ -109,6 +110,8 @@ function BattleQuizPage() {
       question.possibleAnswers[
         Math.floor(Math.random() * question.possibleAnswers.length)
       ];
+    if (!botAnswerObject) return;
+    
     const isBotCorrect = botAnswerObject.id === question.correctAnswer;
 
     let newPlayerHealth = playerHealth;
@@ -222,14 +225,13 @@ function BattleQuizPage() {
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {quiz[currentQuestionIndex].possibleAnswers.map((answer) => (
-                  <Button
-                    key={answer.id}
-                    onClick={() => handleAnswer(answer.id)}
-                    // variant="outline"
-                    className="w-full h-auto min-h-[4rem] whitespace-normal justify-start text-left"
-                  >
-                    {answer.text}
-                  </Button>
+                   <Button
+                     key={answer.id}
+                     onClick={() => handleAnswer(answer.id)}
+                     className="w-full h-auto min-h-16 whitespace-normal justify-start text-left"
+                   >
+                     {answer.text}
+                   </Button>
                 ))}
               </div>
             </CardContent>
@@ -255,11 +257,11 @@ function BattleQuizPage() {
                   <AlertTitle>🤖 Bot-ul a Câștigat... 🤖</AlertTitle>
                 </Alert>
               )}
-              {winner === "Draw" && (
-                <Alert variant="secondary" className="text-center">
-                  <AlertTitle>⚖️ Egalitate! ⚖️</AlertTitle>
-                </Alert>
-              )}
+               {winner === "Draw" && (
+                 <Alert variant="default" className="text-center">
+                   <AlertTitle>⚖️ Egalitate! ⚖️</AlertTitle>
+                 </Alert>
+               )}
 
               <p className="text-center font-semibold my-4">Scor Final:</p>
               <div className="flex justify-between">
