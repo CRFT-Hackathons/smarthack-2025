@@ -35,21 +35,6 @@ function ArenaPage() {
             </CardHeader>
 
             <CardContent className="space-y-4">
-<<<<<<< HEAD
-              <div 
-                className="aspect-video border-4 border-foreground rounded-lg flex items-center justify-center"
-                style={{
-                  backgroundImage: "url('/ffaq.jpg')",
-                  backgroundSize: "cover",
-                  backgroundPosition: "center",
-                  backgroundRepeat: "no-repeat"
-                }}
-              >
-                <div className="text-center">
-                  <p className="text-xl font-bold text-white" style={{ textShadow: "2px 2px 4px rgba(0,0,0,0.9)" }}>
-                    Last One Standing Wins
-                  </p>
-=======
               <div className="aspect-video bg-linear-to-br from-red-500/20 to-orange-500/20 border-4 border-foreground rounded-lg flex items-center justify-center">
                 <div
                   className="aspect-video bg-linear-to-br from-blue-500/20 to-purple-500/20 border-4 border-foreground rounded-lg flex items-center justify-center"
@@ -64,7 +49,6 @@ function ArenaPage() {
                   }}
                 >
                   <p className="text-xl font-bold">Last One Standing Wins</p>
->>>>>>> fdf189d5747a1c47c3a81a9369150d93d2a35406
                 </div>
               </div>
 
@@ -118,15 +102,6 @@ function ArenaPage() {
             </CardHeader>
 
             <CardContent className="space-y-4">
-<<<<<<< HEAD
-              <div 
-                className="aspect-video border-4 border-foreground rounded-lg flex items-center justify-center"
-                style={{
-                  backgroundImage: "url('/battleimagequick.jpg')",
-                  backgroundSize: "cover",
-                  backgroundPosition: "center",
-                  backgroundRepeat: "no-repeat"
-=======
               <div
                 className="aspect-video bg-linear-to-br from-blue-500/20 to-purple-500/20 border-4 border-foreground rounded-lg flex items-center justify-center"
                 style={{
@@ -137,7 +112,6 @@ function ArenaPage() {
                   backgroundPosition: "center",
                   backgroundRepeat: "no-repeat",
                   textShadow: "2px 2px 4px rgba(0,0,0,0.9)",
->>>>>>> fdf189d5747a1c47c3a81a9369150d93d2a35406
                 }}
               >
                 <div className="text-center">

@@ -1,5 +1,9 @@
-import { cn, cva, VariantProps } from "@project/ui";
-import { Button as ShadcnButton } from "../button";
+import { type VariantProps, cva } from "class-variance-authority";
+
+import { cn } from "~/lib/utils";
+
+import { Button as ShadcnButton } from "~/components/ui/button";
+
 import "./styles/retro.css";
 
 export const buttonVariants = cva("", {

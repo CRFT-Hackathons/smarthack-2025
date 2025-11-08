@@ -1,7 +1,9 @@
 // app/routes/lesson.tsx (sau cum se numește fișierul tău)
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+
+// --- Importă datele lecțiilor ---
+import lessonsData from "../../../public/lessons.json";
 
 // --- Importă noile hook-uri și componente ---
 import {
@@ -16,7 +18,6 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "../../components/ui/8bit/card";
@@ -37,7 +38,6 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
   DialogFooter,
 } from "../../components/ui/8bit/dialog";
 
@@ -51,19 +51,8 @@ interface Lesson {
 // --- Componenta Principală a Paginii ---
 
 function LessonBrowserPage() {
-  // --- Hook-uri (neschimbate) ---
-  const {
-    data: lessons,
-    isLoading: isLoadingLessons,
-    error: lessonsError,
-  } = useQuery<Lesson[]>({
-    queryKey: ["lessons"],
-    queryFn: () =>
-      fetch("/lessons.json").then((res) => {
-        if (!res.ok) throw new Error("Nu am putut încărca /lessons.json");
-        return res.json();
-      }),
-  });
+  // --- Importă datele direct ---
+  const lessons = lessonsData as Lesson[];
 
   const personalizeMutation = usePersonalizeLesson();
   const clarificationMutation = useGenerateClarification();
@@ -107,10 +96,10 @@ function LessonBrowserPage() {
       },
       {
         onSuccess: (data) => {
-          if (data.success) {
+          if (data.success && data.newLessonText) {
             setDisplayedText(data.newLessonText);
           } else {
-            alert(`Eroare la personalizare: ${data.error}`);
+            alert(`Eroare la personalizare: ${data.error || 'Eroare necunoscută'}`);
           }
         },
         onError: (error) => {
@@ -124,14 +113,11 @@ function LessonBrowserPage() {
    * --- MODIFICAT ---
    * Apelat când utilizatorul dă drumul la mouse deasupra textului lecției
    */
-  const handleTextSelection = (e: React.MouseEvent<HTMLElement>) => {
-    // Acceptă evenimentul
+  const handleTextSelection = () => {
     const selection = window.getSelection();
     const text = selection?.toString().trim() ?? "";
 
     if (text.length > 0) {
-      // e.stopPropagation(); // <-- Am șters asta
-
       setHighlightedText(text); // Salvează textul
       setClarificationQuestion(""); // Resetează întrebarea
       setClarificationResponse(null); // Resetează răspunsul
@@ -164,10 +150,10 @@ function LessonBrowserPage() {
       },
       {
         onSuccess: (data) => {
-          if (data.success) {
+          if (data.success && data.clarificationText) {
             setClarificationResponse(data.clarificationText);
           } else {
-            setClarificationResponse(`Eroare de la AI: ${data.error}`);
+            setClarificationResponse(`Eroare de la AI: ${data.error || 'Eroare necunoscută'}`);
           }
         },
         onError: (error) => {
@@ -189,28 +175,19 @@ function LessonBrowserPage() {
           <CardTitle>Alege o Lecție</CardTitle>
         </CardHeader>
         <CardContent>
-          {isLoadingLessons && <p>Se încarcă lecțiile...</p>}
-          {lessonsError && (
-            <Alert variant="destructive">
-              <AlertTitle>Eroare</AlertTitle>
-              <AlertDescription>{lessonsError.message}</AlertDescription>
-            </Alert>
-          )}
-          {lessons && (
-            <ScrollArea className="w-full whitespace-nowrap rounded-md">
-              <div className="flex space-x-2 pb-4">
-                {lessons.map((lesson) => (
-                  <Button
-                    key={lesson.title}
-                    onClick={() => handleLessonSelect(lesson)}
-                  >
-                    {lesson.title}
-                  </Button>
-                ))}
-              </div>
-              <ScrollBar orientation="horizontal" />
-            </ScrollArea>
-          )}
+          <ScrollArea className="w-full whitespace-nowrap rounded-md">
+            <div className="flex space-x-2 pb-4">
+              {lessons.map((lesson) => (
+                <Button
+                  key={lesson.title}
+                  onClick={() => handleLessonSelect(lesson)}
+                >
+                  {lesson.title}
+                </Button>
+              ))}
+            </div>
+            <ScrollBar orientation="horizontal" />
+          </ScrollArea>
         </CardContent>
       </Card>
 
@@ -260,86 +237,85 @@ function LessonBrowserPage() {
               )}
             </CardHeader>
             <CardContent>
-              {/* --- MODIFICARE: Am eliminat <DialogTrigger> --- */}
-              <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-                <article
-                  onMouseUp={(e) => handleTextSelection(e)} // <-- Evenimentul este direct pe articol
-                  className="prose prose-lg dark:prose-invert max-w-none"
-                >
-                  <ReactMarkdown>{displayedText}</ReactMarkdown>
-                </article>
-
-                {/* --- MODIFICARE: Am eliminat 'onInteractOutside' --- */}
-                <DialogContent className="sm:max-w-[600px]">
-                  <form onSubmit={handleClarificationSubmit}>
-                    <DialogHeader>
-                      <DialogTitle>AI, explică-mi!</DialogTitle>
-                      <DialogDescription>
-                        Ai selectat:
-                        <blockquote className="mt-2 p-2 bg-gray-100 dark:bg-gray-800 rounded">
-                          "{highlightedText?.substring(0, 150)}..."
-                        </blockquote>
-                      </DialogDescription>
-                    </DialogHeader>
-
-                    <div className="grid gap-4 py-4">
-                      <Label
-                        htmlFor="clarificationQuestion"
-                        className="font-semibold"
-                      >
-                        Care este întrebarea ta?
-                      </Label>
-                      <Textarea
-                        id="clarificationQuestion"
-                        value={clarificationQuestion}
-                        onChange={(e) =>
-                          setClarificationQuestion(e.target.value)
-                        }
-                        placeholder="Ex: 'Poți să-mi dai un alt exemplu?', 'Ce înseamnă acest termen?'"
-                        className="h-24"
-                      />
-                    </div>
-
-                    <DialogFooter>
-                      <Button
-                        type="submit"
-                        disabled={clarificationMutation.isPending}
-                      >
-                        {clarificationMutation.isPending
-                          ? "Se gândește..."
-                          : "Întreabă AI-ul"}
-                      </Button>
-                    </DialogFooter>
-                  </form>
-
-                  <div className="mt-4">
-                    {clarificationMutation.isPending && (
-                      <p>Se încarcă răspunsul...</p>
-                    )}
-
-                    {clarificationResponse && (
-                      <ScrollArea className="h-[250px] w-full rounded-md border p-4">
-                        <Alert
-                          variant={
-                            clarificationMutation.data?.success
-                              ? "default"
-                              : "destructive"
-                          }
-                        >
-                          <AlertTitle>Răspunsul AI-ului:</AlertTitle>
-                          <AlertDescription className="prose prose-sm max-w-none">
-                            <ReactMarkdown>
-                              {clarificationResponse}
-                            </ReactMarkdown>
-                          </AlertDescription>
-                        </Alert>
-                      </ScrollArea>
-                    )}
-                  </div>
-                </DialogContent>
-              </Dialog>
+              <article
+                onMouseUp={handleTextSelection}
+                className="prose prose-lg dark:prose-invert max-w-none"
+              >
+                <ReactMarkdown>{displayedText}</ReactMarkdown>
+              </article>
             </CardContent>
           </Card>
+
+          {/* Dialog separat pentru a evita re-renderingul markdown-ului */}
+          <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+            <DialogContent className="sm:max-w-[600px]">
+              <form onSubmit={handleClarificationSubmit}>
+                <DialogHeader>
+                  <DialogTitle>AI, explică-mi!</DialogTitle>
+                  <DialogDescription>
+                    Ai selectat:
+                    <blockquote className="mt-2 p-2 bg-gray-100 dark:bg-gray-800 rounded">
+                      "{highlightedText?.substring(0, 150)}..."
+                    </blockquote>
+                  </DialogDescription>
+                </DialogHeader>
+
+                <div className="grid gap-4 py-4">
+                  <Label
+                    htmlFor="clarificationQuestion"
+                    className="font-semibold"
+                  >
+                    Care este întrebarea ta?
+                  </Label>
+                  <Textarea
+                    id="clarificationQuestion"
+                    value={clarificationQuestion}
+                    onChange={(e) =>
+                      setClarificationQuestion(e.target.value)
+                    }
+                    placeholder="Ex: 'Poți să-mi dai un alt exemplu?', 'Ce înseamnă acest termen?'"
+                    className="h-24"
+                  />
+                </div>
+
+                <DialogFooter>
+                  <Button
+                    type="submit"
+                    disabled={clarificationMutation.isPending}
+                  >
+                    {clarificationMutation.isPending
+                      ? "Se gândește..."
+                      : "Întreabă AI-ul"}
+                  </Button>
+                </DialogFooter>
+              </form>
+
+              <div className="mt-4">
+                {clarificationMutation.isPending && (
+                  <p>Se încarcă răspunsul...</p>
+                )}
+
+                {clarificationResponse && (
+                  <ScrollArea className="h-[250px] w-full rounded-md border p-4">
+                    <Alert
+                      variant={
+                        clarificationMutation.data?.success
+                          ? "default"
+                          : "destructive"
+                      }
+                    >
+                      <AlertTitle>Răspunsul AI-ului:</AlertTitle>
+                      <AlertDescription className="prose prose-sm max-w-none">
+                        <ReactMarkdown>
+                          {clarificationResponse}
+                        </ReactMarkdown>
+                      </AlertDescription>
+                    </Alert>
+                  </ScrollArea>
+                )}
+              </div>
+            </DialogContent>
+          </Dialog>
         </>
       )}
     </div>

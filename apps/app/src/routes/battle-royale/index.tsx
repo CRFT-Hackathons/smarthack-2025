@@ -1,6 +1,6 @@
 'use client';
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useGenerateQuiz } from "~/routes/api/helper/gemini";
 import {
   Card,
@@ -14,8 +14,13 @@ import { Button } from "~/components/ui/8bit/button";
 import { Progress } from "~/components/ui/8bit/progress";
 import { Alert, AlertTitle } from "~/components/ui/8bit/alert";
 import { ScrollArea } from "~/components/ui/8bit/scroll-area";
-import { Textarea } from "~/components/ui/8bit/textarea";
 import "~/components/ui/8bit/styles/retro.css";
+
+interface Lesson {
+  title: string;
+  text: string;
+  image: string | null;
+}
 
 export const Route = createFileRoute("/battle-royale/")({
   component: BattleRoyalePage,
@@ -74,10 +79,19 @@ function BattleRoyalePage() {
   const quizMutation = useGenerateQuiz();
 
   // --- Starea Jocului ---
-  const [lessonText, setLessonText] = useState("");
+  const [lessons, setLessons] = useState<Lesson[]>([]);
+  const [selectedLessonIndex, setSelectedLessonIndex] = useState<number | null>(null);
   const [gameStatus, setGameStatus] = useState<GameStatus>("idle");
   const [quiz, setQuiz] = useState<Question[]>([]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+
+  // --- Încărcare lecții ---
+  useEffect(() => {
+    fetch('/lessons.json')
+      .then(response => response.json())
+      .then(data => setLessons(data))
+      .catch(error => console.error('Error loading lessons:', error));
+  }, []);
 
   // --- Starea Battle Royale ---
   const [players, setPlayers] = useState<Player[]>([]);
@@ -89,15 +103,20 @@ function BattleRoyalePage() {
 
   // --- Handlers ---
   const handleStartBattle = () => {
-    if (!lessonText.trim()) {
-      alert("Te rog adaugă textul lecției în placeholder.");
+    if (selectedLessonIndex === null) {
+      alert("Te rog selectează o lecție.");
+      return;
+    }
+    const selectedLesson = lessons[selectedLessonIndex];
+    if (!selectedLesson) {
+      alert("Lecția selectată nu este validă.");
       return;
     }
     setGameStatus("loadingQuiz");
     setBattleLog([]);
     
     quizMutation.mutate(
-      { lessonTexts: [lessonText], numberOfQuestions: 10, difficulty: 6 },
+      { lessonTexts: [selectedLesson.text], numberOfQuestions: 10, difficulty: 6 },
       {
         onSuccess: (data) => {
           if (data.success && data.quiz && data.quiz.length > 0) {
@@ -196,14 +215,32 @@ function BattleRoyalePage() {
 
     // Verifică dacă mai sunt jucători în viață
     const activePlayers = updatedPlayers.filter((p) => !p.isEliminated);
+    const playerStatus = updatedPlayers.find((p) => p.isYou);
+    const isPlayerEliminated = playerStatus?.isEliminated || false;
     const nextQuestionIndex = currentQuestionIndex + 1;
 
-    if (activePlayers.length <= 1 || nextQuestionIndex >= quiz.length) {
+    // Termină jocul dacă:
+    // 1. Jucătorul a fost eliminat
+    // 2. Mai este un singur supraviețuitor
+    // 3. S-au terminat întrebările
+    if (isPlayerEliminated || activePlayers.length <= 1 || nextQuestionIndex >= quiz.length) {
+      if (isPlayerEliminated && activePlayers.length > 1) {
+        setBattleLog((prev) => [
+          `🎮 Joc terminat! Ai fost eliminat cu ${activePlayers.length} jucători încă în viață!`,
+          ...prev,
+        ]);
+      }
       setGameStatus("gameOver");
       if (activePlayers.length === 1 && activePlayers[0]) {
         setWinner(activePlayers[0]);
+      } else if (activePlayers.length === 0) {
+        setWinner(null); // No survivors
       } else {
-        setWinner(null); // Draw or no survivors
+        // Multiple survivors but player is eliminated - find the one with highest health
+        const bestPlayer = activePlayers.reduce((prev, current) => 
+          (prev.health > current.health) ? prev : current
+        );
+        setWinner(bestPlayer);
       }
     } else {
       setCurrentQuestionIndex(nextQuestionIndex);
@@ -212,7 +249,7 @@ function BattleRoyalePage() {
 
   const resetGame = () => {
     setGameStatus("idle");
-    setLessonText("");
+    setSelectedLessonIndex(null);
   };
 
   // --- Randare ---
@@ -221,23 +258,66 @@ function BattleRoyalePage() {
       case "idle":
         return (
           <Card>
-            <CardHeader>
-              <CardTitle>Pregătește Battle Royale</CardTitle>
-              <CardDescription>
-                Adaugă textul lecției. 4 jucători intră, doar 1 supraviețuiește!
+            <CardHeader className="text-center pb-6">
+              <CardTitle className="text-3xl mb-2"></CardTitle>
+              <CardDescription className="text-base">
+                Selectează o lecție. 10 jucători intră, doar 1 supraviețuiește! 🏆
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Textarea
-                value={lessonText}
-                onChange={(e) => setLessonText(e.target.value)}
-                placeholder="Introduceți textul lecției aici..."
-                rows={8}
-              />
+              {lessons.length === 0 ? (
+                <div className="flex flex-col items-center justify-center py-12">
+                  <Progress value={undefined} className="w-48 mb-4" />
+                  <p className="text-center text-muted-foreground">Se încarcă lecțiile...</p>
+                </div>
+              ) : (
+                <ScrollArea className="h-[450px] w-full pr-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 auto-rows-fr">
+                    {lessons.map((lesson, index) => (
+                      <Card
+                        key={index}
+                        className={`cursor-pointer transition-all duration-200 h-full ${
+                          selectedLessonIndex === index
+                            ? "border-[3px] border-primary bg-primary/20 shadow-lg shadow-primary/20"
+                            : "border-[3px] border-border hover:border-primary/50"
+                        }`}
+                        onClick={() => setSelectedLessonIndex(index)}
+                      >
+                        <CardHeader className="p-5 h-full">
+                          <div className="flex items-start gap-4 h-full">
+                            <div className={`shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm ${
+                              selectedLessonIndex === index
+                                ? "bg-primary text-primary-foreground"
+                                : "bg-muted text-muted-foreground"
+                            }`}>
+                              {index + 1}
+                            </div>
+                            <CardTitle className="text-sm leading-tight flex-1 pt-1">
+                              {lesson.title}
+                            </CardTitle>
+                            {selectedLessonIndex === index && (
+                              <div className="text-primary text-xl shrink-0">✓</div>
+                            )}
+                          </div>
+                        </CardHeader>
+                      </Card>
+                    ))}
+                  </div>
+                </ScrollArea>
+              )}
             </CardContent>
-            <CardFooter>
-              <Button onClick={handleStartBattle} className="w-full">
-                🎮 Start Battle Royale
+            <CardFooter className="flex flex-col gap-2 pt-6">
+              {selectedLessonIndex !== null && (
+                <div className="w-full text-center text-sm text-muted-foreground mb-2">
+                  ✨ Ai selectat: <span className="font-semibold text-foreground">{lessons[selectedLessonIndex]?.title}</span>
+                </div>
+              )}
+              <Button 
+                onClick={handleStartBattle} 
+                className="w-full text-lg py-6"
+                disabled={selectedLessonIndex === null}
+              >
+                {selectedLessonIndex === null ? "🎯 Selectează o lecție" : "🎮 Start Battle Royale"}
               </Button>
             </CardFooter>
           </Card>
@@ -382,7 +462,8 @@ function BattleRoyalePage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto p-4 md:p-8">
+    
+      <div className="max-w-7xl mx-auto p-4 md:p-8">
       <h1 className="text-4xl font-bold text-center mb-8 retro">
         ⚔️ Battle Royale Quiz ⚔️
       </h1>
