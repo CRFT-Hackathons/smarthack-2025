@@ -15,11 +15,13 @@ import { Route as TestCurriculumRouteImport } from './routes/test-curriculum'
 import { Route as QuickBattleLayoutRouteImport } from './routes/quick-battle/layout'
 import { Route as ProfileLayoutRouteImport } from './routes/profile/layout'
 import { Route as BattleRoyaleLayoutRouteImport } from './routes/battle-royale/layout'
+import { Route as ArenaLayoutRouteImport } from './routes/arena/layout'
 import { Route as dashboardLayoutRouteImport } from './routes/(dashboard)/layout'
 import { Route as authLayoutRouteImport } from './routes/(auth)/layout'
 import { Route as QuickBattleIndexRouteImport } from './routes/quick-battle/index'
 import { Route as ProfileIndexRouteImport } from './routes/profile/index'
 import { Route as BattleRoyaleIndexRouteImport } from './routes/battle-royale/index'
+import { Route as ArenaIndexRouteImport } from './routes/arena/index'
 import { Route as dashboardIndexRouteImport } from './routes/(dashboard)/index'
 import { Route as authSignUpRouteImport } from './routes/(auth)/sign-up'
 import { Route as authSignInRouteImport } from './routes/(auth)/sign-in'
@@ -56,6 +58,11 @@ const BattleRoyaleLayoutRoute = BattleRoyaleLayoutRouteImport.update({
   path: '/battle-royale',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArenaLayoutRoute = ArenaLayoutRouteImport.update({
+  id: '/arena',
+  path: '/arena',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const dashboardLayoutRoute = dashboardLayoutRouteImport.update({
   id: '/(dashboard)',
   getParentRoute: () => rootRouteImport,
@@ -78,6 +85,11 @@ const BattleRoyaleIndexRoute = BattleRoyaleIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => BattleRoyaleLayoutRoute,
+} as any)
+const ArenaIndexRoute = ArenaIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ArenaLayoutRoute,
 } as any)
 const dashboardIndexRoute = dashboardIndexRouteImport.update({
   id: '/',
@@ -106,6 +118,7 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
+  '/arena': typeof ArenaLayoutRouteWithChildren
   '/battle-royale': typeof BattleRoyaleLayoutRouteWithChildren
   '/profile': typeof ProfileLayoutRouteWithChildren
   '/quick-battle': typeof QuickBattleLayoutRouteWithChildren
@@ -116,6 +129,7 @@ export interface FileRoutesByFullPath {
   '/sign-in': typeof authSignInRoute
   '/sign-up': typeof authSignUpRoute
   '/': typeof dashboardIndexRoute
+  '/arena/': typeof ArenaIndexRoute
   '/battle-royale/': typeof BattleRoyaleIndexRoute
   '/profile/': typeof ProfileIndexRoute
   '/quick-battle/': typeof QuickBattleIndexRoute
@@ -129,6 +143,7 @@ export interface FileRoutesByTo {
   '/sign-in': typeof authSignInRoute
   '/sign-up': typeof authSignUpRoute
   '/': typeof dashboardIndexRoute
+  '/arena': typeof ArenaIndexRoute
   '/battle-royale': typeof BattleRoyaleIndexRoute
   '/profile': typeof ProfileIndexRoute
   '/quick-battle': typeof QuickBattleIndexRoute
@@ -138,6 +153,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/(auth)': typeof authLayoutRouteWithChildren
   '/(dashboard)': typeof dashboardLayoutRouteWithChildren
+  '/arena': typeof ArenaLayoutRouteWithChildren
   '/battle-royale': typeof BattleRoyaleLayoutRouteWithChildren
   '/profile': typeof ProfileLayoutRouteWithChildren
   '/quick-battle': typeof QuickBattleLayoutRouteWithChildren
@@ -148,6 +164,7 @@ export interface FileRoutesById {
   '/(auth)/sign-in': typeof authSignInRoute
   '/(auth)/sign-up': typeof authSignUpRoute
   '/(dashboard)/': typeof dashboardIndexRoute
+  '/arena/': typeof ArenaIndexRoute
   '/battle-royale/': typeof BattleRoyaleIndexRoute
   '/profile/': typeof ProfileIndexRoute
   '/quick-battle/': typeof QuickBattleIndexRoute
@@ -156,6 +173,7 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/arena'
     | '/battle-royale'
     | '/profile'
     | '/quick-battle'
@@ -166,6 +184,7 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/sign-up'
     | '/'
+    | '/arena/'
     | '/battle-royale/'
     | '/profile/'
     | '/quick-battle/'
@@ -179,6 +198,7 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/sign-up'
     | '/'
+    | '/arena'
     | '/battle-royale'
     | '/profile'
     | '/quick-battle'
@@ -187,6 +207,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/(auth)'
     | '/(dashboard)'
+    | '/arena'
     | '/battle-royale'
     | '/profile'
     | '/quick-battle'
@@ -197,6 +218,7 @@ export interface FileRouteTypes {
     | '/(auth)/sign-in'
     | '/(auth)/sign-up'
     | '/(dashboard)/'
+    | '/arena/'
     | '/battle-royale/'
     | '/profile/'
     | '/quick-battle/'
@@ -206,6 +228,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   authLayoutRoute: typeof authLayoutRouteWithChildren
   dashboardLayoutRoute: typeof dashboardLayoutRouteWithChildren
+  ArenaLayoutRoute: typeof ArenaLayoutRouteWithChildren
   BattleRoyaleLayoutRoute: typeof BattleRoyaleLayoutRouteWithChildren
   ProfileLayoutRoute: typeof ProfileLayoutRouteWithChildren
   QuickBattleLayoutRoute: typeof QuickBattleLayoutRouteWithChildren
@@ -259,6 +282,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BattleRoyaleLayoutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/arena': {
+      id: '/arena'
+      path: '/arena'
+      fullPath: '/arena'
+      preLoaderRoute: typeof ArenaLayoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/(dashboard)': {
       id: '/(dashboard)'
       path: ''
@@ -293,6 +323,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/battle-royale/'
       preLoaderRoute: typeof BattleRoyaleIndexRouteImport
       parentRoute: typeof BattleRoyaleLayoutRoute
+    }
+    '/arena/': {
+      id: '/arena/'
+      path: '/'
+      fullPath: '/arena/'
+      preLoaderRoute: typeof ArenaIndexRouteImport
+      parentRoute: typeof ArenaLayoutRoute
     }
     '/(dashboard)/': {
       id: '/(dashboard)/'
@@ -360,6 +397,18 @@ const dashboardLayoutRouteWithChildren = dashboardLayoutRoute._addFileChildren(
   dashboardLayoutRouteChildren,
 )
 
+interface ArenaLayoutRouteChildren {
+  ArenaIndexRoute: typeof ArenaIndexRoute
+}
+
+const ArenaLayoutRouteChildren: ArenaLayoutRouteChildren = {
+  ArenaIndexRoute: ArenaIndexRoute,
+}
+
+const ArenaLayoutRouteWithChildren = ArenaLayoutRoute._addFileChildren(
+  ArenaLayoutRouteChildren,
+)
+
 interface BattleRoyaleLayoutRouteChildren {
   BattleRoyaleIndexRoute: typeof BattleRoyaleIndexRoute
 }
@@ -397,6 +446,7 @@ const QuickBattleLayoutRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   authLayoutRoute: authLayoutRouteWithChildren,
   dashboardLayoutRoute: dashboardLayoutRouteWithChildren,
+  ArenaLayoutRoute: ArenaLayoutRouteWithChildren,
   BattleRoyaleLayoutRoute: BattleRoyaleLayoutRouteWithChildren,
   ProfileLayoutRoute: ProfileLayoutRouteWithChildren,
   QuickBattleLayoutRoute: QuickBattleLayoutRouteWithChildren,
