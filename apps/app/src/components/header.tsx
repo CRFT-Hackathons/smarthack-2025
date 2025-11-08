@@ -38,24 +38,21 @@ export default function Header() {
               <a href="#" className="hover:text-primary transition-colors">
                 Courses
               </a>
-              <a href="#" className="hover:text-primary transition-colors">
+              <Link to="/practice" className="hover:text-primary transition-colors">
                 Training
-              </a>
-              <Link
-                to="/arena"
-                className="hover:text-primary transition-colors"
-              >
+              </Link>
+              <Link to="/arena" className="hover:text-primary transition-colors">
                 Arena
               </Link>
               <a href="#" className="hover:text-primary transition-colors">
                 Guilds
               </a>
-              <a
-                href="#"
-                className="text-muted-foreground hover:text-primary transition-colors"
+              <Link
+                to="/leaderboard"
+                className="hover:text-primary transition-colors"
               >
                 Leaderboard
-              </a>
+              </Link>
             </nav>
           </div>
 

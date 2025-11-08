@@ -115,7 +115,9 @@ function ArenaPage() {
                 }}
               >
                 <div className="text-center">
-                  <p className="text-xl font-bold">1v1 Quiz Duel</p>
+                  <p className="text-xl font-bold text-white" style={{ textShadow: "2px 2px 4px rgba(0,0,0,0.9)" }}>
+                    1v1 Quiz Duel
+                  </p>
                 </div>
               </div>
 

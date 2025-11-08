@@ -98,7 +98,7 @@ function LessonBrowserPage() {
           if (data.success) {
             setDisplayedText(data.newLessonText ?? null);
           } else {
-            alert(`Eroare la personalizare: ${data.error}`);
+            alert(`Eroare la personalizare: ${data.error || 'Eroare necunoscută'}`);
           }
         },
         onError: (error) => {
@@ -152,7 +152,7 @@ function LessonBrowserPage() {
           if (data.success) {
             setClarificationResponse(data.clarificationText ?? null);
           } else {
-            setClarificationResponse(`Eroare de la AI: ${data.error}`);
+            setClarificationResponse(`Eroare de la AI: ${data.error || 'Eroare necunoscută'}`);
           }
         },
         onError: (error) => {
@@ -267,40 +267,40 @@ function LessonBrowserPage() {
                       </div>
                     </DialogHeader>
 
-                    <div className="grid gap-4 py-4">
-                      <Label
-                        htmlFor="clarificationQuestion"
-                        className="font-semibold"
-                      >
-                        Care este întrebarea ta?
-                      </Label>
-                      <Textarea
-                        id="clarificationQuestion"
-                        value={clarificationQuestion}
-                        onChange={(e) =>
-                          setClarificationQuestion(e.target.value)
-                        }
-                        placeholder="Ex: 'Poți să-mi dai un alt exemplu?', 'Ce înseamnă acest termen?'"
-                        className="h-24"
-                      />
-                    </div>
+                <div className="grid gap-4 py-4">
+                  <Label
+                    htmlFor="clarificationQuestion"
+                    className="font-semibold"
+                  >
+                    Care este întrebarea ta?
+                  </Label>
+                  <Textarea
+                    id="clarificationQuestion"
+                    value={clarificationQuestion}
+                    onChange={(e) =>
+                      setClarificationQuestion(e.target.value)
+                    }
+                    placeholder="Ex: 'Poți să-mi dai un alt exemplu?', 'Ce înseamnă acest termen?'"
+                    className="h-24"
+                  />
+                </div>
 
-                    <DialogFooter>
-                      <Button
-                        type="submit"
-                        disabled={clarificationMutation.isPending}
-                      >
-                        {clarificationMutation.isPending
-                          ? "Se gândește..."
-                          : "Întreabă AI-ul"}
-                      </Button>
-                    </DialogFooter>
-                  </form>
+                <DialogFooter>
+                  <Button
+                    type="submit"
+                    disabled={clarificationMutation.isPending}
+                  >
+                    {clarificationMutation.isPending
+                      ? "Se gândește..."
+                      : "Întreabă AI-ul"}
+                  </Button>
+                </DialogFooter>
+              </form>
 
-                  <div className="mt-4">
-                    {clarificationMutation.isPending && (
-                      <p>Se încarcă răspunsul...</p>
-                    )}
+              <div className="mt-4">
+                {clarificationMutation.isPending && (
+                  <p>Se încarcă răspunsul...</p>
+                )}
 
                     {clarificationResponse && (
                       <ScrollArea className="h-[250px] w-full rounded-md border p-4">

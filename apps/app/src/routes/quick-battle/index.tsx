@@ -1,6 +1,6 @@
 'use client';
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useGenerateQuiz } from "~/routes/api/helper/gemini";
 import {
   Card,
@@ -14,8 +14,13 @@ import { Button } from "~/components/ui/8bit/button";
 import { Progress } from "~/components/ui/8bit/progress";
 import { Alert, AlertTitle } from "~/components/ui/8bit/alert";
 import { ScrollArea } from "~/components/ui/8bit/scroll-area";
-import { Textarea } from "~/components/ui/8bit/textarea";
 import "~/components/ui/8bit/styles/retro.css";
+
+interface Lesson {
+  title: string;
+  text: string;
+  image: string | null;
+}
 
 export const Route = createFileRoute("/quick-battle/")({
   component: BattleQuizPage,
@@ -50,11 +55,20 @@ const HealthBar = ({ label, health }: { label: string; health: number }) => {
 function BattleQuizPage() {
   const quizMutation = useGenerateQuiz();
 
-  // --- Starea Jocului (Neschimbată) ---
-  const [lessonText, setLessonText] = useState("");
+  // --- Starea Jocului ---
+  const [lessons, setLessons] = useState<Lesson[]>([]);
+  const [selectedLessonIndex, setSelectedLessonIndex] = useState<number | null>(null);
   const [gameStatus, setGameStatus] = useState<GameStatus>("idle");
   const [quiz, setQuiz] = useState<Question[]>([]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+
+  // --- Încărcare lecții ---
+  useEffect(() => {
+    fetch('/lessons.json')
+      .then(response => response.json())
+      .then(data => setLessons(data))
+      .catch(error => console.error('Error loading lessons:', error));
+  }, []);
 
   // --- Starea Luptei (Neschimbată) ---
   const [playerHealth, setPlayerHealth] = useState(100);
@@ -64,16 +78,21 @@ function BattleQuizPage() {
 
   const DAMAGE_AMOUNT = 34;
 
-  // --- Handlerele de Logică (Neschimbate) ---
+  // --- Handlerele de Logică ---
   const handleStartBattle = () => {
-    if (!lessonText.trim()) {
-      alert("Te rog adaugă textul lecției în placeholder.");
+    if (selectedLessonIndex === null) {
+      alert("Te rog selectează o lecție.");
+      return;
+    }
+    const selectedLesson = lessons[selectedLessonIndex];
+    if (!selectedLesson) {
+      alert("Lecția selectată nu este validă.");
       return;
     }
     setGameStatus("loadingQuiz");
     setBattleLog([]);
     quizMutation.mutate(
-      { lessonTexts: [lessonText], numberOfQuestions: 5, difficulty: 6 },
+      { lessonTexts: [selectedLesson.text], numberOfQuestions: 5, difficulty: 6 },
       {
         onSuccess: (data) => {
           if (data.success && data.quiz && data.quiz.length > 0) {
@@ -139,11 +158,19 @@ function BattleQuizPage() {
     setBattleLog((prevLog) => [logMessage, ...prevLog]);
 
     const nextQuestionIndex = currentQuestionIndex + 1;
+    const gameEndsEarly = (newPlayerHealth <= 0 || newBotHealth <= 0) && nextQuestionIndex < quiz.length;
+    
     if (
       nextQuestionIndex >= quiz.length ||
       newPlayerHealth <= 0 ||
       newBotHealth <= 0
     ) {
+      if (gameEndsEarly) {
+        const earlyEndMessage = newPlayerHealth <= 0 
+          ? `💀 Joc terminat! Ai fost învins după ${currentQuestionIndex + 1} întrebări!`
+          : `🎉 Joc terminat! Ai învins bot-ul după ${currentQuestionIndex + 1} întrebări!`;
+        setBattleLog((prevLog) => [earlyEndMessage, ...prevLog]);
+      }
       setGameStatus("gameOver");
       setWinner(
         newPlayerHealth > newBotHealth
@@ -159,7 +186,7 @@ function BattleQuizPage() {
 
   const resetGame = () => {
     setGameStatus("idle");
-    setLessonText("");
+    setSelectedLessonIndex(null);
   };
 
   // --- Funcție ajutătoare pentru randarea stării ---
@@ -169,23 +196,66 @@ function BattleQuizPage() {
       case "idle":
         return (
           <Card>
-            <CardHeader>
-              <CardTitle>Pregătește Bătălia</CardTitle>
-              <CardDescription>
-                Adaugă textul lecției pe baza căruia vrei să fii testat.
+            <CardHeader className="text-center pb-6">
+              <CardTitle className="text-3xl mb-2">⚔️ Pregătește Bătălia ⚔️</CardTitle>
+              <CardDescription className="text-base">
+                Selectează o lecție și luptă 1v1 împotriva bot-ului! 🎯
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Textarea
-                value={lessonText}
-                onChange={(e) => setLessonText(e.target.value)}
-                placeholder="Introduceți textul lecției aici..."
-                rows={8}
-              />
+              {lessons.length === 0 ? (
+                <div className="flex flex-col items-center justify-center py-12">
+                  <Progress value={undefined} className="w-48 mb-4" />
+                  <p className="text-center text-muted-foreground">Se încarcă lecțiile...</p>
+                </div>
+              ) : (
+                <ScrollArea className="h-[450px] w-full pr-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 auto-rows-fr">
+                    {lessons.map((lesson, index) => (
+                      <Card
+                        key={index}
+                        className={`cursor-pointer transition-all duration-200 h-full ${
+                          selectedLessonIndex === index
+                            ? "border-[3px] border-primary bg-primary/20 shadow-lg shadow-primary/20"
+                            : "border-[3px] border-border hover:border-primary/50"
+                        }`}
+                        onClick={() => setSelectedLessonIndex(index)}
+                      >
+                        <CardHeader className="p-5 h-full">
+                          <div className="flex items-start gap-4 h-full">
+                            <div className={`shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm ${
+                              selectedLessonIndex === index
+                                ? "bg-primary text-primary-foreground"
+                                : "bg-muted text-muted-foreground"
+                            }`}>
+                              {index + 1}
+                            </div>
+                            <CardTitle className="text-sm leading-tight flex-1 pt-1">
+                              {lesson.title}
+                            </CardTitle>
+                            {selectedLessonIndex === index && (
+                              <div className="text-primary text-xl shrink-0">✓</div>
+                            )}
+                          </div>
+                        </CardHeader>
+                      </Card>
+                    ))}
+                  </div>
+                </ScrollArea>
+              )}
             </CardContent>
-            <CardFooter>
-              <Button onClick={handleStartBattle} className="w-full">
-                Start Battle
+            <CardFooter className="flex flex-col gap-2 pt-6">
+              {selectedLessonIndex !== null && (
+                <div className="w-full text-center text-sm text-muted-foreground mb-2">
+                  ✨ Ai selectat: <span className="font-semibold text-foreground">{lessons[selectedLessonIndex]?.title}</span>
+                </div>
+              )}
+              <Button 
+                onClick={handleStartBattle} 
+                className="w-full text-lg py-6"
+                disabled={selectedLessonIndex === null}
+              >
+                {selectedLessonIndex === null ? "🎯 Selectează o lecție" : "⚔️ Start Battle"}
               </Button>
             </CardFooter>
           </Card>
