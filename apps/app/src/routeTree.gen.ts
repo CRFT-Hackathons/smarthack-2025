@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as UiRouteImport } from './routes/ui'
+import { Route as TestQuizRouteImport } from './routes/test-quiz'
 import { Route as TestCurriculumRouteImport } from './routes/test-curriculum'
 import { Route as SkillTreeRouteImport } from './routes/skill-tree'
 import { Route as dashboardLayoutRouteImport } from './routes/(dashboard)/layout'
@@ -23,6 +24,11 @@ import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 const UiRoute = UiRouteImport.update({
   id: '/ui',
   path: '/ui',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestQuizRoute = TestQuizRouteImport.update({
+  id: '/test-quiz',
+  path: '/test-quiz',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TestCurriculumRoute = TestCurriculumRouteImport.update({
@@ -72,6 +78,7 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/skill-tree': typeof SkillTreeRoute
   '/test-curriculum': typeof TestCurriculumRoute
+  '/test-quiz': typeof TestQuizRoute
   '/ui': typeof UiRoute
   '/forgot-password': typeof authForgotPasswordRoute
   '/sign-in': typeof authSignInRoute
@@ -82,6 +89,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/skill-tree': typeof SkillTreeRoute
   '/test-curriculum': typeof TestCurriculumRoute
+  '/test-quiz': typeof TestQuizRoute
   '/ui': typeof UiRoute
   '/forgot-password': typeof authForgotPasswordRoute
   '/sign-in': typeof authSignInRoute
@@ -95,6 +103,7 @@ export interface FileRoutesById {
   '/(dashboard)': typeof dashboardLayoutRouteWithChildren
   '/skill-tree': typeof SkillTreeRoute
   '/test-curriculum': typeof TestCurriculumRoute
+  '/test-quiz': typeof TestQuizRoute
   '/ui': typeof UiRoute
   '/(auth)/forgot-password': typeof authForgotPasswordRoute
   '/(auth)/sign-in': typeof authSignInRoute
@@ -107,6 +116,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/skill-tree'
     | '/test-curriculum'
+    | '/test-quiz'
     | '/ui'
     | '/forgot-password'
     | '/sign-in'
@@ -117,6 +127,7 @@ export interface FileRouteTypes {
   to:
     | '/skill-tree'
     | '/test-curriculum'
+    | '/test-quiz'
     | '/ui'
     | '/forgot-password'
     | '/sign-in'
@@ -129,6 +140,7 @@ export interface FileRouteTypes {
     | '/(dashboard)'
     | '/skill-tree'
     | '/test-curriculum'
+    | '/test-quiz'
     | '/ui'
     | '/(auth)/forgot-password'
     | '/(auth)/sign-in'
@@ -142,6 +154,7 @@ export interface RootRouteChildren {
   dashboardLayoutRoute: typeof dashboardLayoutRouteWithChildren
   SkillTreeRoute: typeof SkillTreeRoute
   TestCurriculumRoute: typeof TestCurriculumRoute
+  TestQuizRoute: typeof TestQuizRoute
   UiRoute: typeof UiRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
@@ -153,6 +166,13 @@ declare module '@tanstack/react-router' {
       path: '/ui'
       fullPath: '/ui'
       preLoaderRoute: typeof UiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/test-quiz': {
+      id: '/test-quiz'
+      path: '/test-quiz'
+      fullPath: '/test-quiz'
+      preLoaderRoute: typeof TestQuizRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/test-curriculum': {
@@ -254,6 +274,7 @@ const rootRouteChildren: RootRouteChildren = {
   dashboardLayoutRoute: dashboardLayoutRouteWithChildren,
   SkillTreeRoute: SkillTreeRoute,
   TestCurriculumRoute: TestCurriculumRoute,
+  TestQuizRoute: TestQuizRoute,
   UiRoute: UiRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
