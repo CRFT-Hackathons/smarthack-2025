@@ -29,6 +29,7 @@
     "@tanstack/react-router-ssr-query": "^1.133.36",
     "@tanstack/react-start": "catalog:tanstack",
     "@vitejs/plugin-react": "catalog:react",
+    "@xyflow/react": "^12.9.2",
     "nitro": "3.0.1-alpha.0",
     "react": "catalog:react",
     "react-dom": "catalog:react",

@@ -1,3 +1,4 @@
 @import "tailwindcss";
 @import "@project/theme/tailwind";
 @import "@project/ui/css";
+@import "@xyflow/react/dist/style.css";
