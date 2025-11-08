@@ -14,16 +14,16 @@ import { Route as TestQuizRouteImport } from './routes/test-quiz'
 import { Route as TestCurriculumRouteImport } from './routes/test-curriculum'
 import { Route as QuickBattleLayoutRouteImport } from './routes/quick-battle/layout'
 import { Route as ProfileLayoutRouteImport } from './routes/profile/layout'
+import { Route as PracticeLayoutRouteImport } from './routes/practice/layout'
 import { Route as BattleRoyaleLayoutRouteImport } from './routes/battle-royale/layout'
 import { Route as ArenaLayoutRouteImport } from './routes/arena/layout'
-import { Route as PracticeLayoutRouteImport } from './routes/practice/layout'
 import { Route as dashboardLayoutRouteImport } from './routes/(dashboard)/layout'
 import { Route as authLayoutRouteImport } from './routes/(auth)/layout'
 import { Route as QuickBattleIndexRouteImport } from './routes/quick-battle/index'
 import { Route as ProfileIndexRouteImport } from './routes/profile/index'
+import { Route as PracticeIndexRouteImport } from './routes/practice/index'
 import { Route as BattleRoyaleIndexRouteImport } from './routes/battle-royale/index'
 import { Route as ArenaIndexRouteImport } from './routes/arena/index'
-import { Route as PracticeIndexRouteImport } from './routes/practice/index'
 import { Route as dashboardIndexRouteImport } from './routes/(dashboard)/index'
 import { Route as authSignUpRouteImport } from './routes/(auth)/sign-up'
 import { Route as authSignInRouteImport } from './routes/(auth)/sign-in'
@@ -55,6 +55,11 @@ const ProfileLayoutRoute = ProfileLayoutRouteImport.update({
   path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PracticeLayoutRoute = PracticeLayoutRouteImport.update({
+  id: '/practice',
+  path: '/practice',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BattleRoyaleLayoutRoute = BattleRoyaleLayoutRouteImport.update({
   id: '/battle-royale',
   path: '/battle-royale',
@@ -63,9 +68,6 @@ const BattleRoyaleLayoutRoute = BattleRoyaleLayoutRouteImport.update({
 const ArenaLayoutRoute = ArenaLayoutRouteImport.update({
   id: '/arena',
   path: '/arena',
-const PracticeLayoutRoute = PracticeLayoutRouteImport.update({
-  id: '/practice',
-  path: '/practice',
   getParentRoute: () => rootRouteImport,
 } as any)
 const dashboardLayoutRoute = dashboardLayoutRouteImport.update({
@@ -86,6 +88,11 @@ const ProfileIndexRoute = ProfileIndexRouteImport.update({
   path: '/',
   getParentRoute: () => ProfileLayoutRoute,
 } as any)
+const PracticeIndexRoute = PracticeIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PracticeLayoutRoute,
+} as any)
 const BattleRoyaleIndexRoute = BattleRoyaleIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -95,10 +102,6 @@ const ArenaIndexRoute = ArenaIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => ArenaLayoutRoute,
-const PracticeIndexRoute = PracticeIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => PracticeLayoutRoute,
 } as any)
 const dashboardIndexRoute = dashboardIndexRouteImport.update({
   id: '/',
@@ -295,6 +298,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfileLayoutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/practice': {
+      id: '/practice'
+      path: '/practice'
+      fullPath: '/practice'
+      preLoaderRoute: typeof PracticeLayoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/battle-royale': {
       id: '/battle-royale'
       path: '/battle-royale'
@@ -307,11 +317,6 @@ declare module '@tanstack/react-router' {
       path: '/arena'
       fullPath: '/arena'
       preLoaderRoute: typeof ArenaLayoutRouteImport
-    '/practice': {
-      id: '/practice'
-      path: '/practice'
-      fullPath: '/practice'
-      preLoaderRoute: typeof PracticeLayoutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(dashboard)': {
@@ -342,6 +347,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfileIndexRouteImport
       parentRoute: typeof ProfileLayoutRoute
     }
+    '/practice/': {
+      id: '/practice/'
+      path: '/'
+      fullPath: '/practice/'
+      preLoaderRoute: typeof PracticeIndexRouteImport
+      parentRoute: typeof PracticeLayoutRoute
+    }
     '/battle-royale/': {
       id: '/battle-royale/'
       path: '/'
@@ -355,12 +367,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/arena/'
       preLoaderRoute: typeof ArenaIndexRouteImport
       parentRoute: typeof ArenaLayoutRoute
-    '/practice/': {
-      id: '/practice/'
-      path: '/'
-      fullPath: '/practice/'
-      preLoaderRoute: typeof PracticeIndexRouteImport
-      parentRoute: typeof PracticeLayoutRoute
     }
     '/(dashboard)/': {
       id: '/(dashboard)/'
