@@ -323,12 +323,12 @@ export async function generateLesson(
     despre subiectul: "${lessonTitle}" (${lessonDescription}).
 
     IMPORTANT: Tot textul de ieșire trebuie să fie **exclusiv în limba română**.
+    IMPORTANT: Returneaza doar lectia in format markdown, niciun mesaj extra, lectia sa fie detaliata, fara teste aditionale, si sa contina exemple.
 
     Lecția trebuie să includă:
     1.  **Introducere:** O scurtă prezentare generală de un paragraf.
     2.  **Concepte Cheie:** 3-5 puncte cheie care explică ideile principale din manual.
     3.  **Exemplu Practic:** Un exemplu clar bazat pe conținutul manualului.
-    4.  **Test Rapid:** O singură întrebare grilă pentru verificarea cunoștințelor.
   `;
 
   // 1. Generate the lesson text
