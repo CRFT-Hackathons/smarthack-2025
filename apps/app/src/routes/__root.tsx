@@ -22,6 +22,12 @@ export const Route = createRootRouteWithContext<{ client: QueryClient }>()({
       { title: "Project/app" },
     ],
     links: [{ rel: "stylesheet", href: styles }],
+    // scripts: [
+    //   {
+    //     src: "//unpkg.com/react-scan/dist/auto.global.js",
+    //     crossOrigin: "anonymous",
+    //   },
+    // ],
   }),
   component: RootComponent,
 });
