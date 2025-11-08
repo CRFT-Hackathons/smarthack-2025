@@ -1,8 +1,9 @@
 import { authKit } from "@project/auth-kit";
 // import { Button } from "@project/ui";
 import { createFileRoute, Outlet } from "@tanstack/react-router";
+import Header from "~/components/header";
 
-import { ThemeToggle } from "~/components/theme-toggle";
+import { ThemeSelector, ThemeToggle } from "~/components/theme-toggle";
 
 import { auth } from "~/lib/auth";
 
@@ -16,21 +17,12 @@ function RouteComponent() {
   const ctx = Route.useRouteContext();
 
   return (
-    <div>
-      <ThemeToggle />
-      {/*<p>user: {ctx.session.user.name}</p>
-      <Button
-        onClick={() =>
-          authKit.sdk.signOut({
-            fetchOptions: {
-              onSuccess: () => navigate({ to: "/sign-in" }),
-            },
-          })
-        }
-      >
-        Sign out
-      </Button>*/}
-      <Outlet />
+    <div className="min-h-screen bg-cover bg-center bg-fixed bg-no-repeat bg-image">
+      <Header />
+      <ThemeSelector />
+      <div className="max-w-7xl p-8 md:p-0 container mx-auto mt-4">
+        <Outlet />
+      </div>
     </div>
   );
 }
