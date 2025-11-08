@@ -5,6 +5,7 @@ import { Palette, theme } from "~/lib/theme";
 import Moon from "~icons/iconoir/half-moon";
 import Laptop from "~icons/iconoir/laptop";
 import Sun from "~icons/iconoir/sun-light";
+import PixelarticonsPlay from "~icons/pixelarticons/play";
 import { Button } from "./ui/8bit";
 import {
   Select,
@@ -46,12 +47,8 @@ export function ThemeSelector() {
       <SelectContent>
         {theme.palettes.map((theme) => (
           <SelectItem key={theme.name} value={theme.name}>
+            <PixelarticonsPlay className="w-4 h-4" />
             <div className="flex items-center gap-2">
-              <span
-                aria-hidden
-                className="inline-block h-3 w-3 rounded-sm border border-foreground"
-                style={{ backgroundColor: theme.color }}
-              />
               <span className="capitalize">{theme.name}</span>
             </div>
           </SelectItem>

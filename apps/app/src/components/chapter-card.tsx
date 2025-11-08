@@ -49,7 +49,7 @@ const ChapterCard = ({
 
   return (
     <Card
-      className={`border-border hover:border-primary/50 transition-all cursor-pointer group ${
+      className={`border-border transition-all cursor-pointer group ${
         status === "locked"
           ? "opacity-60"
           : "hover:shadow-lg hover:shadow-primary/20"
