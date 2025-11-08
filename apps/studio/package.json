@@ -1,0 +1,45 @@
+{
+  "name": "@project/studio",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "node .output/server/index.mjs",
+    "start": "node .output/server/index.mjs",
+    "lint": "biome check . --write",
+    "format": "biome format . --write",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@project/auth-kit": "workspace:*",
+    "@project/db": "workspace:*",
+    "@project/theme": "workspace:*",
+    "@project/ui": "workspace:*",
+    "@project/utils": "workspace:*",
+    "@tailwindcss/vite": "catalog:styling",
+    "@tanstack/devtools-vite": "^0.3.11",
+    "@tanstack/react-devtools": "^0.8.0",
+    "@tanstack/react-form": "catalog:tanstack",
+    "@tanstack/react-query": "^5.90.5",
+    "@tanstack/react-query-devtools": "^5.90.2",
+    "@tanstack/react-router": "catalog:tanstack",
+    "@tanstack/react-router-devtools": "^1.133.36",
+    "@tanstack/react-router-ssr-query": "^1.133.36",
+    "@tanstack/react-start": "catalog:tanstack",
+    "@vitejs/plugin-react": "catalog:react",
+    "nitro": "3.0.1-alpha.0",
+    "react": "catalog:react",
+    "react-dom": "catalog:react",
+    "tailwindcss": "catalog:styling",
+    "valibot": "catalog:",
+    "vite": "catalog:"
+  },
+  "devDependencies": {
+    "@project/tsconfig": "workspace:*",
+    "@types/react": "catalog:react",
+    "@types/react-dom": "catalog:react",
+    "vite-tsconfig-paths": "^5.1.4"
+  }
+}
