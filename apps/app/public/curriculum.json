@@ -1,0 +1,474 @@
+{
+  "curriculum": [
+    {
+      "title": "Lecția 1: Scrierea și citirea numerelor naturale",
+      "description": "Explorarea sistemului zecimal, ordinea cifrelor, clase, descompunerea zecimală și tipuri de numere."
+    },
+    {
+      "title": "Lecția 2: Reprezentarea, compararea și ordonarea numerelor naturale; aproximări, estimări",
+      "description": "Studiul axei numerelor, tehnicilor de comparare și ordonare, precum și al aproximărilor și estimărilor."
+    },
+    {
+      "title": "Lecția 3: Adunarea numerelor naturale, proprietăți",
+      "description": "Noțiuni fundamentale despre adunare și proprietățile sale: comutativitate, asociativitate și elementul neutru."
+    },
+    {
+      "title": "Lecția 4: Scăderea numerelor naturale",
+      "description": "Introducerea scăderii ca operație inversă adunării și legătura cu relațiile de egalitate și inegalitate."
+    },
+    {
+      "title": "Lecția 5: Înmulțirea numerelor naturale, proprietăți",
+      "description": "Definiția înmulțirii, proprietățile sale (comutativitate, asociativitate, distributivitate) și rolul în egalități/inegalități."
+    },
+    {
+      "title": "Lecția 6: Factor comun",
+      "description": "Înțelegerea conceptului de factor comun și aplicarea acestuia în calcule."
+    },
+    {
+      "title": "Lecție de recapitulare și evaluare: Operații cu numere naturale",
+      "description": "Revizuirea și evaluarea cunoștințelor despre operațiile și proprietățile numerelor naturale."
+    },
+    {
+      "title": "Lecția 7: Împărțirea cu rest 0 a numerelor naturale",
+      "description": "Definiția împărțirii exacte, elementele acesteia și relația cu operațiile de egalitate și inegalitate."
+    },
+    {
+      "title": "Lecția 8: Împărțirea cu rest a numerelor naturale",
+      "description": "Explorarea împărțirii cu rest, teorema împărțirii cu rest și aplicarea acesteia."
+    },
+    {
+      "title": "Lecția 9: Puterea cu exponent natural a unui număr natural. Pătratul unui număr natural",
+      "description": "Studiul puterilor numerelor naturale, proprietățile ultimei cifre și conceptul de pătrat perfect."
+    },
+    {
+      "title": "Lecția 10: Reguli de calcul cu puteri",
+      "description": "Învățarea regulilor de înmulțire, împărțire și ridicare la putere a puterilor cu aceeași bază/exponent."
+    },
+    {
+      "title": "Lecția 11: Compararea puterilor",
+      "description": "Tehnici de comparare a puterilor cu baze sau exponenți diferiți."
+    },
+    {
+      "title": "Lecția 12: Scrierea în baza 10. Scrierea în baza 2",
+      "description": "Analiza sistemelor de numerație zecimal și binar, incluzând conversiile între acestea."
+    },
+    {
+      "title": "Lecția 13: Ordinea efectuării operațiilor; utilizarea parantezelor: rotunde, pătrate și acolade",
+      "description": "Reguli privind ordinea efectuării operațiilor aritmetice și utilizarea corectă a parantezelor."
+    },
+    {
+      "title": "Lecție de recapitulare și evaluare: Operații cu numere naturale",
+      "description": "Revizuirea și evaluarea cunoștințelor despre operațiile cu numere naturale, puteri și ordinea operațiilor."
+    },
+    {
+      "title": "Lecția 1: Metoda reducerii la unitate",
+      "description": "Aplicarea metodei de reducere la unitate pentru rezolvarea problemelor cu dependențe directe sau inverse."
+    },
+    {
+      "title": "Lecția 2: Metoda comparației",
+      "description": "Utilizarea metodei comparației prin eliminarea necunoscutelor (scădere sau substituție)."
+    },
+    {
+      "title": "Lecția 3: Metoda figurativă",
+      "description": "Rezolvarea problemelor prin reprezentări grafice (segmente), inclusiv cazuri cu sumă/diferență și cât."
+    },
+    {
+      "title": "Lecția 4: Metoda mersului invers",
+      "description": "Abordarea problemelor prin descompunere și rezolvare în ordine inversă a operațiilor."
+    },
+    {
+      "title": "Lecția 5: Metoda falsei ipoteze",
+      "description": "Rezolvarea problemelor prin formularea unei ipoteze inițiale și ajustarea acesteia."
+    },
+    {
+      "title": "Lecție de recapitulare și evaluare: Metode aritmetice de rezolvare a problemelor",
+      "description": "Revizuirea și evaluarea metodelor aritmetice pentru rezolvarea problemelor."
+    },
+    {
+      "title": "Lecția 1: Divizibilitatea numerelor naturale",
+      "description": "Înțelegerea conceptelor de divizor, multiplu, divizori comuni și multipli comuni."
+    },
+    {
+      "title": "Lecția 2: Criterii de divizibilitate",
+      "description": "Studiul criteriilor de divizibilitate cu 2, 5, 10^n, 3 și 9."
+    },
+    {
+      "title": "Lecția 3: Numere prime. Numere compuse",
+      "description": "Definiția și recunoașterea numerelor prime și a numerelor compuse."
+    },
+    {
+      "title": "Lecție de recapitulare și evaluare: Divizibilitatea numerelor naturale",
+      "description": "Revizuirea și evaluarea cunoștințelor despre divizibilitate, numere prime și compuse."
+    },
+    {
+      "title": "Lecția 1: Fracții ordinare. Fracții echivalente. Procente",
+      "description": "Introducerea fracțiilor ordinare, tipurile acestora și conceptul de procente."
+    },
+    {
+      "title": "Lecția 2: Compararea fracțiilor cu același numitor/numărător. Reprezentarea fracțiilor ordinare pe axa numerelor",
+      "description": "Tehnici de comparare și ordonare a fracțiilor, precum și reprezentarea lor grafică."
+    },
+    {
+      "title": "Lecția 3: Introducerea și scoaterea întregilor dintr-o fracție",
+      "description": "Lucrul cu numere mixte, incluzând transformarea acestora în fracții și invers."
+    },
+    {
+      "title": "Lecția 4: Cel mai mare divizor comun a două numere naturale. Amplificarea și simplificarea fracțiilor. Fracții ireductibile",
+      "description": "Calculul c.m.m.d.c., tehnicile de amplificare/simplificare și conceptul de fracții ireductibile."
+    },
+    {
+      "title": "Lecția 5: Cel mai mic multiplu comun a două numere naturale. Aducerea fracțiilor la un numitor comun",
+      "description": "Calculul c.m.m.m.c. și utilizarea acestuia pentru aducerea fracțiilor la un numitor comun."
+    },
+    {
+      "title": "Lecția 6: Adunarea și scăderea fracțiilor",
+      "description": "Efectuarea adunărilor și scăderilor de fracții cu numitori egali și diferiți."
+    },
+    {
+      "title": "Lecția 7: Înmulțirea fracțiilor",
+      "description": "Reguli de înmulțire a unui număr natural cu o fracție și a două fracții ordinare."
+    },
+    {
+      "title": "Lecția 8: Împărțirea fracțiilor ordinare",
+      "description": "Înțelegerea inversei unei fracții și regulile de împărțire a fracțiilor ordinare."
+    },
+    {
+      "title": "Lecția 9: Puterea cu exponent natural a unei fracții ordinare",
+      "description": "Ridicarea la putere a fracțiilor și aplicarea regulilor de calcul cu puteri."
+    },
+    {
+      "title": "Lecția 10: Fracții/procente dintr-un număr natural sau dintr-o fracție ordinară",
+      "description": "Calcularea unei fracții sau a unui procent dintr-un număr sau dintr-o altă fracție."
+    },
+    {
+      "title": "Lecție de recapitulare și evaluare: Fracții ordinare",
+      "description": "Revizuirea și evaluarea cunoștințelor despre fracții ordinare și operațiile cu acestea."
+    },
+    {
+      "title": "Lecția 1: Fracții zecimale; scrierea fracțiilor ordinare cu numitori puteri ale lui 10 sub forma de fracții zecimale; transformarea unei fracții zecimale cu un număr finit de zecimale nenule în fracție ordinară",
+      "description": "Definiția fracțiilor zecimale, scrierea și transformarea lor în fracții ordinare."
+    },
+    {
+      "title": "Lecția 2: Aproximări; compararea, ordonarea și reprezentarea pe axa numerelor a unor fracții zecimale cu un număr finit de zecimale nenule",
+      "description": "Tehnici de aproximare, rotunjire, estimare, comparare, ordonare și reprezentare grafică a fracțiilor zecimale."
+    },
+    {
+      "title": "Lecția 3: Adunarea și scăderea fracțiilor zecimale cu un număr finit de zecimale nenule",
+      "description": "Reguli pentru efectuarea adunărilor și scăderilor cu fracții zecimale."
+    },
+    {
+      "title": "Lecția 4: Înmulțirea fracțiilor zecimale cu un număr finit de zecimale nenule",
+      "description": "Reguli de înmulțire a fracțiilor zecimale cu puteri ale lui 10, cu numere naturale și între ele."
+    },
+    {
+      "title": "Lecția 5: Împărțirea a două numere naturale cu rezultat fracție zecimală; aplicație: media aritmetică a două sau mai multe numere naturale; transformarea unei fracții ordinare într-o fracție zecimală; periodicitate",
+      "description": "Împărțirea numerelor naturale cu rezultat zecimal, calculul mediei aritmetice și conceptul de fracții zecimale periodice."
+    },
+    {
+      "title": "Lecția 6: Împărțirea unei fracții zecimale cu un număr finit de zecimale nenule la un număr natural nenul; împărțirea a două fracții zecimale cu un număr finit de zecimale nenule. Transformarea unei fracții zecimale periodice în fracție ordinară",
+      "description": "Reguli de împărțire a fracțiilor zecimale și transformarea fracțiilor zecimale periodice în ordinare."
+    },
+    {
+      "title": "Lecția 7: Număr rațional pozitiv; ordinea efectuării operațiilor cu numere raționale pozitive",
+      "description": "Introducerea numerelor raționale pozitive și stabilirea ordinii operațiilor cu acestea."
+    },
+    {
+      "title": "Lecția 8: Metode aritmetice pentru rezolvarea problemelor cu fracții în care intervin și unități de măsură pentru lungime, arie, volum, capacitate, masă, timp și unități monetare",
+      "description": "Aplicarea metodelor aritmetice la probleme complexe cu fracții și unități de măsură."
+    },
+    {
+      "title": "Lecția 9: Probleme de organizare a datelor. Frecvență. Grafice cu bare. Grafice cu linii. Media unui set de date statistice",
+      "description": "Colectarea, organizarea și reprezentarea datelor statistice, calculul frecvenței și al mediei."
+    },
+    {
+      "title": "Lecție de recapitulare și evaluare: Fracții zecimale",
+      "description": "Revizuirea și evaluarea cunoștințelor despre fracții zecimale și aplicațiile acestora."
+    },
+    {
+      "title": "Lecția 1: Punct, dreaptă, plan, semiplan, semidreaptă, segment de dreaptă",
+      "description": "Definiții și proprietăți ale elementelor geometrice fundamentale."
+    },
+    {
+      "title": "Lecția 2: Pozițiile relative ale unui punct față de o dreaptă. Puncte coliniare. Pozițiile relative a două drepte: drepte concurente, drepte paralele",
+      "description": "Studiul pozițiilor punctelor față de drepte și a pozițiilor relative ale dreptelor în plan."
+    },
+    {
+      "title": "Lecția 3: Lungimea unui segment. Distanța dintre două puncte. Segmente congruente",
+      "description": "Măsurarea segmentelor, calculul distanțelor și definirea segmentelor congruente."
+    },
+    {
+      "title": "Lecția 4: Mijlocul unui segment. Simetricul unui punct față de un punct",
+      "description": "Determinarea mijlocului unui segment și construcția simetricului unui punct."
+    },
+    {
+      "title": "Lecția 5: Unghi: definiție, notații, elemente. Interiorul unui unghi, exteriorul unui unghi",
+      "description": "Definiția unghiului, elementele sale și pozițiile relative ale punctelor față de un unghi."
+    },
+    {
+      "title": "Lecția 6: Măsura unui unghi. Unghiuri congruente (măsurarea și construcția cu raportorul)",
+      "description": "Măsurarea unghiurilor cu raportorul și construcția unghiurilor congruente."
+    },
+    {
+      "title": "Lecția 7: Clasificarea unghiurilor. Calcule cu măsuri de unghiuri",
+      "description": "Clasificarea unghiurilor (ascuțit, drept, obtuz, nul, alungit) și efectuarea operațiilor cu măsurile acestora."
+    },
+    {
+      "title": "Lecția 8: Figuri congruente. Axa de simetrie",
+      "description": "Definiția figurilor congruente și a axei de simetrie în geometrie."
+    },
+    {
+      "title": "Lecția 9: Unități de măsură pentru lungime. Perimetrul",
+      "description": "Multiplii și submultiplii metrului, transformări și calculul perimetrelor figurilor geometrice."
+    },
+    {
+      "title": "Lecția 10: Unități de măsură pentru arie. Aplicații: aria pătratului/dreptunghiului",
+      "description": "Unități de măsură pentru arie, transformări și calculul ariilor pătratului și dreptunghiului."
+    },
+    {
+      "title": "Lecția 11: Unități de măsură pentru volum. Volumul cubului și al paralelipipedului dreptunghic",
+      "description": "Unități de măsură pentru volum, transformări, calculul volumului cubului și al paralelipipedului dreptunghic."
+    },
+    {
+      "title": "Lecție de recapitulare și evaluare: Elemente de geometrie și unități de măsură",
+      "description": "Revizuirea și evaluarea cunoștințelor despre elemente de geometrie și unități de măsură."
+    }
+  ],
+  "skillTree": {
+    "Matematică": {
+      "capitolul_1": {
+        "titlu": "Operații cu numere naturale",
+        "subcapitole": [
+          {
+            "titlu": "Scrierea și citirea numerelor naturale",
+            "descriere": "Sistemul zecimal, ordinea cifrelor, clase, descompunere zecimală, numere pare/impare, șirul numerelor naturale."
+          },
+          {
+            "titlu": "Reprezentarea pe axa numerelor. Compararea și ordonarea numerelor naturale; aproximări, estimări",
+            "descriere": "Axa numerelor, comparații, rotunjiri, estimări."
+          },
+          {
+            "titlu": "Adunarea numerelor naturale, proprietăți",
+            "descriere": "Noțiuni introductive, proprietăți (comutativitate, asociativitate, element neutru), legătura cu egalități/inegalități."
+          },
+          {
+            "titlu": "Scăderea numerelor naturale",
+            "descriere": "Noțiuni introductive, legătura cu egalități/inegalități, proba adunării/scăderii."
+          },
+          {
+            "titlu": "Înmulțirea numerelor naturale, proprietăți",
+            "descriere": "Noțiuni introductive, proprietăți (comutativitate, asociativitate, element neutru, distributivitate), legătura cu egalități/inegalități."
+          },
+          {
+            "titlu": "Factor comun",
+            "descriere": "Noțiunea de factor comun și utilizarea sa."
+          },
+          {
+            "titlu": "Împărțirea cu rest 0 a numerelor naturale",
+            "descriere": "Noțiuni introductive, împărțirea exactă cu numere de o singură/mai multe cifre, legătura cu egalități/inegalități."
+          },
+          {
+            "titlu": "Împărțirea cu rest a numerelor naturale",
+            "descriere": "Noțiuni introductive, împărțirea cu rest cu numere de o singură/mai multe cifre, proprietatea restului."
+          },
+          {
+            "titlu": "Puterea cu exponent natural a unui număr natural. Pătratul unui număr natural",
+            "descriere": "Definiția puterii, ultima cifră a puterilor, pătratul unui număr natural, pătrate perfecte."
+          },
+          {
+            "titlu": "Reguli de calcul cu puteri",
+            "descriere": "Înmulțirea/împărțirea puterilor cu aceeași bază/exponent, puterea unei puteri, puterea unui produs/cât."
+          },
+          {
+            "titlu": "Compararea puterilor",
+            "descriere": "Compararea puterilor cu baze sau exponenți diferiți, strategii de comparație."
+          },
+          {
+            "titlu": "Scrierea în baza 10. Scrierea în baza 2",
+            "descriere": "Sistemul zecimal, sistemul binar, conversii."
+          },
+          {
+            "titlu": "Ordinea efectuării operațiilor; utilizarea parantezelor: rotunde, pătrate și acolade",
+            "descriere": "Ordinea operațiilor, utilizarea parantezelor."
+          }
+        ]
+      },
+      "capitolul_2": {
+        "titlu": "Metode aritmetice de rezolvare a problemelor",
+        "subcapitole": [
+          {
+            "titlu": "Metoda reducerii la unitate",
+            "descriere": "Rezolvarea problemelor cu dependențe directe sau inverse prin reducerea la unitate."
+          },
+          {
+            "titlu": "Metoda comparației",
+            "descriere": "Eliminarea necunoscutelor prin scădere sau substituție în probleme comparative."
+          },
+          {
+            "titlu": "Metoda figurativă",
+            "descriere": "Rezolvarea problemelor prin reprezentări grafice (segmente), cazuri cu sumă/diferență și cât."
+          },
+          {
+            "titlu": "Metoda mersului invers",
+            "descriere": "Descompunerea problemelor și rezolvarea acestora în ordine inversă a operațiilor."
+          },
+          {
+            "titlu": "Metoda falsei ipoteze",
+            "descriere": "Rezolvarea problemelor prin formularea unei ipoteze inițiale și ajustarea acesteia."
+          }
+        ]
+      },
+      "capitolul_3": {
+        "titlu": "Divizibilitatea numerelor naturale",
+        "subcapitole": [
+          {
+            "titlu": "Divizibilitatea numerelor naturale",
+            "descriere": "Conceptele de divizor, multiplu, divizori comuni și multipli comuni."
+          },
+          {
+            "titlu": "Criterii de divizibilitate",
+            "descriere": "Studiul criteriilor de divizibilitate cu 2, 5, 10^n, 3 și 9."
+          },
+          {
+            "titlu": "Numere prime. Numere compuse",
+            "descriere": "Definiția și recunoașterea numerelor prime și a numerelor compuse."
+          }
+        ]
+      },
+      "capitolul_4": {
+        "titlu": "Fracții ordinare",
+        "subcapitole": [
+          {
+            "titlu": "Fracții ordinare. Fracții echivalente. Procente",
+            "descriere": "Noțiuni introductive, tipuri de fracții (subunitare, echiunitare, supraunitare), fracții echivalente și procente."
+          },
+          {
+            "titlu": "Compararea fracțiilor cu același numitor/numărător. Reprezentarea fracțiilor ordinare pe axa numerelor",
+            "descriere": "Tehnici de comparare și ordonare a fracțiilor, reprezentarea lor pe axa numerelor."
+          },
+          {
+            "titlu": "Introducerea și scoaterea întregilor dintr-o fracție",
+            "descriere": "Lucrul cu numere mixte, introducerea și scoaterea întregilor."
+          },
+          {
+            "titlu": "Cel mai mare divizor comun a două numere naturale. Amplificarea și simplificarea fracțiilor. Fracții ireductibile",
+            "descriere": "Calculul c.m.m.d.c., tehnicile de amplificare și simplificare a fracțiilor, fracții ireductibile."
+          },
+          {
+            "titlu": "Cel mai mic multiplu comun a două numere naturale. Aducerea fracțiilor la un numitor comun",
+            "descriere": "Calculul c.m.m.m.c. și utilizarea acestuia pentru aducerea fracțiilor la un numitor comun."
+          },
+          {
+            "titlu": "Adunarea și scăderea fracțiilor",
+            "descriere": "Efectuarea adunărilor și scăderilor de fracții cu numitori egali și diferiți."
+          },
+          {
+            "titlu": "Înmulțirea fracțiilor",
+            "descriere": "Reguli de înmulțire a unui număr natural cu o fracție și a două fracții ordinare."
+          },
+          {
+            "titlu": "Împărțirea fracțiilor ordinare",
+            "descriere": "Înțelegerea inversei unei fracții și regulile de împărțire a fracțiilor ordinare."
+          },
+          {
+            "titlu": "Puterea cu exponent natural a unei fracții ordinare",
+            "descriere": "Ridicarea la putere a fracțiilor și aplicarea regulilor de calcul cu puteri."
+          },
+          {
+            "titlu": "Fracții/procente dintr-un număr natural sau dintr-o fracție ordinară",
+            "descriere": "Calcularea unei fracții sau a unui procent dintr-un număr sau dintr-o altă fracție."
+          }
+        ]
+      },
+      "capitolul_5": {
+        "titlu": "Fracții zecimale",
+        "subcapitole": [
+          {
+            "titlu": "Fracții zecimale; scrierea fracțiilor ordinare cu numitori puteri ale lui 10 sub forma de fracții zecimale; transformarea unei fracții zecimale cu un număr finit de zecimale nenule în fracție ordinară",
+            "descriere": "Definiția fracțiilor zecimale, scrierea și transformarea lor în fracții ordinare."
+          },
+          {
+            "titlu": "Aproximări; compararea, ordonarea și reprezentarea pe axa numerelor a unor fracții zecimale cu un număr finit de zecimale nenule",
+            "descriere": "Tehnici de aproximare, rotunjire, estimare, comparare, ordonare și reprezentare grafică a fracțiilor zecimale."
+          },
+          {
+            "titlu": "Adunarea și scăderea fracțiilor zecimale cu un număr finit de zecimale nenule",
+            "descriere": "Reguli pentru efectuarea adunărilor și scăderilor cu fracții zecimale."
+          },
+          {
+            "titlu": "Înmulțirea fracțiilor zecimale cu un număr finit de zecimale nenule",
+            "descriere": "Reguli de înmulțire a fracțiilor zecimale cu puteri ale lui 10, cu numere naturale și între ele."
+          },
+          {
+            "titlu": "Împărțirea a două numere naturale cu rezultat fracție zecimală; aplicație: media aritmetică a două sau mai multe numere naturale; transformarea unei fracții ordinare într-o fracție zecimală; periodicitate",
+            "descriere": "Împărțirea numerelor naturale cu rezultat zecimal, calculul mediei aritmetice și conceptul de fracții zecimale periodice."
+          },
+          {
+            "titlu": "Împărțirea unei fracții zecimale cu un număr finit de zecimale nenule la un număr natural nenul; împărțirea a două fracții zecimale cu un număr finit de zecimale nenule. Transformarea unei fracții zecimale periodice în fracție ordinară",
+            "descriere": "Reguli de împărțire a fracțiilor zecimale și transformarea fracțiilor zecimale periodice în ordinare."
+          },
+          {
+            "titlu": "Număr rațional pozitiv; ordinea efectuării operațiilor cu numere raționale pozitive",
+            "descriere": "Introducerea numerelor raționale pozitive și stabilirea ordinii operațiilor cu acestea."
+          },
+          {
+            "titlu": "Metode aritmetice pentru rezolvarea problemelor cu fracții în care intervin și unități de măsură pentru lungime, arie, volum, capacitate, masă, timp și unități monetare",
+            "descriere": "Aplicarea metodelor aritmetice la probleme complexe cu fracții și unități de măsură."
+          },
+          {
+            "titlu": "Probleme de organizare a datelor. Frecvență. Grafice cu bare. Grafice cu linii. Media unui set de date statistice",
+            "descriere": "Colectarea, organizarea și reprezentarea datelor statistice, calculul frecvenței și al mediei."
+          }
+        ]
+      },
+      "capitolul_6": {
+        "titlu": "Elemente de geometrie și unități de măsură",
+        "subcapitole": [
+          {
+            "titlu": "Punct, dreaptă, plan, semiplan, semidreaptă, segment de dreaptă",
+            "descriere": "Definiții și proprietăți ale elementelor geometrice fundamentale."
+          },
+          {
+            "titlu": "Pozițiile relative ale unui punct față de o dreaptă. Puncte coliniare. Pozițiile relative a două drepte: drepte concurente, drepte paralele",
+            "descriere": "Studiul pozițiilor punctelor față de drepte și a pozițiilor relative ale dreptelor în plan."
+          },
+          {
+            "titlu": "Lungimea unui segment. Distanța dintre două puncte. Segmente congruente",
+            "descriere": "Măsurarea segmentelor, calculul distanțelor și definirea segmentelor congruente."
+          },
+          {
+            "titlu": "Mijlocul unui segment. Simetricul unui punct față de un punct",
+            "descriere": "Determinarea mijlocului unui segment și construcția simetricului unui punct."
+          },
+          {
+            "titlu": "Unghi: definiție, notații, elemente. Interiorul unui unghi, exteriorul unui unghi",
+            "descriere": "Definiția unghiului, elementele sale și pozițiile relative ale punctelor față de un unghi."
+          },
+          {
+            "titlu": "Măsura unui unghi. Unghiuri congruente (măsurarea și construcția cu raportorul)",
+            "descriere": "Măsurarea unghiurilor cu raportorul și construcția unghiurilor congruente."
+          },
+          {
+            "titlu": "Clasificarea unghiurilor. Calcule cu măsuri de unghiuri",
+            "descriere": "Clasificarea unghiurilor (ascuțit, drept, obtuz, nul, alungit) și efectuarea operațiilor cu măsurile acestora."
+          },
+          {
+            "titlu": "Figuri congruente. Axa de simetrie",
+            "descriere": "Definiția figurilor congruente și a axei de simetrie în geometrie."
+          },
+          {
+            "titlu": "Unități de măsură pentru lungime. Perimetrul",
+            "descriere": "Multiplii și submultiplii metrului, transformări și calculul perimetrelor figurilor geometrice."
+          },
+          {
+            "titlu": "Unități de măsură pentru arie. Aplicații: aria pătratului/dreptunghiului",
+            "descriere": "Unități de măsură pentru arie, transformări și calculul ariilor pătratului și dreptunghiului."
+          },
+          {
+            "titlu": "Unități de măsură pentru volum. Volumul cubului și al paralelipipedului dreptunghic",
+            "descriere": "Unități de măsură pentru volum, transformări, calculul volumului cubului și al paralelipipedului dreptunghic."
+          }
+        ]
+      }
+    }
+  }
+}
