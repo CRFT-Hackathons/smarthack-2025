@@ -35,6 +35,12 @@ export const sdk = betterAuth<BetterAuthOptions>({
   emailAndPassword: {
     enabled: true,
   },
+
+  trustedOrigins: [
+    "https://app.project.localhost",
+    "http://localhost:8080",
+    "http://localhost",
+  ],
 });
 
 export * as authKit from "./server";
