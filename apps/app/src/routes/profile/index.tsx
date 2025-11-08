@@ -204,9 +204,9 @@ function ProfilePage() {
         </div>
 
         {/* Main Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start h-full">
           {/* Left Column - Player Profile */}
-          <div className="lg:col-span-1 flex flex-col">
+          <div className="lg:col-span-1 flex flex-col h-full">
             <PlayerProfileCard
               {...playerData}
               showLevel={true}
