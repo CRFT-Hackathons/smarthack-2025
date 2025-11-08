@@ -1,0 +1,10 @@
+{
+  "extends": ["@project/tsconfig/react.json"],
+  "compilerOptions": {
+    "types": ["vite/client", "@project/theme/types/icons"],
+    "baseUrl": ".",
+    "paths": {
+      "~/*": ["./src/*"]
+    }
+  }
+}

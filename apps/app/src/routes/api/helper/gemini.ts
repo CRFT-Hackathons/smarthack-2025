@@ -116,13 +116,21 @@ import {
   useMutation,
   useQueryClient,
 } from "@tanstack/react-query";
-import { createServerFn } from "@tanstack/react-start";
+import { createServerFn, createServerOnlyFn } from "@tanstack/react-start";
 import * as v from "valibot";
 import { GoogleGenAI, createPartFromUri } from "@google/genai";
 import fs from "fs";
 import path from "path";
 import crypto from "crypto";
 import { Blob } from "buffer";
+
+// Inițializează AI (folosind cheia din .env.local)
+const getAi = createServerOnlyFn(() => {
+  return new GoogleGenAI({
+    vertexai: false,
+    apiKey: process.env.GEMINI_API_KEY!,
+  });
+});
 
 /**
  * HELPER 1: Încarcă manualul primit de la client
@@ -358,12 +366,6 @@ export async function generateLesson(
   };
 }
 
-// Inițializează AI (folosind cheia din .env.local)
-const ai = new GoogleGenAI({
-  vertexai: false,
-  apiKey: process.env.GEMINI_API_KEY!,
-});
-
 export const generateCurriculumEndpoint = createServerFn({
   method: "POST",
 })
@@ -377,7 +379,7 @@ export const generateCurriculumEndpoint = createServerFn({
       if (!file) {
         throw new Error("Fișierul manualului (manualFile) lipsește.");
       }
-
+      const ai = getAi();
       // Restul logicii tale...
       const filePart = await uploadManual(ai, file);
       const fileForPrompt = createPartFromUri(filePart.uri, filePart.mimeType);
@@ -431,7 +433,7 @@ export const generateLessonEndpoint = createServerFn({
 
       // 2. Generează lecția
       const lesson = await generateLesson(
-        ai,
+        getAi(),
         filePart,
         data.title,
         data.description
@@ -490,6 +492,7 @@ export const personalizeLessonEndpoint = createServerFn({
       `;
 
       // Apelăm API-ul Gemini doar pentru generare de text
+      const ai = getAi();
       const textResponse = await ai.models.generateContent({
         model: "gemini-2.5-flash", // Flash este perfect pentru rescrieri rapide
         contents: prompt,
@@ -568,7 +571,7 @@ export const generateQuizEndpoint = createServerFn({
         --- CONȚINUTUL LECȚIILOR PENTRU QUIZ ---
         ${combinedContent}
       `;
-
+      const ai = getAi();
       // Apelăm API-ul Gemini
       const response = await ai.models.generateContent({
         model: "gemini-2.5-flash",
