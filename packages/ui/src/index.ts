@@ -8,6 +8,7 @@ export * from "./button";
 export { Card } from "./card";
 export { Checkbox } from "./checkbox";
 export { Chip } from "./chip";
+export * from "./cn";
 export { Collapsible } from "./collapsible";
 export { Combobox } from "./combobox";
 export { DataList } from "./data-list";

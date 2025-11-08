@@ -1,5 +1,5 @@
 import { authKit } from "@project/auth-kit";
-import { Button } from "@project/ui";
+// import { Button } from "@project/ui";
 import { createFileRoute, Outlet } from "@tanstack/react-router";
 
 import { ThemeToggle } from "~/components/theme-toggle";
@@ -7,7 +7,7 @@ import { ThemeToggle } from "~/components/theme-toggle";
 import { auth } from "~/lib/auth";
 
 export const Route = createFileRoute("/(dashboard)")({
-  beforeLoad: () => auth.assertAuthenticated(),
+  // beforeLoad: () => auth.assertAuthenticated(),
   component: RouteComponent,
 });
 
@@ -18,7 +18,7 @@ function RouteComponent() {
   return (
     <div>
       <ThemeToggle />
-      <p>user: {ctx.session.user.name}</p>
+      {/*<p>user: {ctx.session.user.name}</p>
       <Button
         onClick={() =>
           authKit.sdk.signOut({
@@ -29,7 +29,7 @@ function RouteComponent() {
         }
       >
         Sign out
-      </Button>
+      </Button>*/}
       <Outlet />
     </div>
   );
