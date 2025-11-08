@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as UiRouteImport } from './routes/ui'
+import { Route as SkillTreeRouteImport } from './routes/skill-tree'
 import { Route as FormsRouteImport } from './routes/forms'
 import { Route as dashboardLayoutRouteImport } from './routes/(dashboard)/layout'
 import { Route as authLayoutRouteImport } from './routes/(auth)/layout'
@@ -22,6 +23,11 @@ import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 const UiRoute = UiRouteImport.update({
   id: '/ui',
   path: '/ui',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SkillTreeRoute = SkillTreeRouteImport.update({
+  id: '/skill-tree',
+  path: '/skill-tree',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FormsRoute = FormsRouteImport.update({
@@ -65,6 +71,7 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/forms': typeof FormsRoute
+  '/skill-tree': typeof SkillTreeRoute
   '/ui': typeof UiRoute
   '/forgot-password': typeof authForgotPasswordRoute
   '/sign-in': typeof authSignInRoute
@@ -74,6 +81,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/forms': typeof FormsRoute
+  '/skill-tree': typeof SkillTreeRoute
   '/ui': typeof UiRoute
   '/forgot-password': typeof authForgotPasswordRoute
   '/sign-in': typeof authSignInRoute
@@ -86,6 +94,7 @@ export interface FileRoutesById {
   '/(auth)': typeof authLayoutRouteWithChildren
   '/(dashboard)': typeof dashboardLayoutRouteWithChildren
   '/forms': typeof FormsRoute
+  '/skill-tree': typeof SkillTreeRoute
   '/ui': typeof UiRoute
   '/(auth)/forgot-password': typeof authForgotPasswordRoute
   '/(auth)/sign-in': typeof authSignInRoute
@@ -97,6 +106,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/forms'
+    | '/skill-tree'
     | '/ui'
     | '/forgot-password'
     | '/sign-in'
@@ -106,6 +116,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/forms'
+    | '/skill-tree'
     | '/ui'
     | '/forgot-password'
     | '/sign-in'
@@ -117,6 +128,7 @@ export interface FileRouteTypes {
     | '/(auth)'
     | '/(dashboard)'
     | '/forms'
+    | '/skill-tree'
     | '/ui'
     | '/(auth)/forgot-password'
     | '/(auth)/sign-in'
@@ -129,6 +141,7 @@ export interface RootRouteChildren {
   authLayoutRoute: typeof authLayoutRouteWithChildren
   dashboardLayoutRoute: typeof dashboardLayoutRouteWithChildren
   FormsRoute: typeof FormsRoute
+  SkillTreeRoute: typeof SkillTreeRoute
   UiRoute: typeof UiRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
@@ -140,6 +153,13 @@ declare module '@tanstack/react-router' {
       path: '/ui'
       fullPath: '/ui'
       preLoaderRoute: typeof UiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/skill-tree': {
+      id: '/skill-tree'
+      path: '/skill-tree'
+      fullPath: '/skill-tree'
+      preLoaderRoute: typeof SkillTreeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/forms': {
@@ -233,6 +253,7 @@ const rootRouteChildren: RootRouteChildren = {
   authLayoutRoute: authLayoutRouteWithChildren,
   dashboardLayoutRoute: dashboardLayoutRouteWithChildren,
   FormsRoute: FormsRoute,
+  SkillTreeRoute: SkillTreeRoute,
   UiRoute: UiRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
