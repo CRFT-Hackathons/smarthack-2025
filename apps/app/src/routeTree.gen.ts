@@ -14,6 +14,8 @@ import { Route as TestQuizRouteImport } from './routes/test-quiz'
 import { Route as TestCurriculumRouteImport } from './routes/test-curriculum'
 import { Route as SkillTreeRouteImport } from './routes/skill-tree'
 import { Route as QuizBattleRouteImport } from './routes/quiz-battle'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as PracticeRouteImport } from './routes/practice'
 import { Route as dashboardLayoutRouteImport } from './routes/(dashboard)/layout'
 import { Route as authLayoutRouteImport } from './routes/(auth)/layout'
 import { Route as dashboardIndexRouteImport } from './routes/(dashboard)/index'
@@ -45,6 +47,16 @@ const SkillTreeRoute = SkillTreeRouteImport.update({
 const QuizBattleRoute = QuizBattleRouteImport.update({
   id: '/quiz-battle',
   path: '/quiz-battle',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PracticeRoute = PracticeRouteImport.update({
+  id: '/practice',
+  path: '/practice',
   getParentRoute: () => rootRouteImport,
 } as any)
 const dashboardLayoutRoute = dashboardLayoutRouteImport.update({
@@ -82,6 +94,8 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
+  '/practice': typeof PracticeRoute
+  '/profile': typeof ProfileRoute
   '/quiz-battle': typeof QuizBattleRoute
   '/skill-tree': typeof SkillTreeRoute
   '/test-curriculum': typeof TestCurriculumRoute
@@ -94,6 +108,7 @@ export interface FileRoutesByFullPath {
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
+  '/practice': typeof PracticeRoute
   '/profile': typeof ProfileRoute
   '/quiz-battle': typeof QuizBattleRoute
   '/skill-tree': typeof SkillTreeRoute
@@ -110,6 +125,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/(auth)': typeof authLayoutRouteWithChildren
   '/(dashboard)': typeof dashboardLayoutRouteWithChildren
+  '/practice': typeof PracticeRoute
   '/profile': typeof ProfileRoute
   '/quiz-battle': typeof QuizBattleRoute
   '/skill-tree': typeof SkillTreeRoute
@@ -125,6 +141,7 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/practice'
     | '/profile'
     | '/quiz-battle'
     | '/skill-tree'
@@ -138,6 +155,7 @@ export interface FileRouteTypes {
     | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/practice'
     | '/profile'
     | '/quiz-battle'
     | '/skill-tree'
@@ -153,6 +171,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/(auth)'
     | '/(dashboard)'
+    | '/practice'
     | '/profile'
     | '/quiz-battle'
     | '/skill-tree'
@@ -169,6 +188,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   authLayoutRoute: typeof authLayoutRouteWithChildren
   dashboardLayoutRoute: typeof dashboardLayoutRouteWithChildren
+  PracticeRoute: typeof PracticeRoute
   ProfileRoute: typeof ProfileRoute
   QuizBattleRoute: typeof QuizBattleRoute
   SkillTreeRoute: typeof SkillTreeRoute
@@ -208,16 +228,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SkillTreeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/profile': {
-      id: '/profile'
-      path: '/profile'
-      fullPath: '/profile'
-      preLoaderRoute: typeof ProfileRouteImport
     '/quiz-battle': {
       id: '/quiz-battle'
       path: '/quiz-battle'
       fullPath: '/quiz-battle'
       preLoaderRoute: typeof QuizBattleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/practice': {
+      id: '/practice'
+      path: '/practice'
+      fullPath: '/practice'
+      preLoaderRoute: typeof PracticeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(dashboard)': {
@@ -303,6 +332,7 @@ const dashboardLayoutRouteWithChildren = dashboardLayoutRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   authLayoutRoute: authLayoutRouteWithChildren,
   dashboardLayoutRoute: dashboardLayoutRouteWithChildren,
+  PracticeRoute: PracticeRoute,
   ProfileRoute: ProfileRoute,
   QuizBattleRoute: QuizBattleRoute,
   SkillTreeRoute: SkillTreeRoute,
