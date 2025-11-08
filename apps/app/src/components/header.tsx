@@ -38,9 +38,9 @@ export default function Header() {
               <a href="#" className="hover:text-primary transition-colors">
                 Courses
               </a>
-              <a href="#" className="hover:text-primary transition-colors">
+              <Link to="/practice" className="hover:text-primary transition-colors">
                 Training
-              </a>
+              </Link>
               <Link to="/arena" className="hover:text-primary transition-colors">
                 Arena
               </Link>
