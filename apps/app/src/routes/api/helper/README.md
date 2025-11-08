@@ -7,7 +7,7 @@
 
                     -> return lesson
 
-### pesonalizedLessonEndpoint -> receives lessonContent, stylePrompt
+### personalizedLessonEndpoint -> receives lessonContent, stylePrompt
 
 -> returns newLessonText
 
