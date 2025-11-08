@@ -1,14 +1,17 @@
 // app/routes/lesson.tsx (sau cum se numește fișierul tău)
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import React from "react";
+
+// --- Import lessons data directly ---
+import lessonsData from "../../../public/lessons.json";
 
 // --- Importă noile hook-uri și componente ---
 import {
   usePersonalizeLesson,
   useGenerateClarification,
 } from "../api/helper/gemini";
-import ReactMarkdown from "react-markdown";
+import { Streamdown } from "streamdown";
 
 // --- Importă componentele shadcn/ui ---
 import { Button } from "../../components/ui/8bit/button";
@@ -16,7 +19,6 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "../../components/ui/8bit/card";
@@ -28,7 +30,6 @@ import {
   AlertDescription,
   AlertTitle,
 } from "../../components/ui/8bit/alert";
-import React from "react";
 import { Label } from "../../components/ui/8bit/label";
 // --- Importuri DIALOG (MODAL) ---
 import {
@@ -37,7 +38,6 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
   DialogFooter,
 } from "../../components/ui/8bit/dialog";
 
@@ -51,19 +51,7 @@ interface Lesson {
 // --- Componenta Principală a Paginii ---
 
 function LessonBrowserPage() {
-  // --- Hook-uri (neschimbate) ---
-  const {
-    data: lessons,
-    isLoading: isLoadingLessons,
-    error: lessonsError,
-  } = useQuery<Lesson[]>({
-    queryKey: ["lessons"],
-    queryFn: () =>
-      fetch("/lessons.json").then((res) => {
-        if (!res.ok) throw new Error("Nu am putut încărca /lessons.json");
-        return res.json();
-      }),
-  });
+  const lessons = lessonsData as Lesson[];
 
   const personalizeMutation = usePersonalizeLesson();
   const clarificationMutation = useGenerateClarification();
@@ -108,7 +96,7 @@ function LessonBrowserPage() {
       {
         onSuccess: (data) => {
           if (data.success) {
-            setDisplayedText(data.newLessonText);
+            setDisplayedText(data.newLessonText ?? null);
           } else {
             alert(`Eroare la personalizare: ${data.error}`);
           }
@@ -124,24 +112,21 @@ function LessonBrowserPage() {
    * --- MODIFICAT ---
    * Apelat când utilizatorul dă drumul la mouse deasupra textului lecției
    */
-  const handleTextSelection = (e: React.MouseEvent<HTMLElement>) => {
-    // Acceptă evenimentul
+  const handleTextSelection = () => {
     const selection = window.getSelection();
     const text = selection?.toString().trim() ?? "";
 
-    if (text.length > 0) {
-      // e.stopPropagation(); // <-- Am șters asta
-
-      setHighlightedText(text); // Salvează textul
-      setClarificationQuestion(""); // Resetează întrebarea
-      setClarificationResponse(null); // Resetează răspunsul
+    // Only proceed if there's actual selected text and dialog is not already open
+    if (text.length > 0 && !dialogOpen) {
+      setHighlightedText(text);
+      setClarificationQuestion("");
+      setClarificationResponse(null);
       clarificationMutation.reset();
 
-      // FIX: Punem deschiderea dialogului într-un setTimeout
-      // pentru a lăsa evenimentul 'mouseup' să se termine complet.
-      setTimeout(() => {
+      // Use requestAnimationFrame for better performance
+      requestAnimationFrame(() => {
         setDialogOpen(true);
-      }, 0); // 0 milisecunde este suficient
+      });
     }
   };
 
@@ -165,7 +150,7 @@ function LessonBrowserPage() {
       {
         onSuccess: (data) => {
           if (data.success) {
-            setClarificationResponse(data.clarificationText);
+            setClarificationResponse(data.clarificationText ?? null);
           } else {
             setClarificationResponse(`Eroare de la AI: ${data.error}`);
           }
@@ -189,17 +174,10 @@ function LessonBrowserPage() {
           <CardTitle>Alege o Lecție</CardTitle>
         </CardHeader>
         <CardContent>
-          {isLoadingLessons && <p>Se încarcă lecțiile...</p>}
-          {lessonsError && (
-            <Alert variant="destructive">
-              <AlertTitle>Eroare</AlertTitle>
-              <AlertDescription>{lessonsError.message}</AlertDescription>
-            </Alert>
-          )}
-          {lessons && (
+          {lessons && lessons.length > 0 ? (
             <ScrollArea className="w-full whitespace-nowrap rounded-md">
               <div className="flex space-x-2 pb-4">
-                {lessons.map((lesson) => (
+                {lessons.map((lesson: Lesson) => (
                   <Button
                     key={lesson.title}
                     onClick={() => handleLessonSelect(lesson)}
@@ -210,6 +188,13 @@ function LessonBrowserPage() {
               </div>
               <ScrollBar orientation="horizontal" />
             </ScrollArea>
+          ) : (
+            <Alert variant="destructive">
+              <AlertTitle>Eroare</AlertTitle>
+              <AlertDescription>
+                Nu s-au putut încărca lecțiile.
+              </AlertDescription>
+            </Alert>
           )}
         </CardContent>
       </Card>
@@ -263,10 +248,10 @@ function LessonBrowserPage() {
               {/* --- MODIFICARE: Am eliminat <DialogTrigger> --- */}
               <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
                 <article
-                  onMouseUp={(e) => handleTextSelection(e)} // <-- Evenimentul este direct pe articol
-                  className="prose prose-lg dark:prose-invert max-w-none"
+                  onMouseUp={handleTextSelection}
+                  className="prose prose-lg dark:prose-invert max-w-none cursor-text select-text"
                 >
-                  <ReactMarkdown>{displayedText}</ReactMarkdown>
+                  <Streamdown>{displayedText}</Streamdown>
                 </article>
 
                 {/* --- MODIFICARE: Am eliminat 'onInteractOutside' --- */}
@@ -274,12 +259,12 @@ function LessonBrowserPage() {
                   <form onSubmit={handleClarificationSubmit}>
                     <DialogHeader>
                       <DialogTitle>AI, explică-mi!</DialogTitle>
-                      <DialogDescription>
-                        Ai selectat:
-                        <blockquote className="mt-2 p-2 bg-gray-100 dark:bg-gray-800 rounded">
+                      <DialogDescription>Ai selectat:</DialogDescription>
+                      <div className="mt-2 p-3 bg-gray-100 dark:bg-gray-800 rounded border-l-4 border-gray-400 dark:border-gray-600">
+                        <p className="text-sm text-gray-700 dark:text-gray-300 italic">
                           "{highlightedText?.substring(0, 150)}..."
-                        </blockquote>
-                      </DialogDescription>
+                        </p>
+                      </div>
                     </DialogHeader>
 
                     <div className="grid gap-4 py-4">
@@ -328,9 +313,7 @@ function LessonBrowserPage() {
                         >
                           <AlertTitle>Răspunsul AI-ului:</AlertTitle>
                           <AlertDescription className="prose prose-sm max-w-none">
-                            <ReactMarkdown>
-                              {clarificationResponse}
-                            </ReactMarkdown>
+                            <Streamdown>{clarificationResponse}</Streamdown>
                           </AlertDescription>
                         </Alert>
                       </ScrollArea>
