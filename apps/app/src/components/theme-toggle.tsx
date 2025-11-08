@@ -47,7 +47,7 @@ export function ThemeSelector() {
       <SelectContent>
         {theme.palettes.map((theme) => (
           <SelectItem key={theme.name} value={theme.name}>
-            <PixelarticonsPlay className="w-4 h-4" />
+            <PixelarticonsPlay className="size-6" />
             <div className="flex items-center gap-2">
               <span className="capitalize">{theme.name}</span>
             </div>

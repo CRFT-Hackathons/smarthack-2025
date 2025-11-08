@@ -2,8 +2,18 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import PlayerProfileCard from "~/components/ui/8bit/blocks/player-profile-card";
 import { QuestLog } from "~/components/ui/8bit/quest-log";
-import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/8bit/card";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "~/components/ui/8bit/tabs";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "~/components/ui/8bit/card";
+import {
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+} from "~/components/ui/8bit/tabs";
 import { SkillTree } from "~/components/skill-tree";
 import "~/components/ui/8bit/styles/retro.css";
 
@@ -24,11 +34,13 @@ function ProfilePage() {
           },
           {
             titlu: "Divizibilitatea numerelor naturale",
-            descriere: "Divizori, multipli, criterii de divizibilitate (cu 2, 3, 5, 9, 10).",
+            descriere:
+              "Divizori, multipli, criterii de divizibilitate (cu 2, 3, 5, 9, 10).",
           },
           {
             titlu: "CMMDC și CMMMC",
-            descriere: "Cel mai mare divizor comun, cel mai mic multiplu comun, metode de calcul.",
+            descriere:
+              "Cel mai mare divizor comun, cel mai mic multiplu comun, metode de calcul.",
           },
         ],
       },
@@ -76,7 +88,8 @@ function ProfilePage() {
           },
           {
             titlu: "Drepte paralele și perpendiculare",
-            descriere: "Definiție, proprietăți, criterii de paralelism/perpendicularitate.",
+            descriere:
+              "Definiție, proprietăți, criterii de paralelism/perpendicularitate.",
           },
           {
             titlu: "Triunghiul",
@@ -192,100 +205,92 @@ function ProfilePage() {
 
   return (
     <div className="w-full min-h-screen p-6 sm:p-8 lg:p-12">
-      <div className="max-w-7xl mx-auto">
-        {/* Page Header */}
-        <div className="mb-10">
-          <h1 className="text-3xl font-bold text-foreground retro mb-2">
-            Player Profile
-          </h1>
-          <p className="text-muted-foreground">
-            Track your progress, stats, and active quests
-          </p>
+      {/* Page Header */}
+      {/* <div className="mb-10">
+        <h1 className="text-3xl font-bold text-foreground retro mb-2">
+          Player Profile
+        </h1>
+        <p className="text-muted-foreground">
+          Track your progress, stats, and active quests
+        </p>
+      </div>
+
+      {/* Main Content Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start h-full">
+        <div className="lg:col-span-1 flex flex-col h-full">
+          <PlayerProfileCard
+            {...playerData}
+            showLevel={true}
+            showHealth={true}
+            showMana={true}
+            showExperience={true}
+          />
         </div>
 
-        {/* Main Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start h-full">
-          {/* Left Column - Player Profile */}
-          <div className="lg:col-span-1 flex flex-col h-full">
-            <PlayerProfileCard
-              {...playerData}
-              showLevel={true}
-              showHealth={true}
-              showMana={true}
-              showExperience={true}
-            />
-
-            {/* Additional Stats Card */}
-           
-          </div>
-
-          {/* Right Column - Quest Log */}
-          <div className="lg:col-span-2 flex flex-col">
-            <QuestLog
-              quests={quests}
-              showEmptyState={true}
-              emptyStateMessage="No quests available. Start learning to unlock new quests!"
-            />
-
-            {/* Recent Activity */}
-            
-          </div>
+        <div className="lg:col-span-2 flex flex-col">
+          <QuestLog
+            quests={quests}
+            showEmptyState={true}
+            emptyStateMessage="No quests available. Start learning to unlock new quests!"
+          />
         </div>
+      </div>
 
-        {/* Skill Tree Preview Section */}
-        <div className="mt-12">
-          <Card className="w-full gap-0!">
-            <CardHeader className="pb-4">
-              <CardTitle className="text-xl font-bold mb-4">Skill Trees</CardTitle>
-            </CardHeader>
-            <CardContent className="p-0">
-              <Tabs defaultValue="mathematics" className="w-full" font="retro">
-                <TabsList className="w-full justify-start px-6 mb-6">
-                  <TabsTrigger value="mathematics" className="retro">
-                    Mathematics
-                  </TabsTrigger>
-                  <TabsTrigger value="science" className="retro">
-                    Science
-                  </TabsTrigger>
-                  <TabsTrigger value="language" className="retro">
-                    Language
-                  </TabsTrigger>
-                  <TabsTrigger value="history" className="retro">
-                    History
-                  </TabsTrigger>
-                </TabsList>
-                
-                <TabsContent value="mathematics" className="mt-0">
-                  <div className="h-[600px] w-full">
-                    <SkillTree 
-                      data={mathematicsData}
-                      onSubchapterClick={handleSubchapterClick}
-                      completedSubchapters={completedSubchapters}
-                    />
-                  </div>
-                </TabsContent>
-                
-                <TabsContent value="science" className="mt-0">
-                  <div className="h-[600px] w-full flex items-center justify-center text-muted-foreground">
-                    <p className="retro">Science skill tree coming soon...</p>
-                  </div>
-                </TabsContent>
-                
-                <TabsContent value="language" className="mt-0">
-                  <div className="h-[600px] w-full flex items-center justify-center text-muted-foreground">
-                    <p className="retro">Language skill tree coming soon...</p>
-                  </div>
-                </TabsContent>
-                
-                <TabsContent value="history" className="mt-0">
-                  <div className="h-[600px] w-full flex items-center justify-center text-muted-foreground">
-                    <p className="retro">History skill tree coming soon...</p>
-                  </div>
-                </TabsContent>
-              </Tabs>
-            </CardContent>
-          </Card>
-        </div>
+      {/* Skill Tree Preview Section */}
+      <div className="mt-12">
+        <Card className="w-full gap-0!">
+          <CardHeader className="pb-4">
+            <CardTitle className="text-xl font-bold mb-4">
+              Skill Trees
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="p-0">
+            <Tabs defaultValue="mathematics" className="w-full" font="retro">
+              <TabsList className="w-full justify-start px-6 mb-6">
+                <TabsTrigger value="mathematics" className="retro">
+                  Mathematics
+                </TabsTrigger>
+                <TabsTrigger value="science" className="retro">
+                  Science
+                </TabsTrigger>
+                <TabsTrigger value="language" className="retro">
+                  Language
+                </TabsTrigger>
+                <TabsTrigger value="history" className="retro">
+                  History
+                </TabsTrigger>
+              </TabsList>
+
+              <TabsContent value="mathematics" className="mt-0">
+                <div className="h-[600px] w-full">
+                  <SkillTree
+                    data={mathematicsData}
+                    onSubchapterClick={handleSubchapterClick}
+                    completedSubchapters={completedSubchapters}
+                  />
+                </div>
+              </TabsContent>
+
+              <TabsContent value="science" className="mt-0">
+                <div className="h-[600px] w-full flex items-center justify-center text-muted-foreground">
+                  <p className="retro">Science skill tree coming soon...</p>
+                </div>
+              </TabsContent>
+
+              <TabsContent value="language" className="mt-0">
+                <div className="h-[600px] w-full flex items-center justify-center text-muted-foreground">
+                  <p className="retro">Language skill tree coming soon...</p>
+                </div>
+              </TabsContent>
+
+              <TabsContent value="history" className="mt-0">
+                <div className="h-[600px] w-full flex items-center justify-center text-muted-foreground">
+                  <p className="retro">History skill tree coming soon...</p>
+                </div>
+              </TabsContent>
+            </Tabs>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );
@@ -294,4 +299,3 @@ function ProfilePage() {
 export const Route = createFileRoute("/profile/")({
   component: ProfilePage,
 });
-

@@ -19,8 +19,7 @@ function RouteComponent() {
   return (
     <div className="min-h-screen bg-cover bg-center bg-fixed bg-no-repeat bg-image">
       <Header />
-      <ThemeSelector />
-      <div className="max-w-7xl p-8 md:p-0 container mx-auto mt-4">
+      <div className="max-w-7xl p-8 md:p-0 container mx-auto -mt-4">
         <Outlet />
       </div>
     </div>

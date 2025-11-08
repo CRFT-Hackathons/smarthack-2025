@@ -1,5 +1,3 @@
-import React from "react";
-
 import { cn } from "~/lib/utils";
 
 import {
@@ -125,7 +123,7 @@ export default function PlayerProfileCard({
             <HealthBar
               value={healthPercentage}
               variant="retro"
-              className="h-3"
+              className="h-2"
             />
           </div>
         )}
@@ -139,7 +137,7 @@ export default function PlayerProfileCard({
                 {stats.mana.current}/{stats.mana.max}
               </span>
             </div>
-            <ManaBar value={manaPercentage} variant="retro" className="h-3" />
+            <ManaBar value={manaPercentage} variant="retro" className="h-2" />
           </div>
         )}
 
@@ -156,7 +154,7 @@ export default function PlayerProfileCard({
               value={experiencePercentage}
               variant="retro"
               progressBg="bg-yellow-500"
-              className="h-3"
+              className="h-2"
             />
           </div>
         )}
@@ -182,7 +180,7 @@ export default function PlayerProfileCard({
                     value={percentage}
                     variant={stat.variant || "retro"}
                     progressBg={stat.color || "bg-primary"}
-                    className="h-3"
+                    className="h-2"
                   />
                 </div>
               );
