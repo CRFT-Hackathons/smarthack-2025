@@ -8,6 +8,7 @@ import {
   CardTitle,
 } from "~/components/ui/8bit/card";
 import { Button } from "~/components/ui/8bit/button";
+import { Badge } from "~/components/ui/8bit/badge";
 import "~/components/ui/8bit/styles/retro.css";
 
 export const Route = createFileRoute("/arena/")({
@@ -103,7 +104,7 @@ function ArenaPage() {
 
             <CardContent className="space-y-4">
               <div
-                className="aspect-video bg-linear-to-br from-blue-500/20 to-purple-500/20 border-4 border-foreground rounded-lg flex items-center justify-center"
+                className="aspect-video bg-linear-to-br from-blue-500/20 to-purple-500/20 border-6 border-foreground rounded-lg flex items-center justify-center"
                 style={{
                   backgroundImage: "url('/battleimagequick.jpg')",
                   width: "100%",

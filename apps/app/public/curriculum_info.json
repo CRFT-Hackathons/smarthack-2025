@@ -1,0 +1,342 @@
+{
+  "curriculum": [
+    {
+      "title": "Lecția 1: Editarea/tehnoredactarea de documente utilizând aplicații specializate",
+      "description": "Înțelegerea proceselor de editare și tehnoredactare și a rolului aplicațiilor specializate."
+    },
+    {
+      "title": "Lecția 2: Microsoft Word. Elemente de interfață",
+      "description": "Familiarizarea cu interfața Microsoft Word și funcționalitățile sale principale."
+    },
+    {
+      "title": "Lecția 3: Operații de gestionare a fișierelor documente",
+      "description": "Însușirea operațiilor de bază (creare, salvare, deschidere, tipărire, vizualizare) pentru fișiere."
+    },
+    {
+      "title": "Lecția 4: Editarea unui document",
+      "description": "Inițializarea paginii și inserarea de text, imagini și tabele într-un document."
+    },
+    {
+      "title": "Lecția 5: Formatarea unui document. Aspectul paginii",
+      "description": "Aplicarea regulilor de aranjare în pagină și formatare a textului, imaginilor și tabelelor."
+    },
+    {
+      "title": "Concurs: Cel mai inspirat ...REBUS",
+      "description": "Activitate practică de creare și rezolvare de rebusuri folosind MS Word."
+    },
+    {
+      "title": "Exerciții recapitulative (Unitatea 1)",
+      "description": "Consolidarea cunoștințelor despre editorul de texte."
+    },
+    {
+      "title": "Autoevaluare (Unitatea 1)",
+      "description": "Verificarea individuală a înțelegerii conceptelor legate de editorul de texte."
+    },
+    {
+      "title": "Lecția 1: Aplicații de prelucrare audio-video. Scop și avantaje",
+      "description": "Explorarea procesului de creare și avantajele aplicațiilor de prelucrare multimedia."
+    },
+    {
+      "title": "Lecția 2: Aplicația WavePad. Elemente de interfață",
+      "description": "Familiarizarea cu interfața WavePad și gestionarea fișierelor audio."
+    },
+    {
+      "title": "Lecția 3: Prelucrarea sunetelor",
+      "description": "Însușirea tehnicilor de înregistrare, editare, mixare și aplicare de efecte sonore."
+    },
+    {
+      "title": "Lecția 4: Programe de editare video. Elemente de interfață. VideoPad",
+      "description": "Prezentarea programelor de editare video și a interfeței VideoPad."
+    },
+    {
+      "title": "Lecția 5: Prelucrarea video",
+      "description": "Aplicarea operațiilor de bază (ștergere, tăiere, copiere, mutare) pe secvențe video."
+    },
+    {
+      "title": "Lecția 6: Prelucrări superioare în proiectul video",
+      "description": "Inserarea textelor, coloanelor sonore și exportarea proiectelor video."
+    },
+    {
+      "title": "Exerciții recapitulative (Unitatea 2)",
+      "description": "Consolidarea cunoștințelor despre aplicațiile de prelucrare audio-video."
+    },
+    {
+      "title": "Autoevaluare (Unitatea 2)",
+      "description": "Verificarea individuală a înțelegerii conceptelor audio-video."
+    },
+    {
+      "title": "Lecția 1: Aplicații colaborative. Noțiuni introductive",
+      "description": "Definirea aplicațiilor colaborative, tipurile și avantajele acestora, precum și aspectele etice."
+    },
+    {
+      "title": "Lecția 2: Google Apps (Docs, Slides). Interfață și utilizare",
+      "description": "Familiarizarea cu Google Docs și Google Slides și utilizarea lor pentru lucrul colaborativ."
+    },
+    {
+      "title": "Lecția 3: Noțiuni despre GIS și aplicabilitate",
+      "description": "Introducere în Sistemele Informaționale Geografice (GIS), istoricul și aplicațiile practice."
+    },
+    {
+      "title": "Exerciții recapitulative (Unitatea 3)",
+      "description": "Consolidarea cunoștințelor despre aplicațiile colaborative și GIS."
+    },
+    {
+      "title": "Autoevaluare (Unitatea 3)",
+      "description": "Verificarea individuală a înțelegerii conceptelor colaborative și GIS."
+    },
+    {
+      "title": "Recapitulare sumativă TIC",
+      "description": "Rezumarea și revizuirea cunoștințelor din Tehnologia Informației și Comunicațiilor (Unitățile 1-3)."
+    },
+    {
+      "title": "Evaluare sumativă TIC",
+      "description": "Evaluarea finală a competențelor dobândite în TIC."
+    },
+    {
+      "title": "Lecția 1: Mediul de dezvoltare Code::Blocks",
+      "description": "Înțelegerea etapelor de dezvoltare a unei aplicații și familiarizarea cu IDE-ul Code::Blocks."
+    },
+    {
+      "title": "Lecția 2: Limbajul C++. Elemente de bază",
+      "description": "Studierea structurii programelor C++, tipurilor de date, variabilelor, constantelor și operatorilor."
+    },
+    {
+      "title": "Lecția 3: Structura liniară",
+      "description": "Implementarea programelor C++ folosind instrucțiuni secvențiale."
+    },
+    {
+      "title": "Lecția 4: Structura alternativă (de decizie)",
+      "description": "Utilizarea instrucțiunilor if...else și switch pentru decizii în programe."
+    },
+    {
+      "title": "Lecția 5: Structura repetitivă condiționată anterior",
+      "description": "Implementarea buclelor while pentru repetarea acțiunilor cu condiție de verificare inițială."
+    },
+    {
+      "title": "Lecția 6: Structura repetitivă condiționată posterior",
+      "description": "Utilizarea buclelor do...while pentru repetarea acțiunilor cu verificare condițională la final."
+    },
+    {
+      "title": "Lecția 7: Structura repetitivă cu contor (cu număr cunoscut de pași)",
+      "description": "Însușirea buclelor for pentru repetarea acțiunilor de un număr specific de ori."
+    },
+    {
+      "title": "Lecția 8: Aplicații de fizică în C++",
+      "description": "Crearea de programe C++ pentru simularea mișcării și rezolvarea problemelor de fizică."
+    },
+    {
+      "title": "Lecția 9: Aplicații de geografie în C++",
+      "description": "Dezvoltarea de chestionare de geografie în C++."
+    },
+    {
+      "title": "Concurs: Micii programatori",
+      "description": "Proiect de dezvoltare a unui chestionar tip quiz în C++."
+    },
+    {
+      "title": "Lecția 10: Programarea roboților virtuali. Utilizarea senzorilor",
+      "description": "Introducere în programarea roboților virtuali folosind Open Roberta Lab și senzori."
+    },
+    {
+      "title": "Exerciții recapitulative (Unitatea 4)",
+      "description": "Consolidarea cunoștințelor despre limbajul de programare C++ și aplicațiile sale."
+    },
+    {
+      "title": "Autoevaluare (Unitatea 4)",
+      "description": "Verificarea individuală a înțelegerii conceptelor de programare."
+    },
+    {
+      "title": "Recapitulare finală",
+      "description": "Revizuirea generală a tuturor cunoștințelor acumulate pe parcursul manualului."
+    },
+    {
+      "title": "Evaluare finală",
+      "description": "Evaluarea competențelor dobândite la finalul cursului."
+    }
+  ],
+  "skillTree": {
+    "Informatică și TIC": {
+      "capitolul_1": {
+        "titlu": "Editorul de texte",
+        "subcapitole": [
+          {
+            "titlu": "Editarea/tehnoredactarea de documente utilizând aplicații specializate",
+            "descriere": "Definirea editării și tehnoredactării, prezentarea procesoarelor de text (MS Word, LibreOffice Writer, Google Docs) și a instrumentelor de bază, precum și a avantajelor editării computerizate."
+          },
+          {
+            "titlu": "Microsoft Word. Elemente de interfață",
+            "descriere": "Explorarea interfeței Microsoft Word, incluzând Bara de titlu, Panglica (File, Home, Insert, Design, Layout, References, Mailings, Review, View, Help) și Bara de stare, cu detalierea funcționalităților fiecărui element."
+          },
+          {
+            "titlu": "Operații de gestionare a fișierelor documente",
+            "descriere": "Însușirea operațiilor de bază pentru documente: creare, deschidere, salvare în diverse formate, tipărire și închidere. Prezentarea modalităților de vizualizare: Mod Focalizare, Mod citire, Aspect pagină imprimată, Aspect Web."
+          },
+          {
+            "titlu": "Editarea unui document",
+            "descriere": "Instrucțiuni pentru inițializarea paginii (margini, orientare, dimensiune, coloane), introducerea textului (font, dimensiune, stil) și inserarea altor obiecte precum imagini și tabele. Detalierea operațiilor de copiere, mutare și ștergere a elementelor din document."
+          },
+          {
+            "titlu": "Formatarea unui document. Aspectul paginii",
+            "descriere": "Aplicarea regulilor de aranjare în pagină și formatare a textului la nivel de paragraf (marcatori, numerotare, aliniere, indentare, spațiere), formatarea imaginilor și a tabelelor. Prezentarea regulilor generale de tehnoredactare și a celor de estetică a paginii tipărite."
+          },
+          {
+            "titlu": "Concurs: Cel mai inspirat ...REBUS",
+            "description": "Proiect colaborativ de creare și rezolvare a unui rebus în MS Word, evaluând creativitatea și respectarea temei."
+          },
+          {
+            "titlu": "Exerciții recapitulative (Unitatea 1)",
+            "description": "Exerciții pentru consolidarea cunoștințelor și abilităților practice legate de editorul de texte."
+          },
+          {
+            "titlu": "Autoevaluare (Unitatea 1)",
+            "description": "Activități de autoevaluare pentru verificarea înțelegerii conceptelor și competențelor dobândite în lucrul cu editorii de texte."
+          }
+        ]
+      },
+      "capitolul_2": {
+        "titlu": "Aplicații de prelucrare audio-video",
+        "subcapitole": [
+          {
+            "titlu": "Aplicații de prelucrare audio-video. Scop și avantaje",
+            "descriere": "Introducere în conceptul de prelucrare audio-video, etapele producerii materialelor multimedia și prezentarea aplicațiilor populare de editare audio și video, alături de avantajele utilizării acestora."
+          },
+          {
+            "titlu": "Aplicația WavePad. Elemente de interfață",
+            "descriere": "Familiarizarea cu interfața grafică a aplicației WavePad, descrierea barei de meniu, a filelor, a barei de comenzi și a ferestrelor formei de undă. Detalierea operațiilor de gestionare a fișierelor de sunet: creare, deschidere, salvare, închidere și încărcare pe internet."
+          },
+          {
+            "titlu": "Prelucrarea sunetelor",
+            "descriere": "Pașii pentru realizarea unei înregistrări brute, selecția și manipularea secvențelor audio (ștergere, copiere, mutare), inserarea liniștei. Reglarea nivelurilor sonore (amplificare, normalizare, estompare) și aplicarea efectelor speciale (ecou, reverberație, schimbare viteză/voce). Finalizarea și salvarea proiectului audio."
+          },
+          {
+            "titlu": "Programe de editare video. Elemente de interfață. VideoPad",
+            "descriere": "Prezentarea principalelor programe de editare video (YouTube Studio, VideoPad Video Editor, Vegas Movie Studio Platinum) și explorarea detaliată a interfeței VideoPad, incluzând zonele de meniu, unelte, elemente media, previzualizare și timeline."
+          },
+          {
+            "titlu": "Prelucrarea video",
+            "descriere": "Executarea operațiilor de bază pe secvențe video: ștergerea, tăierea, copierea și mutarea fragmentelor. Aplicarea efectelor de tranziție între scene pentru o trecere fluidă și estomparea (Fade In/Out) la începutul/sfârșitul secvențelor."
+          },
+          {
+            "titlu": "Prelucrări superioare în proiectul video",
+            "descriere": "Tehnici avansate de prelucrare video: inserarea textelor (titluri, generice), suprapunerea coloanelor sonore, estomparea imaginii de final și exportarea filmului în diverse formate video, adaptate scopului final."
+          },
+          {
+            "titlu": "Exerciții recapitulative (Unitatea 2)",
+            "description": "Exerciții pentru consolidarea cunoștințelor și abilităților practice legate de aplicațiile de prelucrare audio-video."
+          },
+          {
+            "titlu": "Autoevaluare (Unitatea 2)",
+            "description": "Activități de autoevaluare pentru verificarea înțelegerii conceptelor și competențelor dobândite în lucrul cu aplicațiile audio-video."
+          }
+        ]
+      },
+      "capitolul_3": {
+        "titlu": "Aplicații colaborative",
+        "subcapitole": [
+          {
+            "titlu": "Aplicații colaborative. Noțiuni introductive",
+            "descriere": "Definirea aplicațiilor colaborative (sincrone și asincrone), prezentarea facilităților și avantajelor utilizării acestora, precum și abordarea noțiunilor de etică în mediul colaborativ (hacker vs. cracker) și protecția împotriva fraudei online."
+          },
+          {
+            "titlu": "Google Apps (Docs, Slides). Interfață și utilizare",
+            "descriere": "Pornirea și explorarea interfeței Google Docs și Google Slides, gestionarea documentelor și prezentărilor (creare, salvare, partajare, urmărirea istoricului versiunilor) și implementarea lucrul colaborativ în timp real."
+          },
+          {
+            "titlu": "Noțiuni despre GIS și aplicabilitate",
+            "descriere": "Introducere în Sistemele Informaționale Geografice (GIS), istoricul și componentele acestora. Explorarea exemplelor de sisteme GIS (GRASS GIS, gvSIG, MapWindow GIS, QGIS) și a aplicabilităților lor practice în diverse domenii. Detalierea Google Maps ca sistem de Web mapping, inclusiv adăugarea de locații noi."
+          },
+          {
+            "titlu": "Exerciții recapitulative (Unitatea 3)",
+            "description": "Exerciții pentru consolidarea cunoștințelor și abilităților practice legate de aplicațiile colaborative și GIS."
+          },
+          {
+            "titlu": "Autoevaluare (Unitatea 3)",
+            "description": "Activități de autoevaluare pentru verificarea înțelegerii conceptelor și competențelor dobândite în lucrul cu aplicațiile colaborative și GIS."
+          }
+        ]
+      },
+      "capitolul_4": {
+        "titlu": "Recapitulare și Evaluare TIC (Sumativă)",
+        "subcapitole": [
+          {
+            "titlu": "Recapitulare sumativă TIC",
+            "description": "Rezumarea și revizuirea cunoștințelor esențiale din Tehnologia Informației și Comunicațiilor, acoperind subiectele din unitățile anterioare."
+          },
+          {
+            "titlu": "Evaluare sumativă TIC",
+            "description": "Evaluare completă a competențelor și cunoștințelor acumulate în domeniul TIC."
+          }
+        ]
+      },
+      "capitolul_5": {
+        "titlu": "Limbajul de programare",
+        "subcapitole": [
+          {
+            "titlu": "Mediul de dezvoltare Code::Blocks",
+            "descriere": "Înțelegerea etapelor de dezvoltare a unei aplicații software (analiză, editare, compilare, execuție, testare, depanare) și familiarizarea cu mediul integrat de dezvoltare Code::Blocks, elementele interfeței sale și facilitățile pentru gestionarea proiectelor C++."
+          },
+          {
+            "titlu": "Limbajul C++. Elemente de bază",
+            "descriere": "Studierea structurii unui program C++, vocabularului limbajului (set de caractere, identificatori, cuvinte-cheie, separatori, comentarii), tipurilor de date numerice (întregi și reale), variabilelor, constantelor și a operatorilor (aritmetici, relaționali, logici, de atribuire, de incrementare/decrementare, de conversie explicită). Operații de citire și afișare a datelor."
+          },
+          {
+            "titlu": "Structura liniară",
+            "descriere": "Definirea structurii liniară/secvențială în programare și implementarea programelor C++ folosind instrucțiuni secvențiale (declarare, expresie, compusă, return, vidă). Exemple practice de algoritmi cu structură liniară."
+          },
+          {
+            "titlu": "Structura alternativă (de decizie)",
+            "descriere": "Înțelegerea și aplicarea structurilor alternative în C++: instrucțiunea if...then...else și instrucțiunea switch. Dezvoltarea de programe care iau decizii pe baza unor condiții."
+          },
+          {
+            "titlu": "Structura repetitivă condiționată anterior",
+            "descriere": "Studierea structurii repetitive condiționate anterior, implementarea buclelor while în C++ și aplicarea acestora pentru repetarea acțiunilor cât timp o condiție este adevărată, cu verificare inițială a condiției."
+          },
+          {
+            "titlu": "Structura repetitivă condiționată posterior",
+            "descriere": "Înțelegerea structurii repetitive condiționate posterior, implementarea buclelor do...while în C++ și utilizarea acestora pentru repetarea acțiunilor cu verificare condițională la final, asigurând cel puțin o execuție."
+          },
+          {
+            "titlu": "Structura repetitivă cu contor (cu număr cunoscut de pași)",
+            "descriere": "Însușirea structurii repetitive cu contor (for în C++), utilizarea acesteia pentru repetarea acțiunilor de un număr specific de ori, cu control asupra variabilei contorului."
+          },
+          {
+            "titlu": "Aplicații de fizică în C++",
+            "descriere": "Dezvoltarea de programe C++ pentru simularea mișcării (animații în consolă folosind system() și sleep()) și rezolvarea problemelor de fizică (ex: lucrul mecanic), integrând funcții matematice (cmath)."
+          },
+          {
+            "titlu": "Aplicații de geografie în C++",
+            "descriere": "Crearea de instrumente digitale în C++ pentru geografie, inclusiv dezvoltarea unui program tip chestionar cu întrebări grilă, cu validarea răspunsurilor și afișarea scorului final."
+          },
+          {
+            "titlu": "Concurs: Micii programatori",
+            "description": "Proiect practic de dezvoltare a unei aplicații de tip chestionar (quiz) în C++, cu scopul de a recapitula noțiunile de programare."
+          },
+          {
+            "titlu": "Programarea roboților virtuali. Utilizarea senzorilor",
+            "description": "Introducere în programarea roboților virtuali folosind mediul online Open Roberta Lab, explorarea interfeței și utilizarea senzorilor (culoare, distanță, tactil, sunet) pentru controlul mișcării robotului pe traiectorii predefinite."
+          },
+          {
+            "titlu": "Exerciții recapitulative (Unitatea 4)",
+            "description": "Exerciții pentru consolidarea cunoștințelor și abilităților practice legate de limbajul de programare C++ și programarea roboților virtuali."
+          },
+          {
+            "titlu": "Autoevaluare (Unitatea 4)",
+            "description": "Activități de autoevaluare pentru verificarea înțelegerii conceptelor și competențelor dobândite în programare."
+          }
+        ]
+      },
+      "capitolul_6": {
+        "titlu": "Recapitulare și Evaluare Finală",
+        "subcapitole": [
+          {
+            "titlu": "Recapitulare finală",
+            "description": "Recapitulare generală a tuturor cunoștințelor acumulate pe parcursul întregului manual de Informatică și TIC."
+          },
+          {
+            "titlu": "Evaluare finală",
+            "description": "Evaluare sumativă a competențelor și cunoștințelor dobândite în toate domeniile acoperite de manual."
+          }
+        ]
+      }
+    }
+  }
+}
