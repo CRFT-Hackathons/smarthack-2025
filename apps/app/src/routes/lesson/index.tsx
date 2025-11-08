@@ -1,8 +1,9 @@
 // app/routes/lesson.tsx (sau cum se numește fișierul tău)
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import React from "react";
 
-// --- Importă datele lecțiilor ---
+// --- Import lessons data directly ---
 import lessonsData from "../../../public/lessons.json";
 
 // --- Importă noile hook-uri și componente ---
@@ -10,7 +11,7 @@ import {
   usePersonalizeLesson,
   useGenerateClarification,
 } from "../api/helper/gemini";
-import ReactMarkdown from "react-markdown";
+import { Streamdown } from "streamdown";
 
 // --- Importă componentele shadcn/ui ---
 import { Button } from "../../components/ui/8bit/button";
@@ -29,7 +30,6 @@ import {
   AlertDescription,
   AlertTitle,
 } from "../../components/ui/8bit/alert";
-import React from "react";
 import { Label } from "../../components/ui/8bit/label";
 // --- Importuri DIALOG (MODAL) ---
 import {
@@ -51,7 +51,6 @@ interface Lesson {
 // --- Componenta Principală a Paginii ---
 
 function LessonBrowserPage() {
-  // --- Importă datele direct ---
   const lessons = lessonsData as Lesson[];
 
   const personalizeMutation = usePersonalizeLesson();
@@ -96,8 +95,8 @@ function LessonBrowserPage() {
       },
       {
         onSuccess: (data) => {
-          if (data.success && data.newLessonText) {
-            setDisplayedText(data.newLessonText);
+          if (data.success) {
+            setDisplayedText(data.newLessonText ?? null);
           } else {
             alert(`Eroare la personalizare: ${data.error || 'Eroare necunoscută'}`);
           }
@@ -117,17 +116,17 @@ function LessonBrowserPage() {
     const selection = window.getSelection();
     const text = selection?.toString().trim() ?? "";
 
-    if (text.length > 0) {
-      setHighlightedText(text); // Salvează textul
-      setClarificationQuestion(""); // Resetează întrebarea
-      setClarificationResponse(null); // Resetează răspunsul
+    // Only proceed if there's actual selected text and dialog is not already open
+    if (text.length > 0 && !dialogOpen) {
+      setHighlightedText(text);
+      setClarificationQuestion("");
+      setClarificationResponse(null);
       clarificationMutation.reset();
 
-      // FIX: Punem deschiderea dialogului într-un setTimeout
-      // pentru a lăsa evenimentul 'mouseup' să se termine complet.
-      setTimeout(() => {
+      // Use requestAnimationFrame for better performance
+      requestAnimationFrame(() => {
         setDialogOpen(true);
-      }, 0); // 0 milisecunde este suficient
+      });
     }
   };
 
@@ -150,8 +149,8 @@ function LessonBrowserPage() {
       },
       {
         onSuccess: (data) => {
-          if (data.success && data.clarificationText) {
-            setClarificationResponse(data.clarificationText);
+          if (data.success) {
+            setClarificationResponse(data.clarificationText ?? null);
           } else {
             setClarificationResponse(`Eroare de la AI: ${data.error || 'Eroare necunoscută'}`);
           }
@@ -175,19 +174,28 @@ function LessonBrowserPage() {
           <CardTitle>Alege o Lecție</CardTitle>
         </CardHeader>
         <CardContent>
-          <ScrollArea className="w-full whitespace-nowrap rounded-md">
-            <div className="flex space-x-2 pb-4">
-              {lessons.map((lesson) => (
-                <Button
-                  key={lesson.title}
-                  onClick={() => handleLessonSelect(lesson)}
-                >
-                  {lesson.title}
-                </Button>
-              ))}
-            </div>
-            <ScrollBar orientation="horizontal" />
-          </ScrollArea>
+          {lessons && lessons.length > 0 ? (
+            <ScrollArea className="w-full whitespace-nowrap rounded-md">
+              <div className="flex space-x-2 pb-4">
+                {lessons.map((lesson: Lesson) => (
+                  <Button
+                    key={lesson.title}
+                    onClick={() => handleLessonSelect(lesson)}
+                  >
+                    {lesson.title}
+                  </Button>
+                ))}
+              </div>
+              <ScrollBar orientation="horizontal" />
+            </ScrollArea>
+          ) : (
+            <Alert variant="destructive">
+              <AlertTitle>Eroare</AlertTitle>
+              <AlertDescription>
+                Nu s-au putut încărca lecțiile.
+              </AlertDescription>
+            </Alert>
+          )}
         </CardContent>
       </Card>
 
@@ -237,28 +245,27 @@ function LessonBrowserPage() {
               )}
             </CardHeader>
             <CardContent>
-              <article
-                onMouseUp={handleTextSelection}
-                className="prose prose-lg dark:prose-invert max-w-none"
-              >
-                <ReactMarkdown>{displayedText}</ReactMarkdown>
-              </article>
-            </CardContent>
-          </Card>
+              {/* --- MODIFICARE: Am eliminat <DialogTrigger> --- */}
+              <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+                <article
+                  onMouseUp={handleTextSelection}
+                  className="prose prose-lg dark:prose-invert max-w-none cursor-text select-text"
+                >
+                  <Streamdown>{displayedText}</Streamdown>
+                </article>
 
-          {/* Dialog separat pentru a evita re-renderingul markdown-ului */}
-          <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-            <DialogContent className="sm:max-w-[600px]">
-              <form onSubmit={handleClarificationSubmit}>
-                <DialogHeader>
-                  <DialogTitle>AI, explică-mi!</DialogTitle>
-                  <DialogDescription>
-                    Ai selectat:
-                    <blockquote className="mt-2 p-2 bg-gray-100 dark:bg-gray-800 rounded">
-                      "{highlightedText?.substring(0, 150)}..."
-                    </blockquote>
-                  </DialogDescription>
-                </DialogHeader>
+                {/* --- MODIFICARE: Am eliminat 'onInteractOutside' --- */}
+                <DialogContent className="sm:max-w-[600px]">
+                  <form onSubmit={handleClarificationSubmit}>
+                    <DialogHeader>
+                      <DialogTitle>AI, explică-mi!</DialogTitle>
+                      <DialogDescription>Ai selectat:</DialogDescription>
+                      <div className="mt-2 p-3 bg-gray-100 dark:bg-gray-800 rounded border-l-4 border-gray-400 dark:border-gray-600">
+                        <p className="text-sm text-gray-700 dark:text-gray-300 italic">
+                          "{highlightedText?.substring(0, 150)}..."
+                        </p>
+                      </div>
+                    </DialogHeader>
 
                 <div className="grid gap-4 py-4">
                   <Label
@@ -295,27 +302,27 @@ function LessonBrowserPage() {
                   <p>Se încarcă răspunsul...</p>
                 )}
 
-                {clarificationResponse && (
-                  <ScrollArea className="h-[250px] w-full rounded-md border p-4">
-                    <Alert
-                      variant={
-                        clarificationMutation.data?.success
-                          ? "default"
-                          : "destructive"
-                      }
-                    >
-                      <AlertTitle>Răspunsul AI-ului:</AlertTitle>
-                      <AlertDescription className="prose prose-sm max-w-none">
-                        <ReactMarkdown>
-                          {clarificationResponse}
-                        </ReactMarkdown>
-                      </AlertDescription>
-                    </Alert>
-                  </ScrollArea>
-                )}
-              </div>
-            </DialogContent>
-          </Dialog>
+                    {clarificationResponse && (
+                      <ScrollArea className="h-[250px] w-full rounded-md border p-4">
+                        <Alert
+                          variant={
+                            clarificationMutation.data?.success
+                              ? "default"
+                              : "destructive"
+                          }
+                        >
+                          <AlertTitle>Răspunsul AI-ului:</AlertTitle>
+                          <AlertDescription className="prose prose-sm max-w-none">
+                            <Streamdown>{clarificationResponse}</Streamdown>
+                          </AlertDescription>
+                        </Alert>
+                      </ScrollArea>
+                    )}
+                  </div>
+                </DialogContent>
+              </Dialog>
+            </CardContent>
+          </Card>
         </>
       )}
     </div>
