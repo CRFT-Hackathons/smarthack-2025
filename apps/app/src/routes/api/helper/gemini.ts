@@ -100,12 +100,9 @@
 // **Pasul 2 (Generare Lecție)**
 // `Client (Click pe lecție)` ➡️ `POST /api/generateLesson (cu **fileUri**)` ➡️ `Server (Folosește fileUri, Generează Lecție)` ➡️ `Client (Primește JSON-ul lecției și îl afișează)`
 
-
-
-
-// ### generateCurriculum -> recieves a Blob pdf, 
+// ### generateCurriculum -> recieves a Blob pdf,
 //                        -> returns {curriculum, skillTree, fileUri, fileMimeType}
-                       
+
 // ### generateLesson -> receives a title, description, fileUri, fileMimeType
 //                     -> return lesson
 // ### pesonalizedLessonEndpoint -> receives lessonContent, stylePrompt
@@ -113,8 +110,6 @@
 
 // ### generatePracticeQuiz -> receives a list of lessonTexts, and a number of questions, and a difficulty level out of 10
 //                         -> returns a list of `number of questions` of different questions of the following type {"question", "possibleAnswers":["answe1","answe2","answer3"], "correctAnswer": "answer1"}
-
-
 
 import {
   queryOptions,
@@ -544,7 +539,7 @@ export const generateQuizEndpoint = createServerFn({
   .handler(async ({ data }) => {
     try {
       // 'data' este acum obiectul JSON validat
-
+      console.log("Started generating quiz");
       // Combină toate textele lecțiilor într-un singur string pentru context
       const combinedContent = data.lessonTexts.join(
         "\n\n--- SFÂRȘITUL LECȚIEI ---\n\n"
@@ -582,6 +577,7 @@ export const generateQuizEndpoint = createServerFn({
           responseMimeType: "application/json", // Cerem JSON direct
         },
       });
+      console.log("Quiz ended generating");
 
       // Validare suplimentară a răspunsului (opțional, dar recomandat)
       const quizArray = JSON.parse(response.text as string);

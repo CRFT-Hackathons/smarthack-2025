@@ -13,6 +13,7 @@ import { Route as UiRouteImport } from './routes/ui'
 import { Route as TestQuizRouteImport } from './routes/test-quiz'
 import { Route as TestCurriculumRouteImport } from './routes/test-curriculum'
 import { Route as SkillTreeRouteImport } from './routes/skill-tree'
+import { Route as QuizBattleRouteImport } from './routes/quiz-battle'
 import { Route as dashboardLayoutRouteImport } from './routes/(dashboard)/layout'
 import { Route as authLayoutRouteImport } from './routes/(auth)/layout'
 import { Route as dashboardIndexRouteImport } from './routes/(dashboard)/index'
@@ -39,6 +40,11 @@ const TestCurriculumRoute = TestCurriculumRouteImport.update({
 const SkillTreeRoute = SkillTreeRouteImport.update({
   id: '/skill-tree',
   path: '/skill-tree',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuizBattleRoute = QuizBattleRouteImport.update({
+  id: '/quiz-battle',
+  path: '/quiz-battle',
   getParentRoute: () => rootRouteImport,
 } as any)
 const dashboardLayoutRoute = dashboardLayoutRouteImport.update({
@@ -76,6 +82,7 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
+  '/quiz-battle': typeof QuizBattleRoute
   '/skill-tree': typeof SkillTreeRoute
   '/test-curriculum': typeof TestCurriculumRoute
   '/test-quiz': typeof TestQuizRoute
@@ -87,6 +94,7 @@ export interface FileRoutesByFullPath {
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
+  '/quiz-battle': typeof QuizBattleRoute
   '/skill-tree': typeof SkillTreeRoute
   '/test-curriculum': typeof TestCurriculumRoute
   '/test-quiz': typeof TestQuizRoute
@@ -101,6 +109,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/(auth)': typeof authLayoutRouteWithChildren
   '/(dashboard)': typeof dashboardLayoutRouteWithChildren
+  '/quiz-battle': typeof QuizBattleRoute
   '/skill-tree': typeof SkillTreeRoute
   '/test-curriculum': typeof TestCurriculumRoute
   '/test-quiz': typeof TestQuizRoute
@@ -114,6 +123,7 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/quiz-battle'
     | '/skill-tree'
     | '/test-curriculum'
     | '/test-quiz'
@@ -125,6 +135,7 @@ export interface FileRouteTypes {
     | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/quiz-battle'
     | '/skill-tree'
     | '/test-curriculum'
     | '/test-quiz'
@@ -138,6 +149,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/(auth)'
     | '/(dashboard)'
+    | '/quiz-battle'
     | '/skill-tree'
     | '/test-curriculum'
     | '/test-quiz'
@@ -152,6 +164,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   authLayoutRoute: typeof authLayoutRouteWithChildren
   dashboardLayoutRoute: typeof dashboardLayoutRouteWithChildren
+  QuizBattleRoute: typeof QuizBattleRoute
   SkillTreeRoute: typeof SkillTreeRoute
   TestCurriculumRoute: typeof TestCurriculumRoute
   TestQuizRoute: typeof TestQuizRoute
@@ -187,6 +200,13 @@ declare module '@tanstack/react-router' {
       path: '/skill-tree'
       fullPath: '/skill-tree'
       preLoaderRoute: typeof SkillTreeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quiz-battle': {
+      id: '/quiz-battle'
+      path: '/quiz-battle'
+      fullPath: '/quiz-battle'
+      preLoaderRoute: typeof QuizBattleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(dashboard)': {
@@ -272,6 +292,7 @@ const dashboardLayoutRouteWithChildren = dashboardLayoutRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   authLayoutRoute: authLayoutRouteWithChildren,
   dashboardLayoutRoute: dashboardLayoutRouteWithChildren,
+  QuizBattleRoute: QuizBattleRoute,
   SkillTreeRoute: SkillTreeRoute,
   TestCurriculumRoute: TestCurriculumRoute,
   TestQuizRoute: TestQuizRoute,
