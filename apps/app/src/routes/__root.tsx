@@ -46,9 +46,9 @@ function RootDocument(props: Readonly<{ children: React.ReactNode }>) {
         {/*<Toast.Provider>*/}
         {props.children}
 
-        <footer className="mx-auto text-muted-foreground">
+        {/* <footer className="mx-auto text-muted-foreground">
           <small>© 2025 crft. All rights reserved.</small>
-        </footer>
+        </footer> */}
         {/*</Toast.Provider>*/}
 
         <Scripts />

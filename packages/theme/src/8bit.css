@@ -1,9 +1,3 @@
-@import url("https://db.onlinewebfonts.com/c/320cca572227f02a57aa55f479564218?family=Minecraft");
-
-.retro {
-  font-family: "Minecraft";
-}
-
 [data-theme="light"] {
   &[data-palette="crft"] {
     --radius: 0.65rem;
