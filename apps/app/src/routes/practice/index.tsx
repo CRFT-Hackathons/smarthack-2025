@@ -5,11 +5,11 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 // --- Importă hook-ul de quiz ---
-import { useGenerateQuiz } from "./api/helper/gemini";
+import { useGenerateQuiz } from "../api/helper/gemini";
 
 // --- Importă componentele standard shadcn/ui ---
 // Asigură-te că aceste căi sunt corecte pentru proiectul tău
-import { Button } from "../components/ui/8bit/button";
+import { Button } from "../../components/ui/8bit/button";
 import {
   Card,
   CardContent,
@@ -17,11 +17,11 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "../components/ui/8bit/card";
-import { Checkbox } from "../components/ui/8bit/checkbox";
-import { Label } from "../components/ui/8bit/label";
-import { Input } from "../components/ui/8bit/input";
-import { Slider } from "../components/ui/8bit/slider";
+} from "../../components/ui/8bit/card";
+import { Checkbox } from "../../components/ui/8bit/checkbox";
+import { Label } from "../../components/ui/8bit/label";
+import { Input } from "../../components/ui/8bit/input";
+import { Slider } from "../../components/ui/8bit/slider";
 
 // --- Definirea Tipurilor (neschimbată) ---
 interface Lesson {
@@ -247,6 +247,6 @@ function PracticeTestPage() {
 }
 
 // Exportarea rutei pentru TanStack Router
-export const Route = createFileRoute("/practice")({
+export const Route = createFileRoute("/practice/")({
   component: PracticeTestPage,
 });
