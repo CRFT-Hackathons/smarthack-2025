@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
-import { createFileRoute } from "@tanstack/react-router";
+// --- MODIFICARE: Importă 'useNavigate' ---
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useGenerateQuiz } from "~/routes/api/helper/gemini";
@@ -56,8 +57,10 @@ type GameStatus = "setup" | "loading" | "playing" | "gameOver" | "results";
 function PracticeTestPage() {
   const quizMutation = useGenerateQuiz();
 
-  // --- INIȚIALIZĂM useStats ---
-  const { incrementPracticeSessions, addMistakenQuestion } = useStats();
+  // --- MODIFICARE: Inițializează 'navigate' ---
+  const navigate = useNavigate();
+
+  const { stats, incrementPracticeSessions, addMistakenQuestion } = useStats();
 
   // Setup state
   const [selectedTitles, setSelectedTitles] = useState<Set<string>>(new Set());
@@ -524,6 +527,39 @@ function PracticeTestPage() {
       <h1 className="text-4xl font-bold text-center mb-10 retro">
         Practice Test
       </h1>
+
+      {/* --- CARD NOU PENTRU RELEARN --- */}
+      {stats.mistakenQuestions.length > 0 && (
+        <Card className="mb-8 border-yellow-500 border-2 bg-yellow-100/10 dark:bg-yellow-900/20">
+          <CardHeader>
+            <CardTitle className="text-xl retro text-yellow-500">
+              🔥 Modul Revizuire 🔥
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-lg">
+              Ai{" "}
+              <strong className="font-bold retro">
+                {stats.mistakenQuestions.length}
+              </strong>{" "}
+              {stats.mistakenQuestions.length === 1 ? "întrebare" : "întrebări"}{" "}
+              la care ai greșit. Vrei să le exersezi?
+            </p>
+          </CardContent>
+          <CardFooter>
+            {/* --- MODIFICARE: Folosim 'useNavigate' în loc de 'Link' --- */}
+            <Button
+              className="w-full"
+              variant="secondary"
+              onClick={() => navigate({ to: "/relearn" })} // <-- Calea corectă, fără slash la sfârșit
+            >
+              Mergi la Sesiunea de Revizuire
+            </Button>
+          </CardFooter>
+        </Card>
+      )}
+      {/* --- SFÂRȘIT CARD NOU --- */}
+
       {renderContent()}
     </div>
   );

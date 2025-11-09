@@ -24,9 +24,9 @@ interface UserStats {
 
 // 2. Definirea stării inițiale
 const defaultStats: UserStats = {
-  practiceSessions: 8,
-  battlesHad: 8,
-  lessonsCompleted: 12,
+  practiceSessions: 0,
+  battlesHad: 0,
+  lessonsCompleted: 0,
   mistakenQuestions: [],
 };
 
@@ -77,9 +77,6 @@ export function useStats() {
     }));
   }, []);
 
-  /**
-   * Adaugă o întreagă întrebare la care s-a răspuns greșit.
-   */
   const addMistakenQuestion = useCallback((question: MistakenQuestion) => {
     setStats((prev) => {
       // Previne adăugarea aceleiași întrebări de mai multe ori
@@ -97,9 +94,23 @@ export function useStats() {
     });
   }, []);
 
+  // --- FUNCȚIA NOUĂ ---
   /**
-   * Resetează lista de întrebări greșite.
+   * Elimină o întrebare din lista de greșeli, pe baza textului întrebării.
    */
+  const removeMistakenQuestion = useCallback((questionText: string) => {
+    setStats((prev) => ({
+      ...prev,
+      mistakenQuestions: prev.mistakenQuestions.filter(
+        (q) => q.question !== questionText
+      ),
+    }));
+    toast.success(
+      "Corect! Întrebarea a fost eliminată din lista de revizuire."
+    );
+  }, []);
+  // --- SFÂRȘIT FUNCȚIE NOUĂ ---
+
   const resetMistakenQuestions = useCallback(() => {
     setStats((prev) => ({
       ...prev,
@@ -108,9 +119,6 @@ export function useStats() {
     toast.success("Lista de întrebări greșite a fost resetată!");
   }, []);
 
-  /**
-   * Resetează toate statisticile.
-   */
   const resetStats = useCallback(() => {
     setStats(defaultStats);
     toast.success("Statisticile au fost resetate!");
@@ -122,8 +130,9 @@ export function useStats() {
     incrementPracticeSessions,
     incrementBattlesHad,
     incrementLessonsCompleted,
-    addMistakenQuestion, // <-- Nume actualizat
+    addMistakenQuestion,
+    removeMistakenQuestion, // <-- Exportă noua funcție
     resetStats,
-    resetMistakenQuestions, // <-- Nume actualizat
+    resetMistakenQuestions,
   };
 }
