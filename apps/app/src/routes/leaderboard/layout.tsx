@@ -7,8 +7,8 @@ export const Route = createFileRoute("/leaderboard")({
 });
 
 function LeaderboardLayout() {
-   return (
-    <div className="min-h-screen bg-cover bg-center bg-fixed bg-no-repeat bg-image">
+  return (
+    <div className="min-h-screen bg-cover bg-center bg-fixed bg-no-repeat bg-image-leaderboard">
       <Header />
       <div className="max-w-7xl p-8 md:p-0 container mx-auto mt-4">
         <Outlet />
@@ -16,4 +16,3 @@ function LeaderboardLayout() {
     </div>
   );
 }
-

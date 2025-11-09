@@ -411,7 +411,7 @@ function BattleRoyalePage() {
                   <span className="text-muted-foreground">10 Questions</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <PixelarticonsCoin className="size-5 text-accent" />
+                  <PixelarticonsCoin className="size-5 text-yellow-300" />
                   <span className="text-muted-foreground">50 Coins</span>
                 </div>
               </div>
@@ -623,7 +623,7 @@ function BattleRoyalePage() {
                     VICTORY ROYALE!
                   </div>
                   <div className="flex items-center justify-center gap-2 text-xl">
-                    <PixelarticonsCoin className="size-6 text-accent" />
+                    <PixelarticonsCoin className="size-6 text-yellow-300" />
                     <span className="font-bold">+50 Coins!</span>
                   </div>
                 </div>
@@ -641,7 +641,7 @@ function BattleRoyalePage() {
                     </span>
                   </div>
                   <div className="flex items-center justify-center gap-2">
-                    <PixelarticonsCoin className="size-5 text-accent" />
+                    <PixelarticonsCoin className="size-5 text-yellow-300" />
                     <span className="text-sm">+5 Coins</span>
                   </div>
                 </div>
@@ -653,7 +653,7 @@ function BattleRoyalePage() {
                     Everyone Eliminated!
                   </div>
                   <div className="flex items-center justify-center gap-2">
-                    <PixelarticonsCoin className="size-5 text-accent" />
+                    <PixelarticonsCoin className="size-5 text-yellow-300" />
                     <span className="text-sm">+5 Coins</span>
                   </div>
                 </div>

@@ -17,7 +17,7 @@ function RouteComponent() {
   const ctx = Route.useRouteContext();
 
   return (
-    <div className="min-h-screen bg-cover bg-center bg-fixed bg-no-repeat bg-image">
+    <div className="min-h-screen bg-cover bg-center bg-fixed bg-no-repeat bg-image-arena">
       <Header />
       <div className="max-w-7xl p-8 md:p-0 container mx-auto mt-4">
         <Outlet />
