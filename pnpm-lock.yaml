@@ -263,6 +263,9 @@ importers:
 
   apps/studio:
     dependencies:
+      '@google/genai':
+        specifier: ^1.29.0
+        version: 1.29.0
       '@project/auth-kit':
         specifier: workspace:*
         version: link:../../packages/auth-kit

@@ -39,6 +39,7 @@ export { Table } from "./table";
 export { Tabs } from "./tabs";
 export { Text } from "./text";
 export * from "./textarea";
+export { Timeline } from "./timeline";
 export { Toast, toast } from "./toast";
 export { Toggle } from "./toggle";
 export { ToggleGroup } from "./toggle-group";
