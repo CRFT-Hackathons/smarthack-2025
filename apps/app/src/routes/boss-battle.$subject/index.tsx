@@ -15,8 +15,11 @@ import {
   Alert,
   AlertTitle,
   AlertDescription,
-  // AlertIcon, // Dacă ai un icon definit în Alert
 } from "../../components/ui/8bit/alert";
+
+// --- IMPORTURI PENTRU MONEDE ---
+import { useCoins } from "../../hooks/use-coins"; // Asigură-te că această cale este corectă
+import { toast } from "../../components/ui/8bit/toast";
 
 // --- Hardcoded Quiz Data ---
 const hardcodedQuiz = {
@@ -43,7 +46,7 @@ const hardcodedQuiz = {
         },
         {
           id: 2,
-          text: "Poziția ocupată de fiecare cifă este crucială, reprezentând un anumit ordin.",
+          text: "Poziția ocupată de fiecare cifră este crucială, reprezentând un anumit ordin.",
         },
         {
           id: 3,
@@ -113,6 +116,9 @@ function BossBattlePage() {
   const { subject } = Route.useParams();
   const navigate = useNavigate();
 
+  // --- HOOK PENTRU MONEDE ---
+  const { addCoins } = useCoins();
+
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [playerHP, setPlayerHP] = useState(PLAYER_MAX_HP);
   const [bossHP, setBossHP] = useState(BOSS_MAX_HP);
@@ -140,39 +146,48 @@ function BossBattlePage() {
     setGameOver(null);
   }, []);
 
+  // --- AM ȘTERS AMBELE `useEffect` DE AICI ---
+
   const handleAnswerSubmit = (answerId: number) => {
     if (selectedAnswer !== null || gameOver) return;
 
     setSelectedAnswer(answerId);
     const isCorrect = answerId === currentQuestion.correctAnswer;
 
-    let newPlayerHP = playerHP;
-    let newBossHP = bossHP;
+    // Calculează HP-ul nou, dar nu-l seta încă
+    const newPlayerHP = isCorrect ? playerHP : Math.max(0, playerHP - 1);
+    const newBossHP = isCorrect ? Math.max(0, bossHP - 1) : bossHP;
 
+    // Setează starea vizuală (lovitura)
     if (isCorrect) {
       setFeedback("correct");
-      newBossHP = Math.max(0, bossHP - 1);
-      setBossHP(newBossHP); 
+      setBossHP(newBossHP);
     } else {
       setFeedback("incorrect");
-      newPlayerHP = Math.max(0, playerHP - 1);
       setPlayerHP(newPlayerHP);
     }
 
+    // --- LOGICA DE FINAL DE JOC MUTATĂ AICI ---
+
+    // Verifică dacă cineva a pierdut
     if (newPlayerHP <= 0) {
       setTimeout(() => {
         setGameOver("lose");
-      }, 1000); 
-      return; 
+        toast("Ai fost învins... Mai încearcă!");
+      }, 1000); // Așteaptă 1s să se vadă lovitura
+      return;
     }
 
     if (newBossHP <= 0) {
       setTimeout(() => {
         setGameOver("win");
+        addCoins(100); // Acordă recompensa AICI
+        toast("🎉 VICTORIE! Ai primit 100 de monede!");
       }, 1000);
       return;
     }
 
+    // Dacă nimeni nu a pierdut, treci la următoarea întrebare
     setTimeout(() => {
       const nextQuestionIndex = currentQuestionIndex + 1;
 
@@ -181,9 +196,12 @@ function BossBattlePage() {
         setSelectedAnswer(null);
         setFeedback(null);
       } else {
+        // A terminat toate întrebările și nimeni nu are HP 0
         setGameOver("win");
+        addCoins(100); // Acordă recompensa AICI
+        toast("🎉 VICTORIE! Ai primit 100 de monede!");
       }
-    }, 1500); 
+    }, 1500); // Așteaptă 1.5s
   };
 
   // --- Componenta pentru Overlay (VICTORIE și ÎNFRÂNGERE) ---
@@ -199,8 +217,9 @@ function BossBattlePage() {
             <p className="text-3xl font-semibold">
               Ai învins boss-ul "{subject}"!
             </p>
-            <p className="text-xl">
-              Cunoștințele tale sunt mai puternice decât orice inamic!
+            {/* --- TEXT ACTUALIZAT CU RECOMPENSA --- */}
+            <p className="text-2xl font-semibold text-yellow-300 retro">
+              +100 Monede 🪙
             </p>
 
             <Button
@@ -224,7 +243,6 @@ function BossBattlePage() {
       return (
         <div className="fixed inset-0 z-40 flex flex-col items-center justify-center p-4 font-mono overflow-hidden">
           <div className="absolute inset-0 z-30 bg-red-900/70 backdrop-blur-md animate-pulse"></div>
-
           <div className="relative z-40 text-center space-y-6 text-white">
             <h2 className="text-8xl font-bold retro drop-shadow-lg text-red-300 animate-glitch">
               GAME OVER
@@ -264,7 +282,7 @@ function BossBattlePage() {
         BOSS BATTLE: {subject.toUpperCase()}
       </h1>
       <p className="text-lg text-muted-foreground">
-        Învinge-l pe Lordul Întrebărilor pentru a-ți demonstra cunoștințele!
+        Învinge-l pe Lordul Întrebărilor pentru a-ți demonstra cunoștinle!
       </p>
       {/* HP Bars */}
       <div className="flex justify-around items-center my-8 w-full max-w-4xl">
@@ -280,10 +298,9 @@ function BossBattlePage() {
             aria-label="Erou"
           />
           <h3 className="text-2xl font-bold retro mt-2">Eroul</h3>
-          
-          {/* --- AICI E MODIFICAREA --- */}
+
           <Progress
-            key={playerHP}
+            key={`player-${playerHP}`}
             value={playerProgressPercent}
             className="w-40 h-6 bg-neutral-700 border-2 border-black [&>div]:bg-green-500"
           />
@@ -296,7 +313,7 @@ function BossBattlePage() {
           <div
             className={`
               w-40 h-40 pixelated 
-              bg-[url('/final_boss.png')] 
+              bg-[url('/hero.png')] 
               bg-contain bg-no-repeat bg-center
               ${bossIsHit ? "animate-hit" : ""}
             `}
@@ -304,10 +321,9 @@ function BossBattlePage() {
             aria-label="Boss"
           />
           <h3 className="text-2xl font-bold retro mt-2">Boss</h3>
-          
-          {/* --- AICI E MODIFICAREA --- */}
+
           <Progress
-            key={bossHP}
+            key={`boss-${bossHP}`}
             value={bossProgressPercent}
             className="w-40 h-6 bg-neutral-700 border-2 border-black [&>div]:bg-red-500"
           />

@@ -9,6 +9,7 @@ import {
 } from "~/components/ui/8bit/card";
 import { Button } from "~/components/ui/8bit/button";
 import "~/components/ui/8bit/styles/retro.css";
+import React from "react";
 
 export const Route = createFileRoute("/arena/")({
   component: ArenaPage,

@@ -19,13 +19,16 @@ import rehypeKatex from "rehype-katex"; // Pentru randarea Katex
 import "katex/dist/katex.min.css"; // CSS pentru Katex
 import { toast } from "sonner"; // Sistemul de notificări
 
+// --- MODIFICARE: Importă hook-ul pentru monede ---
+import { useCoins } from "../../hooks/use-coins";
+
 // --- Importă componentele shadcn/ui ---
 import { Button } from "../../components/ui/8bit/button";
 import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter, // Asigură-te că ai importat CardFooter
+  CardFooter,
   CardHeader,
   CardTitle,
 } from "../../components/ui/8bit/card";
@@ -53,7 +56,7 @@ import {
   SelectItem,
   SelectValue,
   SelectTrigger,
-} from "~/components/ui/8bit/select";
+} from "../../components/ui/8bit/select";
 
 // --- Definirea Tipurilor ---
 interface Lesson {
@@ -73,7 +76,7 @@ function LessonBrowserPage() {
   const search = Route.useSearch();
   const subject = search['subject'] || "matematica"; // Materia curentă
 
-  // --- Logica de încărcare a lecțiilor (din 'main') ---
+  // --- Logica de încărcare a lecțiilor ---
   const getLessonsForSubject = (subjectId: string) => {
     switch (subjectId) {
       case "matematica":
@@ -92,6 +95,9 @@ function LessonBrowserPage() {
 
   const personalizeMutation = usePersonalizeLesson();
   const clarificationMutation = useGenerateClarification();
+
+  // --- MODIFICARE: Inițializează hook-ul de monede ---
+  const { addCoins } = useCoins();
 
   // --- State-uri ---
   const [selectedLesson, setSelectedLesson] = useState<Lesson | null>(null);
@@ -163,11 +169,22 @@ function LessonBrowserPage() {
     clarificationMutation.reset();
   };
 
-  // HANDLER PENTRU BUTONUL DE MARCARE
+  // --- MODIFICARE: Adaugă monede și un toast actualizat ---
   const handleMarkAsRead = () => {
     if (selectedLesson) {
+      // Verificare de siguranță (deși butonul e dezactivat)
+      if (readLessons.has(selectedLesson.title)) {
+        return; 
+      }
+      
+      // Marchează ca citit
       setReadLessons((prevSet) => new Set(prevSet).add(selectedLesson.title));
-      toast.success(`Lecția "${selectedLesson.title}" a fost marcată ca terminată!`);
+      
+      // Adaugă monedele
+      addCoins(10);
+      
+      // Afișează notificare de succes
+      toast.success(`Lecție Terminată! Ai primit 10 monede 🪙`);
     }
   };
 
