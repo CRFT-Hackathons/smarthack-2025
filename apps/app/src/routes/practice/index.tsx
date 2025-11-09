@@ -1,4 +1,4 @@
-'use client';
+"use client";
 import React from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
@@ -23,7 +23,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "~/components/ui/8bit/select";
-import DifficultySelect, { type Difficulty } from "~/components/ui/8bit/blocks/difficulty-select";
+import DifficultySelect, {
+  type Difficulty,
+} from "~/components/ui/8bit/blocks/difficulty-select";
 import GameOver from "~/components/ui/8bit/blocks/game-over";
 import "~/components/ui/8bit/styles/retro.css";
 
@@ -53,7 +55,8 @@ function PracticeTestPage() {
 
   // Setup state
   const [selectedTitles, setSelectedTitles] = useState<Set<string>>(new Set());
-  const [currentDropdownLesson, setCurrentDropdownLesson] = useState<string>("");
+  const [currentDropdownLesson, setCurrentDropdownLesson] =
+    useState<string>("");
   const [numQuestions, setNumQuestions] = useState(5);
   const [difficulty, setDifficulty] = useState<Difficulty>("normal");
 
@@ -96,7 +99,9 @@ function PracticeTestPage() {
 
   const handleAddLesson = () => {
     if (currentDropdownLesson && !selectedTitles.has(currentDropdownLesson)) {
-      setSelectedTitles((prevSet) => new Set(prevSet).add(currentDropdownLesson));
+      setSelectedTitles((prevSet) =>
+        new Set(prevSet).add(currentDropdownLesson)
+      );
       setCurrentDropdownLesson("");
     }
   };
@@ -122,7 +127,7 @@ function PracticeTestPage() {
     }
 
     setGameStatus("loading");
-    
+
     const selectedLessonTexts =
       lessons
         ?.filter((lesson) => selectedTitles.has(lesson.title))
@@ -162,7 +167,7 @@ function PracticeTestPage() {
     const isCorrect = selectedAnswerId === question.correctAnswer;
     const newUserAnswers = [...userAnswers, selectedAnswerId];
     setUserAnswers(newUserAnswers);
-    
+
     if (isCorrect) {
       setScore(score + 1);
     }
@@ -209,9 +214,9 @@ function PracticeTestPage() {
                   </p>
                 )}
                 {lessons && (
-                  <div className="space-y-4">
+                  <div className="space-y-5">
                     {/* Dropdown pentru selectare lecție */}
-                    <div className="flex gap-2 w-full">
+                    <div className="flex gap-4 w-full">
                       <div className="flex-1">
                         <Select
                           value={currentDropdownLesson}
@@ -220,7 +225,11 @@ function PracticeTestPage() {
                           <SelectTrigger className="h-12 text-base font-medium w-full max-w-[675px]">
                             <SelectValue placeholder="📖 Selectează o lecție..." />
                           </SelectTrigger>
-                          <SelectContent position="popper" className="max-w-[600px]" sideOffset={5}>
+                          <SelectContent
+                            position="popper"
+                            className="max-w-[600px]"
+                            sideOffset={5}
+                          >
                             {lessons.map((lesson: Lesson) => (
                               <SelectItem
                                 key={lesson.title}
@@ -228,7 +237,9 @@ function PracticeTestPage() {
                                 className="text-base py-2"
                                 disabled={selectedTitles.has(lesson.title)}
                               >
-                                {selectedTitles.has(lesson.title) ? "✓ " : "📖 "}
+                                {selectedTitles.has(lesson.title)
+                                  ? "✓ "
+                                  : "📖 "}
                                 {lesson.title}
                               </SelectItem>
                             ))}
@@ -238,7 +249,10 @@ function PracticeTestPage() {
                       <Button
                         type="button"
                         onClick={handleAddLesson}
-                        disabled={!currentDropdownLesson || selectedTitles.has(currentDropdownLesson)}
+                        disabled={
+                          !currentDropdownLesson ||
+                          selectedTitles.has(currentDropdownLesson)
+                        }
                         className="shrink-0 h-12"
                       >
                         Adaugă
@@ -289,30 +303,35 @@ function PracticeTestPage() {
                 )}
               </CardContent>
             </Card>
-            
-            <div className="mt-6" />
-            
+
+            <div className="mt-8" />
+
             <Card className="border-4 border-foreground">
               <CardHeader className="text-center">
                 <CardTitle>2. Setează Opțiunile Testului</CardTitle>
               </CardHeader>
               <CardContent className="flex flex-col items-center space-y-6">
                 <div className="flex flex-col items-center gap-2 w-full max-w-sm">
-                  <Label htmlFor="numQuestions" className="text-lg font-semibold">
+                  <Label
+                    htmlFor="numQuestions"
+                    className="text-lg font-semibold"
+                  >
                     Număr de Întrebări
                   </Label>
                   <Input
                     type="number"
                     id="numQuestions"
                     value={numQuestions}
-                    onChange={(e) => setNumQuestions(parseInt(e.target.value, 10))}
+                    onChange={(e) =>
+                      setNumQuestions(parseInt(e.target.value, 10))
+                    }
                     min="1"
                     max="20"
                     required
                     className="text-center"
                   />
                 </div>
-                
+
                 <div className="flex justify-center items-center w-full max-w-sm">
                   <DifficultySelect
                     value={difficulty}
@@ -357,21 +376,27 @@ function PracticeTestPage() {
         if (!quiz[currentQuestionIndex]) return null;
         const currentQuestion = quiz[currentQuestionIndex];
         const progress = ((currentQuestionIndex + 1) / quiz.length) * 100;
-        
+
         return (
           <Card className="border-4 border-foreground">
             <CardHeader>
               <div className="mb-4">
                 <div className="flex justify-between text-sm mb-2">
-                  <span>Întrebarea {currentQuestionIndex + 1} din {quiz.length}</span>
-                  <span>Scor: {score}/{currentQuestionIndex}</span>
+                  <span>
+                    Întrebarea {currentQuestionIndex + 1} din {quiz.length}
+                  </span>
+                  <span>
+                    Scor: {score}/{currentQuestionIndex}
+                  </span>
                 </div>
                 <Progress value={progress} className="h-2" />
               </div>
-              <CardTitle className="text-2xl">{currentQuestion.question}</CardTitle>
+              <CardTitle className="text-2xl">
+                {currentQuestion.question}
+              </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {currentQuestion.possibleAnswers.map((answer) => (
                   <Button
                     key={answer.id}
@@ -389,7 +414,7 @@ function PracticeTestPage() {
       case "gameOver": {
         const percentage = Math.round((score / quiz.length) * 100);
         const passed = percentage >= 60;
-        
+
         return (
           <GameOver
             title={passed ? "🎉 Felicitări! 🎉" : "📚 Mai încearcă! 📚"}
@@ -405,7 +430,7 @@ function PracticeTestPage() {
 
       case "results": {
         const percentage = Math.round((score / quiz.length) * 100);
-        
+
         return (
           <Card className="border-4 border-foreground">
             <CardHeader>
@@ -417,16 +442,17 @@ function PracticeTestPage() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
-              <div className="space-y-4">
+              <div className="space-y-5">
                 {quiz.map((question, index) => {
                   const userAnswer = userAnswers[index];
                   const isCorrect = userAnswer === question.correctAnswer;
-                  const userAnswerText = question.possibleAnswers.find(
-                    (a) => a.id === userAnswer
-                  )?.text || "N/A";
-                  const correctAnswerText = question.possibleAnswers.find(
-                    (a) => a.id === question.correctAnswer
-                  )?.text || "N/A";
+                  const userAnswerText =
+                    question.possibleAnswers.find((a) => a.id === userAnswer)
+                      ?.text || "N/A";
+                  const correctAnswerText =
+                    question.possibleAnswers.find(
+                      (a) => a.id === question.correctAnswer
+                    )?.text || "N/A";
 
                   return (
                     <div
@@ -440,7 +466,11 @@ function PracticeTestPage() {
                       <p className="font-semibold mb-2">
                         {index + 1}. {question.question}
                       </p>
-                      <p className={isCorrect ? "text-green-600" : "text-red-600"}>
+                      <p
+                        className={
+                          isCorrect ? "text-green-600" : "text-red-600"
+                        }
+                      >
                         {isCorrect ? "✓" : "✗"} Răspunsul tău: {userAnswerText}
                       </p>
                       {!isCorrect && (
@@ -468,8 +498,8 @@ function PracticeTestPage() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto p-4 md:p-8">
-      <h1 className="text-4xl font-bold text-center mb-8 retro">
+    <div className="max-w-4xl mx-auto p-6 md:p-8">
+      <h1 className="text-4xl font-bold text-center mb-10 retro">
         Test de Antrenament
       </h1>
       {renderContent()}

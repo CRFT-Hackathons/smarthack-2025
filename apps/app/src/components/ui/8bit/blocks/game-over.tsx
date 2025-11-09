@@ -29,10 +29,10 @@ export default function GameOver({
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <Card className="p-5">
         <CardContent className="flex flex-col gap-5">
-          <div className="flex flex-col gap-5 px-5 py-15">
+          <div className="flex flex-col gap-8 px-5 py-15">
             <div className="flex flex-col items-center text-center gap-4">
               <h1 className="text-3xl font-bold">{title}</h1>
-              
+
               {showProgress && percentage !== undefined && (
                 <div className="w-full space-y-4">
                   <div className="text-6xl font-bold">{percentage}%</div>
@@ -219,7 +219,6 @@ export default function GameOver({
               <span>View Results</span>
             </Button>
           </div>
-          
         </CardContent>
       </Card>
     </div>
