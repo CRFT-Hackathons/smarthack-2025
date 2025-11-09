@@ -27,6 +27,7 @@ import DifficultySelect, {
   type Difficulty,
 } from "~/components/ui/8bit/blocks/difficulty-select";
 import GameOver from "~/components/ui/8bit/blocks/game-over";
+import { toast } from "~/components/ui/8bit/toast";
 import "~/components/ui/8bit/styles/retro.css";
 
 // --- Types ---
@@ -122,7 +123,7 @@ function PracticeTestPage() {
     e.preventDefault();
 
     if (selectedTitles.size === 0) {
-      alert("Te rog selectează cel puțin o lecție.");
+      toast("Te rog selectează cel puțin o lecție.");
       return;
     }
 
@@ -360,9 +361,7 @@ function PracticeTestPage() {
         return (
           <Card className="border-4 border-foreground">
             <CardContent className="text-center p-8">
-              <p className="text-lg font-semibold">
-                Generating questions...
-              </p>
+              <p className="text-lg font-semibold">Generating questions...</p>
               <Progress value={undefined} className="mt-4" />
               <p className="text-sm text-muted-foreground mt-2">
                 Please wait...
