@@ -1,7 +1,5 @@
-import { Button, Card, Combobox, Frame, Heading, Input, Text } from "@project/ui";
+import { Button, Card, Frame, Heading, Text } from "@project/ui";
 import { createFileRoute, Link } from "@tanstack/react-router";
-
-import Plus from "~icons/iconoir/plus";
 
 export const Route = createFileRoute("/(dashboard)/lessons/$id")({
   component: RouteComponent,
@@ -79,45 +77,10 @@ function RouteComponent() {
       </Frame.Header>
 
       <Frame.Root>
-        <Frame.Header className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Input placeholder="Search lessons..." />
-
-            <Combobox.Root items={[...new Set(lessonsData.map((it) => it.subject))]}>
-              <Combobox.Input placeholder="Subject" showClear />
-
-              <Combobox.Popup>
-                <Combobox.Empty>No items found.</Combobox.Empty>
-
-                <Combobox.List>
-                  {(it) => (
-                    <Combobox.Item key={it} value={it}>
-                      {it}
-                    </Combobox.Item>
-                  )}
-                </Combobox.List>
-              </Combobox.Popup>
-            </Combobox.Root>
-
-            <Combobox.Root items={[...new Set(lessonsData.map((it) => it.grade))]}>
-              <Combobox.Input placeholder="Grade" showClear />
-
-              <Combobox.Popup>
-                <Combobox.Empty>No items found.</Combobox.Empty>
-
-                <Combobox.List>
-                  {(it) => (
-                    <Combobox.Item key={it} value={it}>
-                      {it}
-                    </Combobox.Item>
-                  )}
-                </Combobox.List>
-              </Combobox.Popup>
-            </Combobox.Root>
-          </div>
-          <Button>
-            <Plus /> Create New Lesson
-          </Button>
+        <Frame.Header>
+          <Heading size="2xl" weight="plus">
+            Matematica
+          </Heading>
         </Frame.Header>
         <Frame.Panel className="overflow-clip not-has-[table]:p-0">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
