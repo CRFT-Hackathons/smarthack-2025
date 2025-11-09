@@ -10,6 +10,7 @@ import type React from "react";
 
 import { Devtools } from "~/components/devtools";
 import { ThemeProvider } from "~/lib/theme";
+import { Toaster } from "~/components/ui/sonner";
 
 import styles from "~/styles.css?url";
 import "@project/theme/fonts";
@@ -49,14 +50,13 @@ function RootDocument(props: Readonly<{ children: React.ReactNode }>) {
         <HeadContent />
       </head>
       <body className="retro antialiased grid min-h-svh max-w-dvw grid-rows-[1fr_auto]">
-        {/*<Toast.Provider>*/}
         {props.children}
 
         {/* <footer className="mx-auto text-muted-foreground">
           <small>© 2025 crft. All rights reserved.</small>
         </footer> */}
-        {/*</Toast.Provider>*/}
 
+        <Toaster />
         <Scripts />
         <Devtools />
       </body>

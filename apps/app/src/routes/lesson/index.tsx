@@ -16,6 +16,7 @@ import { Streamdown } from "streamdown";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import "katex/dist/katex.min.css";
+import { toast } from "sonner";
 
 // --- Importă componentele shadcn/ui ---
 import { Button } from "../../components/ui/8bit/button";
@@ -29,13 +30,6 @@ import {
 import { Input } from "../../components/ui/8bit/input";
 import { Textarea } from "../../components/ui/8bit/textarea";
 import { ScrollArea } from "../../components/ui/8bit/scroll-area";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../../components/ui/8bit/select";
 import {
   Alert,
   AlertDescription,
@@ -121,12 +115,13 @@ function LessonBrowserPage() {
         onSuccess: (data) => {
           if (data.success) {
             setDisplayedText(data.newLessonText ?? null);
+            toast.success("Lecția a fost personalizată cu succes!");
           } else {
-            alert(`Eroare la personalizare: ${data.error}`);
+            toast.error(`Eroare la personalizare: ${data.error}`);
           }
         },
         onError: (error) => {
-          alert(`Eroare de rețea: ${error.message}`);
+          toast.error(`Eroare de rețea: ${error.message}`);
         },
       }
     );
@@ -158,7 +153,7 @@ function LessonBrowserPage() {
     e.preventDefault();
 
     if (!highlightedText || !selectedLesson || !clarificationQuestion.trim()) {
-      alert(
+      toast.error(
         "A apărut o eroare, te rog re-selectează textul și pune o întrebare."
       );
       return;
@@ -212,7 +207,9 @@ function LessonBrowserPage() {
   return (
     <div className="max-w-5xl mx-auto p-4 md:p-8 space-y-6">
       <div className="text-center space-y-2 mb-8">
-        <h1 className="text-5xl md:text-6xl font-bold retro">📚 Browser de Lecții</h1>
+        <h1 className="text-5xl md:text-6xl font-bold retro">
+          📚 Browser de Lecții
+        </h1>
         <p className="text-lg text-muted-foreground">
           Selectează o lecție pentru a începe să înveți
         </p>
@@ -276,7 +273,10 @@ function LessonBrowserPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <form onSubmit={handlePersonalizeSubmit} className="flex flex-col md:flex-row gap-3">
+              <form
+                onSubmit={handlePersonalizeSubmit}
+                className="flex flex-col md:flex-row gap-6"
+              >
                 <Input
                   id="stylePrompt"
                   value={stylePrompt}
@@ -287,11 +287,11 @@ function LessonBrowserPage() {
                 <Button
                   type="submit"
                   disabled={personalizeMutation.isPending}
-                  className="h-12 px-8 font-semibold"
+                  className="h-11 px-8 font-semibold"
                 >
                   {personalizeMutation.isPending
-                    ? "⏳ Se personalizează..."
-                    : "✨ Personalizează"}
+                    ? "Se personalizează..."
+                    : "Personalizează"}
                 </Button>
               </form>
             </CardContent>
@@ -300,18 +300,13 @@ function LessonBrowserPage() {
           <Card className="shadow-lg">
             <CardHeader className="space-y-3">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-3xl">📝 {selectedLesson.title}</CardTitle>
+                <CardTitle className="text-3xl">
+                  📝 {selectedLesson.title}
+                </CardTitle>
               </div>
-              {personalizeMutation.data?.success && (
-                <Alert variant="default" className="bg-green-100 dark:bg-green-900/20 border-green-500">
-                  <AlertDescription className="flex items-center gap-2">
-                    <span>✅</span>
-                    <span>Textul a fost actualizat cu stilul tău!</span>
-                  </AlertDescription>
-                </Alert>
-              )}
               <CardDescription className="text-base">
-                💡 <strong>Sfat:</strong> Selectează orice text pentru a cere clarificări AI
+                💡 <strong>Sfat:</strong> Selectează orice text pentru a cere
+                clarificări AI
               </CardDescription>
             </CardHeader>
             <CardContent>
