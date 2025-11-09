@@ -13,6 +13,7 @@ import { Route as UiRouteImport } from './routes/ui'
 import { Route as TestQuizRouteImport } from './routes/test-quiz'
 import { Route as TestCurriculumRouteImport } from './routes/test-curriculum'
 import { Route as ShopLayoutRouteImport } from './routes/shop/layout'
+import { Route as RelearnLayoutRouteImport } from './routes/relearn/layout'
 import { Route as QuickBattleLayoutRouteImport } from './routes/quick-battle/layout'
 import { Route as ProfileLayoutRouteImport } from './routes/profile/layout'
 import { Route as PracticeLayoutRouteImport } from './routes/practice/layout'
@@ -23,6 +24,7 @@ import { Route as ArenaLayoutRouteImport } from './routes/arena/layout'
 import { Route as dashboardLayoutRouteImport } from './routes/(dashboard)/layout'
 import { Route as authLayoutRouteImport } from './routes/(auth)/layout'
 import { Route as ShopIndexRouteImport } from './routes/shop/index'
+import { Route as RelearnIndexRouteImport } from './routes/relearn/index'
 import { Route as QuickBattleIndexRouteImport } from './routes/quick-battle/index'
 import { Route as ProfileIndexRouteImport } from './routes/profile/index'
 import { Route as PracticeIndexRouteImport } from './routes/practice/index'
@@ -56,6 +58,11 @@ const TestCurriculumRoute = TestCurriculumRouteImport.update({
 const ShopLayoutRoute = ShopLayoutRouteImport.update({
   id: '/shop',
   path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RelearnLayoutRoute = RelearnLayoutRouteImport.update({
+  id: '/relearn',
+  path: '/relearn',
   getParentRoute: () => rootRouteImport,
 } as any)
 const QuickBattleLayoutRoute = QuickBattleLayoutRouteImport.update({
@@ -105,6 +112,11 @@ const ShopIndexRoute = ShopIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => ShopLayoutRoute,
+} as any)
+const RelearnIndexRoute = RelearnIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => RelearnLayoutRoute,
 } as any)
 const QuickBattleIndexRoute = QuickBattleIndexRouteImport.update({
   id: '/',
@@ -185,6 +197,7 @@ export interface FileRoutesByFullPath {
   '/practice': typeof PracticeLayoutRouteWithChildren
   '/profile': typeof ProfileLayoutRouteWithChildren
   '/quick-battle': typeof QuickBattleLayoutRouteWithChildren
+  '/relearn': typeof RelearnLayoutRouteWithChildren
   '/shop': typeof ShopLayoutRouteWithChildren
   '/test-curriculum': typeof TestCurriculumRoute
   '/test-quiz': typeof TestQuizRoute
@@ -201,6 +214,7 @@ export interface FileRoutesByFullPath {
   '/practice/': typeof PracticeIndexRoute
   '/profile/': typeof ProfileIndexRoute
   '/quick-battle/': typeof QuickBattleIndexRoute
+  '/relearn/': typeof RelearnIndexRoute
   '/shop/': typeof ShopIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/boss-battle/$subject/': typeof BossBattleSubjectIndexRoute
@@ -220,6 +234,7 @@ export interface FileRoutesByTo {
   '/practice': typeof PracticeIndexRoute
   '/profile': typeof ProfileIndexRoute
   '/quick-battle': typeof QuickBattleIndexRoute
+  '/relearn': typeof RelearnIndexRoute
   '/shop': typeof ShopIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/boss-battle/$subject': typeof BossBattleSubjectIndexRoute
@@ -235,6 +250,7 @@ export interface FileRoutesById {
   '/practice': typeof PracticeLayoutRouteWithChildren
   '/profile': typeof ProfileLayoutRouteWithChildren
   '/quick-battle': typeof QuickBattleLayoutRouteWithChildren
+  '/relearn': typeof RelearnLayoutRouteWithChildren
   '/shop': typeof ShopLayoutRouteWithChildren
   '/test-curriculum': typeof TestCurriculumRoute
   '/test-quiz': typeof TestQuizRoute
@@ -251,6 +267,7 @@ export interface FileRoutesById {
   '/practice/': typeof PracticeIndexRoute
   '/profile/': typeof ProfileIndexRoute
   '/quick-battle/': typeof QuickBattleIndexRoute
+  '/relearn/': typeof RelearnIndexRoute
   '/shop/': typeof ShopIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/boss-battle/$subject/': typeof BossBattleSubjectIndexRoute
@@ -265,6 +282,7 @@ export interface FileRouteTypes {
     | '/practice'
     | '/profile'
     | '/quick-battle'
+    | '/relearn'
     | '/shop'
     | '/test-curriculum'
     | '/test-quiz'
@@ -281,6 +299,7 @@ export interface FileRouteTypes {
     | '/practice/'
     | '/profile/'
     | '/quick-battle/'
+    | '/relearn/'
     | '/shop/'
     | '/api/auth/$'
     | '/boss-battle/$subject/'
@@ -300,6 +319,7 @@ export interface FileRouteTypes {
     | '/practice'
     | '/profile'
     | '/quick-battle'
+    | '/relearn'
     | '/shop'
     | '/api/auth/$'
     | '/boss-battle/$subject'
@@ -314,6 +334,7 @@ export interface FileRouteTypes {
     | '/practice'
     | '/profile'
     | '/quick-battle'
+    | '/relearn'
     | '/shop'
     | '/test-curriculum'
     | '/test-quiz'
@@ -330,6 +351,7 @@ export interface FileRouteTypes {
     | '/practice/'
     | '/profile/'
     | '/quick-battle/'
+    | '/relearn/'
     | '/shop/'
     | '/api/auth/$'
     | '/boss-battle/$subject/'
@@ -345,6 +367,7 @@ export interface RootRouteChildren {
   PracticeLayoutRoute: typeof PracticeLayoutRouteWithChildren
   ProfileLayoutRoute: typeof ProfileLayoutRouteWithChildren
   QuickBattleLayoutRoute: typeof QuickBattleLayoutRouteWithChildren
+  RelearnLayoutRoute: typeof RelearnLayoutRouteWithChildren
   ShopLayoutRoute: typeof ShopLayoutRouteWithChildren
   TestCurriculumRoute: typeof TestCurriculumRoute
   TestQuizRoute: typeof TestQuizRoute
@@ -381,6 +404,13 @@ declare module '@tanstack/react-router' {
       path: '/shop'
       fullPath: '/shop'
       preLoaderRoute: typeof ShopLayoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/relearn': {
+      id: '/relearn'
+      path: '/relearn'
+      fullPath: '/relearn'
+      preLoaderRoute: typeof RelearnLayoutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/quick-battle': {
@@ -452,6 +482,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/shop/'
       preLoaderRoute: typeof ShopIndexRouteImport
       parentRoute: typeof ShopLayoutRoute
+    }
+    '/relearn/': {
+      id: '/relearn/'
+      path: '/'
+      fullPath: '/relearn/'
+      preLoaderRoute: typeof RelearnIndexRouteImport
+      parentRoute: typeof RelearnLayoutRoute
     }
     '/quick-battle/': {
       id: '/quick-battle/'
@@ -663,6 +700,18 @@ const QuickBattleLayoutRouteChildren: QuickBattleLayoutRouteChildren = {
 const QuickBattleLayoutRouteWithChildren =
   QuickBattleLayoutRoute._addFileChildren(QuickBattleLayoutRouteChildren)
 
+interface RelearnLayoutRouteChildren {
+  RelearnIndexRoute: typeof RelearnIndexRoute
+}
+
+const RelearnLayoutRouteChildren: RelearnLayoutRouteChildren = {
+  RelearnIndexRoute: RelearnIndexRoute,
+}
+
+const RelearnLayoutRouteWithChildren = RelearnLayoutRoute._addFileChildren(
+  RelearnLayoutRouteChildren,
+)
+
 interface ShopLayoutRouteChildren {
   ShopIndexRoute: typeof ShopIndexRoute
 }
@@ -699,6 +748,7 @@ const rootRouteChildren: RootRouteChildren = {
   PracticeLayoutRoute: PracticeLayoutRouteWithChildren,
   ProfileLayoutRoute: ProfileLayoutRouteWithChildren,
   QuickBattleLayoutRoute: QuickBattleLayoutRouteWithChildren,
+  RelearnLayoutRoute: RelearnLayoutRouteWithChildren,
   ShopLayoutRoute: ShopLayoutRouteWithChildren,
   TestCurriculumRoute: TestCurriculumRoute,
   TestQuizRoute: TestQuizRoute,

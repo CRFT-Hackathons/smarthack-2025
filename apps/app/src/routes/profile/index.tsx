@@ -5,9 +5,11 @@ import { QuestLog } from "~/components/ui/8bit/quest-log";
 import {
   Card,
   CardContent,
+  // CardFooter a fost eliminat din acest import
   CardHeader,
   CardTitle,
 } from "~/components/ui/8bit/card";
+// Button nu mai este necesar aici, l-am eliminat
 import {
   Tabs,
   TabsList,
@@ -17,10 +19,18 @@ import {
 import { SkillTree } from "~/components/skill-tree";
 import "~/components/ui/8bit/styles/retro.css";
 
+// --- IMPORTĂM NOUL HOOK DE STATISTICI ---
+import { useStats } from "~/hooks/use-stats";
+import React from "react";
+
 function ProfilePage() {
   const [completedSubchapters, setCompletedSubchapters] = useState<Set<string>>(
     new Set(["chapter-capitolul_1-sub-0", "chapter-capitolul_1-sub-1"])
   );
+
+  // --- INIȚIALIZĂM HOOK-UL DE STATISTICI ---
+  // Am eliminat funcțiile de resetare, deoarece nu mai sunt folosite
+  const { stats } = useStats();
 
   // Skill tree data
   const mathematicsData = {
@@ -113,7 +123,7 @@ function ProfilePage() {
     });
   };
 
-  // Sample player data
+  // Sample player data (neschimbat)
   const playerData = {
     playerName: "David Avram",
     nickname: "elpepe777",
@@ -160,7 +170,7 @@ function ProfilePage() {
     ],
   };
 
-  // Sample quests data
+  // Sample quests data (neschimbat)
   const quests = [
     {
       id: "quest-1",
@@ -206,19 +216,10 @@ function ProfilePage() {
 
   return (
     <div className="w-full min-h-screen p-6 sm:p-8 lg:p-12">
-      {/* Page Header */}
-      {/* <div className="mb-10">
-        <h1 className="text-3xl font-bold text-foreground retro mb-2">
-          Player Profile
-        </h1>
-        <p className="text-muted-foreground">
-          Track your progress, stats, and active quests
-        </p>
-      </div>
-
       {/* Main Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start h-full">
-        <div className="lg:col-span-1 flex flex-col h-full">
+        {/* --- COLOANA 1: PROFIL + STATISTICI --- */}
+        <div className="lg:col-span-1 flex flex-col h-full gap-8">
           <PlayerProfileCard
             {...playerData}
             showLevel={true}
@@ -226,8 +227,40 @@ function ProfilePage() {
             showMana={true}
             showExperience={true}
           />
+
+          {/* --- SECȚIUNEA DE STATISTICI ACTUALIZATĂ --- */}
+          <Card className="shadow-lg">
+            <CardHeader>
+              <CardTitle className="text-2xl retro">📊 Statistici</CardTitle>
+            </CardHeader>
+            {/* Am folosit grid grid-cols-2 pentru aliniere */}
+            <CardContent className="grid grid-cols-2 gap-x-4 gap-y-5 text-lg">
+              <span className="text-muted-foreground">Sesiuni Practică:</span>
+              <span className="font-bold retro text-xl justify-self-end">
+                {stats.practiceSessions}
+              </span>
+
+              <span className="text-muted-foreground">Bătălii Jucate:</span>
+              <span className="font-bold retro text-xl justify-self-end">
+                {stats.battlesHad}
+              </span>
+
+              <span className="text-muted-foreground">Lecții Completate:</span>
+              <span className="font-bold retro text-xl justify-self-end">
+                {stats.lessonsCompleted}
+              </span>
+
+              <span className="text-muted-foreground">Întrebări Greșite:</span>
+              <span className="font-bold retro text-xl justify-self-end">
+                {stats.mistakenQuestions.length}
+              </span>
+            </CardContent>
+            {/* CardFooter a fost eliminat complet */}
+          </Card>
+          {/* --- SFÂRȘIT SECȚIUNE STATISTICI --- */}
         </div>
 
+        {/* --- COLOANA 2: QUEST LOG (NESCHIMBAT) --- */}
         <div className="lg:col-span-2 flex flex-col">
           <QuestLog
             quests={quests}
@@ -237,7 +270,7 @@ function ProfilePage() {
         </div>
       </div>
 
-      {/* Skill Tree Preview Section */}
+      {/* --- SKILL TREE (NESCHIMBAT) --- */}
       <div className="mt-12">
         <Card className="w-full gap-0!">
           <CardHeader className="pb-4">

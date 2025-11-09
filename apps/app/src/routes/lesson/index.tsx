@@ -21,6 +21,8 @@ import { toast } from "sonner"; // Sistemul de notificări
 
 // --- MODIFICARE: Importă hook-ul pentru monede ---
 import { useCoins } from "../../hooks/use-coins";
+// --- MODIFICARE: Importă hook-ul pentru statistici ---
+import { useStats } from "../../hooks/use-stats";
 
 // --- Importă componentele shadcn/ui ---
 import { Button } from "../../components/ui/8bit/button";
@@ -56,7 +58,7 @@ import {
   SelectItem,
   SelectValue,
   SelectTrigger,
-} from "../../components/ui/8bit/select";
+} from "~/components/ui/8bit/select";
 
 // --- Definirea Tipurilor ---
 interface Lesson {
@@ -74,9 +76,9 @@ const getLessonsReadKey = (subject: string) => `lessonsRead_${subject}`;
 function LessonBrowserPage() {
   const navigate = useNavigate(); // Hook pentru navigare
   const search = Route.useSearch();
-  const subject = search['subject'] || "matematica"; // Materia curentă
+  const subject = search["subject"] || "matematica"; // Materia curentă
 
-  // --- Logica de încărcare a lecțiilor ---
+  // --- Logica de încărcare a lecțiilor (din 'main') ---
   const getLessonsForSubject = (subjectId: string) => {
     switch (subjectId) {
       case "matematica":
@@ -96,8 +98,9 @@ function LessonBrowserPage() {
   const personalizeMutation = usePersonalizeLesson();
   const clarificationMutation = useGenerateClarification();
 
-  // --- MODIFICARE: Inițializează hook-ul de monede ---
+  // --- MODIFICARE: Inițializează hook-urile ---
   const { addCoins } = useCoins();
+  const { incrementLessonsCompleted } = useStats(); // <-- INIȚIALIZARE useStats
 
   // --- State-uri ---
   const [selectedLesson, setSelectedLesson] = useState<Lesson | null>(null);
@@ -141,14 +144,14 @@ function LessonBrowserPage() {
   const allLessonsRead = useMemo(() => {
     if (!lessons || lessons.length === 0) return false;
     // Verifică dacă toate titlurile lecțiilor CURENTE sunt în setul de citite
-    return lessons.every(lesson => readLessons.has(lesson.title));
+    return lessons.every((lesson) => readLessons.has(lesson.title));
   }, [readLessons, lessons]);
 
   // Scroll to bottom
   useEffect(() => {
     if (scrollAreaRef.current) {
       const scrollContainer = scrollAreaRef.current.querySelector(
-        "[data-radix-scroll-area-viewport]",
+        "[data-radix-scroll-area-viewport]"
       );
       if (scrollContainer) {
         scrollContainer.scrollTop = scrollContainer.scrollHeight;
@@ -169,20 +172,23 @@ function LessonBrowserPage() {
     clarificationMutation.reset();
   };
 
-  // --- MODIFICARE: Adaugă monede și un toast actualizat ---
+  // --- MODIFICARE: Adaugă incrementLessonsCompleted ---
   const handleMarkAsRead = () => {
     if (selectedLesson) {
       // Verificare de siguranță (deși butonul e dezactivat)
       if (readLessons.has(selectedLesson.title)) {
-        return; 
+        return;
       }
-      
+
       // Marchează ca citit
       setReadLessons((prevSet) => new Set(prevSet).add(selectedLesson.title));
-      
+
       // Adaugă monedele
       addCoins(10);
-      
+
+      // --- ADAUGĂ LA STATISTICI ---
+      incrementLessonsCompleted();
+
       // Afișează notificare de succes
       toast.success(`Lecție Terminată! Ai primit 10 monede 🪙`);
     }
@@ -213,7 +219,7 @@ function LessonBrowserPage() {
         onError: (error) => {
           toast.error(`Eroare de rețea: ${error.message}`);
         },
-      },
+      }
     );
   };
 
@@ -244,7 +250,10 @@ function LessonBrowserPage() {
     }
 
     const userMessage = clarificationQuestion;
-    setConversationHistory((prev) => [...prev, { role: "user", content: userMessage }]);
+    setConversationHistory((prev) => [
+      ...prev,
+      { role: "user", content: userMessage },
+    ]);
     setClarificationQuestion("");
 
     clarificationMutation.mutate(
@@ -260,7 +269,8 @@ function LessonBrowserPage() {
               ...prev,
               {
                 role: "assistant",
-                content: data.clarificationText ?? "Eroare: Nu am primit un răspuns.",
+                content:
+                  data.clarificationText ?? "Eroare: Nu am primit un răspuns.",
               },
             ]);
           } else {
@@ -276,7 +286,7 @@ function LessonBrowserPage() {
             { role: "assistant", content: `Eroare de rețea: ${error.message}` },
           ]);
         },
-      },
+      }
     );
   };
 
@@ -341,7 +351,9 @@ function LessonBrowserPage() {
           ) : (
             <Alert variant="destructive">
               <AlertTitle>Eroare</AlertTitle>
-              <AlertDescription>Nu s-au putut încărca lecțiile.</AlertDescription>
+              <AlertDescription>
+                Nu s-au putut încărca lecțiile.
+              </AlertDescription>
             </Alert>
           )}
         </CardContent>
@@ -406,7 +418,10 @@ function LessonBrowserPage() {
                   className="prose prose-lg dark:prose-invert max-w-none cursor-text select-text"
                 >
                   {/* Randare Markdown cu suport pentru Matematică */}
-                  <Streamdown remarkPlugins={[remarkMath]} rehypePlugins={[rehypeKatex]}>
+                  <Streamdown
+                    remarkPlugins={[remarkMath]}
+                    rehypePlugins={[rehypeKatex]}
+                  >
                     {displayedText}
                   </Streamdown>
                 </article>
@@ -477,12 +492,17 @@ function LessonBrowserPage() {
                   </ScrollArea>
 
                   {/* Input Form */}
-                  <form onSubmit={handleClarificationSubmit} className="border-t pt-4">
+                  <form
+                    onSubmit={handleClarificationSubmit}
+                    className="border-t pt-4"
+                  >
                     <div className="flex gap-2">
                       <Textarea
                         id="clarificationQuestion"
                         value={clarificationQuestion}
-                        onChange={(e) => setClarificationQuestion(e.target.value)}
+                        onChange={(e) =>
+                          setClarificationQuestion(e.target.value)
+                        }
                         placeholder="Pune o întrebare..."
                         className="flex-1 min-h-[60px] max-h-[120px]"
                         onKeyDown={(e) => {
@@ -495,7 +515,8 @@ function LessonBrowserPage() {
                       <Button
                         type="submit"
                         disabled={
-                          clarificationMutation.isPending || !clarificationQuestion.trim()
+                          clarificationMutation.isPending ||
+                          !clarificationQuestion.trim()
                         }
                         className="self-end"
                       >
@@ -563,7 +584,7 @@ export const Route = createFileRoute("/lesson/")({
   validateSearch: (search: Record<string, unknown>) => {
     // Validează și asigură un subject default
     return {
-      subject: (search['subject'] as string) || "matematica",
+      subject: (search["subject"] as string) || "matematica",
     };
   },
 });
