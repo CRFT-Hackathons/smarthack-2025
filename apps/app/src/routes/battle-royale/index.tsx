@@ -411,7 +411,7 @@ function BattleRoyalePage() {
                   <span className="text-muted-foreground">10 Questions</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <PixelarticonsCoin className="size-5 text-accent" />
+                  <PixelarticonsCoin className="size-5 text-yellow-300" />
                   <span className="text-muted-foreground">50 Coins</span>
                 </div>
               </div>
@@ -430,11 +430,11 @@ function BattleRoyalePage() {
                     Select a lesson to begin:
                   </p>
                   <ScrollArea className="h-[400px] w-full pr-4 overflow-x-hidden">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 auto-rows-fr pb-8">
                       {lessons.map((lesson, index) => (
                         <Card
                           key={index}
-                          className={`cursor-pointer transition-all duration-200 border-[3px] ${
+                          className={`cursor-pointer transition-all duration-200 border-[3px] h-32 ${
                             selectedLessonIndex === index
                               ? "border-primary bg-primary/10 shadow-lg shadow-primary/20"
                               : "border-border hover:border-primary/50 hover:bg-primary/5"
@@ -452,7 +452,7 @@ function BattleRoyalePage() {
                               >
                                 {index + 1}
                               </div>
-                              <CardTitle className="text-sm leading-tight flex-1">
+                              <CardTitle className="text-sm leading-tight flex-1 line-clamp-2">
                                 {lesson.title}
                               </CardTitle>
                               {selectedLessonIndex === index && (
@@ -624,7 +624,7 @@ function BattleRoyalePage() {
                     VICTORY ROYALE!
                   </div>
                   <div className="flex items-center justify-center gap-2 text-xl">
-                    <PixelarticonsCoin className="size-6 text-accent" />
+                    <PixelarticonsCoin className="size-6 text-yellow-300" />
                     <span className="font-bold">+50 Coins!</span>
                   </div>
                 </div>
@@ -642,7 +642,7 @@ function BattleRoyalePage() {
                     </span>
                   </div>
                   <div className="flex items-center justify-center gap-2">
-                    <PixelarticonsCoin className="size-5 text-accent" />
+                    <PixelarticonsCoin className="size-5 text-yellow-300" />
                     <span className="text-sm">+5 Coins</span>
                   </div>
                 </div>
@@ -654,7 +654,7 @@ function BattleRoyalePage() {
                     Everyone Eliminated!
                   </div>
                   <div className="flex items-center justify-center gap-2">
-                    <PixelarticonsCoin className="size-5 text-accent" />
+                    <PixelarticonsCoin className="size-5 text-yellow-300" />
                     <span className="text-sm">+5 Coins</span>
                   </div>
                 </div>

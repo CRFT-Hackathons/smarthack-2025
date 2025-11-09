@@ -29,7 +29,7 @@ import DifficultySelect, {
 import GameOver from "~/components/ui/8bit/blocks/game-over";
 import { toast } from "~/components/ui/8bit/toast";
 import "~/components/ui/8bit/styles/retro.css";
-
+import PixelarticonsPlus from "~icons/pixelarticons/plus";
 // --- IMPORTĂM useStats ---
 import { useStats } from "~/hooks/use-stats";
 
@@ -279,6 +279,7 @@ function PracticeTestPage() {
                         }
                         className="shrink-0 h-12"
                       >
+                        <PixelarticonsPlus className="size-4" />
                         Add
                       </Button>
                     </div>
