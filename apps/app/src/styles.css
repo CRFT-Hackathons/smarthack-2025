@@ -12,7 +12,7 @@
 }
 .bg-image::before {
   content: "";
-  position: absolute;
+  position: fixed;
   inset: 0;
   /* background-image: url("https://files.idyllic.app/files/static/3273725");
    */
@@ -32,7 +32,7 @@
 }
 .bg-image-shop::before {
   content: "";
-  position: absolute;
+  position: fixed;
   inset: 0;
   background-image: url("https://media.pxlart.com/52297ad3-whimsical-8-bit-pixel-art-of-a-witch-s-potion-shop-packed-thumbnail.jpg");
 
