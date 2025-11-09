@@ -41,7 +41,7 @@ function RouteComponent() {
       <SidebarInset className="overflow-clip border border-border bg-surface-2 md:rounded-lg md:peer-data-[variant=inset]:shadow-none">
         <header
           className={cn(
-            "sticky top-0 z-10 flex h-14 w-full shrink-0 items-center justify-between gap-2 border-b bg-surface-2 lg:px-4 [&~*_.sticky]:[--tt:3.5rem]",
+            "sticky top-0 z-10 flex h-14 w-full shrink-0 items-center justify-between gap-2 border-b bg-surface-2 lg:px-4 [&~*_.sticky]:[--tt:3.5rem]"
           )}
         >
           <div className="flex items-center gap-2">
@@ -68,10 +68,14 @@ function AppSidebar() {
             <SidebarMenuButton size="lg" asChild>
               <Link to="/">
                 <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-                  <img src="/logo.svg" alt="CRFT Logo" className="size-8 text-white" />
+                  <img
+                    src="/logo.svg"
+                    alt="CRFT Logo"
+                    className="size-8 text-white"
+                  />
                 </div>
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">CRFT</span>
+                  <span className="truncate font-medium">CRFT Studio</span>
                 </div>
               </Link>
             </SidebarMenuButton>
@@ -84,7 +88,11 @@ function AppSidebar() {
           <SidebarMenu>
             {sidebarLinks.map((item) =>
               !item.items ? (
-                <SidebarMenuButton tooltip={item.title} key={item.title} asChild>
+                <SidebarMenuButton
+                  tooltip={item.title}
+                  key={item.title}
+                  asChild
+                >
                   <Link to={item.url}>
                     {item.icon && <item.icon />}
                     <span>{item.title}</span>
@@ -119,7 +127,7 @@ function AppSidebar() {
                     </SidebarMenuSub>
                   </Collapsible.Panel>
                 </Collapsible.Root>
-              ),
+              )
             )}
           </SidebarMenu>
         </SidebarGroup>

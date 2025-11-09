@@ -37,7 +37,8 @@ const data = {
   curriculum: [
     {
       title: "Scrierea și citirea numerelor naturale",
-      description: "Introducere în modul de scriere și citire a numerelor naturale.",
+      description:
+        "Introducere în modul de scriere și citire a numerelor naturale.",
     },
     {
       title:
@@ -55,7 +56,8 @@ const data = {
     },
     {
       title: "Înmulțirea numerelor naturale, proprietăți",
-      description: "Studierea operației de înmulțire și a proprietăților asociate.",
+      description:
+        "Studierea operației de înmulțire și a proprietăților asociate.",
     },
     {
       title: "Factor comun",
@@ -64,7 +66,8 @@ const data = {
     },
     {
       title: "Împărțirea cu rest 0 a numerelor naturale",
-      description: "Definirea și aplicarea împărțirii exacte a numerelor naturale.",
+      description:
+        "Definirea și aplicarea împărțirii exacte a numerelor naturale.",
     },
     {
       title: "Împărțirea cu rest a numerelor naturale",
@@ -90,11 +93,13 @@ const data = {
     {
       title:
         "Ordinea efectuării operațiilor; utilizarea parantezelor: rotunde, pătrate și acolade",
-      description: "Reguli privind ordinea operațiilor și folosirea parantezelor.",
+      description:
+        "Reguli privind ordinea operațiilor și folosirea parantezelor.",
     },
     {
       title: "Metoda reducerii la unitate",
-      description: "Tehnici de rezolvare a problemelor prin reducerea la unitate.",
+      description:
+        "Tehnici de rezolvare a problemelor prin reducerea la unitate.",
     },
     {
       title: "Metoda comparației",
@@ -102,7 +107,8 @@ const data = {
     },
     {
       title: "Metoda figurativă",
-      description: "Rezolvarea problemelor cu ajutorul reprezentărilor grafice.",
+      description:
+        "Rezolvarea problemelor cu ajutorul reprezentărilor grafice.",
     },
     {
       title: "Metoda mersului invers",
@@ -118,7 +124,8 @@ const data = {
     },
     {
       title: "Criterii de divizibilitate",
-      description: "Studierea criteriilor de divizibilitate pentru diferite numere.",
+      description:
+        "Studierea criteriilor de divizibilitate pentru diferite numere.",
     },
     {
       title: "Numere prime. Numere compuse",
@@ -164,19 +171,22 @@ const data = {
       description: "Introducere în ridicarea la putere a fracțiilor ordinare.",
     },
     {
-      title: "Fracții/procente dintr-un număr natural sau dintr-o fracție ordinară",
+      title:
+        "Fracții/procente dintr-un număr natural sau dintr-o fracție ordinară",
       description:
         "Calcularea fracțiilor și procentelor dintr-un număr sau o altă fracție.",
     },
     {
       title:
         "Fracții zecimale; scrierea fracțiilor ordinare cu numitori puteri ale lui 10 sub forma de fracții zecimale; transformarea unei fracții zecimale cu un număr finit de zecimale nenule în fracție ordinară",
-      description: "Introducere în fracțiile zecimale și transformările aferente.",
+      description:
+        "Introducere în fracțiile zecimale și transformările aferente.",
     },
     {
       title:
         "Aproximări; compararea, ordonarea și reprezentarea pe axa numerelor a unor fracții zecimale cu un număr finit de zecimale nenule",
-      description: "Aproximarea, compararea și reprezentarea fracțiilor zecimale pe axă.",
+      description:
+        "Aproximarea, compararea și reprezentarea fracțiilor zecimale pe axă.",
     },
     {
       title:
@@ -184,7 +194,8 @@ const data = {
       description: "Efectuarea adunărilor și scăderilor cu fracții zecimale.",
     },
     {
-      title: "Înmulțirea fracțiilor zecimale cu un număr finit de zecimale nenule",
+      title:
+        "Înmulțirea fracțiilor zecimale cu un număr finit de zecimale nenule",
       description: "Explicarea operației de înmulțire a fracțiilor zecimale.",
     },
     {
@@ -202,7 +213,8 @@ const data = {
     {
       title:
         "Număr rațional pozitiv; ordinea efectuării operațiilor cu numere raționale pozitive",
-      description: "Introducere în numerele raționale pozitive și ordinea operațiilor.",
+      description:
+        "Introducere în numerele raționale pozitive și ordinea operațiilor.",
     },
     {
       title:
@@ -217,7 +229,8 @@ const data = {
     },
     {
       title: "Punct, dreaptă, plan, semiplan, semidreaptă, segment de dreaptă",
-      description: "Definirea și proprietățile elementelor fundamentale de geometrie.",
+      description:
+        "Definirea și proprietățile elementelor fundamentale de geometrie.",
     },
     {
       title:
@@ -225,7 +238,8 @@ const data = {
       description: "Studiul pozițiilor relative în geometrie.",
     },
     {
-      title: "Lungimea unui segment. Distanța dintre două puncte. Segmente congruente",
+      title:
+        "Lungimea unui segment. Distanța dintre două puncte. Segmente congruente",
       description: "Măsurarea și compararea segmentelor.",
     },
     {
@@ -257,7 +271,8 @@ const data = {
         "Introducere în unitățile de măsură pentru lungime și calculul perimetrului.",
     },
     {
-      title: "Unități de măsură pentru arie. Aplicații: aria pătratului/dreptunghiului",
+      title:
+        "Unități de măsură pentru arie. Aplicații: aria pătratului/dreptunghiului",
       description:
         "Unități de măsură pentru arie și calculul ariilor de pătrat/dreptunghi.",
     },
@@ -444,7 +459,8 @@ const data = {
               "Ridicarea la putere a unei fracții ordinare și reguli de calcul cu puteri de fracții.",
           },
           {
-            titlu: "Fracții/procente dintr-un număr natural sau dintr-o fracție ordinară",
+            titlu:
+              "Fracții/procente dintr-un număr natural sau dintr-o fracție ordinară",
             descriere:
               "Aflarea unei fracții/procente dintr-un număr natural sau dintr-o fracție ordinară.",
           },
@@ -468,10 +484,12 @@ const data = {
           {
             titlu:
               "Adunarea și scăderea fracțiilor zecimale cu un număr finit de zecimale nenule",
-            descriere: "Efectuarea adunărilor și scăderilor cu fracții zecimale finite.",
+            descriere:
+              "Efectuarea adunărilor și scăderilor cu fracții zecimale finite.",
           },
           {
-            titlu: "Înmulțirea fracțiilor zecimale cu un număr finit de zecimale nenule",
+            titlu:
+              "Înmulțirea fracțiilor zecimale cu un număr finit de zecimale nenule",
             descriere:
               "Înmulțirea unei fracții zecimale cu o putere a lui 10, cu un număr natural și cu o altă fracție zecimală.",
           },
@@ -511,7 +529,8 @@ const data = {
         titlu: "Elemente de geometrie și unități de măsură",
         subcapitole: [
           {
-            titlu: "Punct, dreaptă, plan, semiplan, semidreaptă, segment de dreaptă",
+            titlu:
+              "Punct, dreaptă, plan, semiplan, semidreaptă, segment de dreaptă",
             descriere:
               "Definirea și proprietățile elementelor fundamentale de geometrie.",
           },
@@ -528,7 +547,8 @@ const data = {
               "Definirea lungimii unui segment, distanței dintre puncte, segmente congruente și proprietățile relației de congruență.",
           },
           {
-            titlu: "Mijlocul unui segment. Simetricul unui punct față de un punct",
+            titlu:
+              "Mijlocul unui segment. Simetricul unui punct față de un punct",
             descriere:
               "Definirea mijlocului unui segment și simetricul unui punct față de un punct, inclusiv construcții.",
           },
@@ -575,7 +595,8 @@ const data = {
       },
     },
   },
-  fileUri: "https://generativelanguage.googleapis.com/v1beta/files/oti6patqrw39",
+  fileUri:
+    "https://generativelanguage.googleapis.com/v1beta/files/oti6patqrw39",
 
   fileMimeType: "application/pdf",
 } satisfies CurriculumSuccessResponse;
@@ -590,9 +611,13 @@ function RouteComponent() {
     mimeType: string;
   } | null>({ uri: data.fileUri, mimeType: data.fileMimeType });
 
-  const [selectedSubchapter, setSelectedSubchapter] = React.useState<Subchapter | null>(
-    null,
-  );
+  const [selectedSubchapter, setSelectedSubchapter] =
+    React.useState<Subchapter | null>(null);
+
+  // Track which subchapters have been generated
+  const [generatedSubchapters, setGeneratedSubchapters] = React.useState<
+    Set<string>
+  >(new Set());
 
   const curriculumMutation = useMutation<
     CurriculumSuccessResponse,
@@ -661,8 +686,8 @@ function RouteComponent() {
                 Generează Programă din Manual
               </Heading>
               <Frame.Description>
-                Încarcă un fișier (.pdf, .txt) pentru a genera automat o programă școlară
-                și un arbore de competențe.
+                Încarcă un fișier (.pdf, .txt) pentru a genera automat o
+                programă școlară și un arbore de competențe.
               </Frame.Description>
             </div>
             <div>
@@ -671,7 +696,9 @@ function RouteComponent() {
                 disabled={curriculumMutation.isPending || !file}
                 variant="default"
               >
-                {curriculumMutation.isPending ? "Se generează..." : "Generează Programă"}
+                {curriculumMutation.isPending
+                  ? "Se generează..."
+                  : "Generează Programă"}
               </Button>
             </div>
           </Frame.Header>
@@ -680,7 +707,9 @@ function RouteComponent() {
             {/** biome-ignore lint/a11y/useKeyWithClickEvents: <explanation> */}
             <div
               className={`cursor-pointer rounded-lg border-2 border-dashed p-8 text-center transition-colors ${
-                isDragging ? "border-accent-9 bg-accent-2" : "border-muted-6 bg-muted-1"
+                isDragging
+                  ? "border-accent-9 bg-accent-2"
+                  : "border-muted-6 bg-muted-1"
               }`}
               onDragEnter={handleDragEnter}
               onDragLeave={handleDragLeave}
@@ -725,9 +754,13 @@ function RouteComponent() {
         </Frame.Root>
       </form>
 
-      {curriculumMutation.isPending && <Text>Se încarcă, vă rugăm așteptați...</Text>}
+      {curriculumMutation.isPending && (
+        <Text>Se încarcă, vă rugăm așteptați...</Text>
+      )}
       {curriculumMutation.isError && (
-        <Text className="text-danger-11">Eroare: {curriculumMutation.error.message}</Text>
+        <Text className="text-danger-11">
+          Eroare: {curriculumMutation.error.message}
+        </Text>
       )}
 
       {curriculumMutation.isSuccess && curriculumMutation.data && (
@@ -750,20 +783,32 @@ function RouteComponent() {
                         <Accordion.Panel className="px-0 pb-0">
                           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
                             {unitContent.subcapitole.map((sub, subIdx) => (
-                              <Card.Root key={subIdx} className="rounded-none">
+                              <Card.Root
+                                key={subIdx}
+                                className="rounded-none flex flex-col h-full"
+                              >
                                 <Card.Header>
                                   <Card.Title>{sub.titlu}</Card.Title>
                                 </Card.Header>
-                                <Card.Panel>
+                                <Card.Panel className="flex-1">
                                   <Text>{sub.descriere}</Text>
                                 </Card.Panel>
-                                <Card.Footer>
-                                  <Button
-                                    variant="default"
-                                    onClick={() => setSelectedSubchapter(sub)}
-                                  >
-                                    Generate lesson
-                                  </Button>
+                                <Card.Footer className="mt-auto">
+                                  {generatedSubchapters.has(sub.titlu) ? (
+                                    <Button
+                                      disabled
+                                      className="w-full bg-green-600 text-white cursor-not-allowed opacity-100 hover:bg-green-600 border-green-700"
+                                    >
+                                      ✓ Lesson Generated
+                                    </Button>
+                                  ) : (
+                                    <Button
+                                      variant="default"
+                                      onClick={() => setSelectedSubchapter(sub)}
+                                    >
+                                      Generate lesson
+                                    </Button>
+                                  )}
                                 </Card.Footer>
                               </Card.Root>
                             ))}
@@ -774,7 +819,7 @@ function RouteComponent() {
                   </Accordion.Root>
                 </Frame.Panel>
               </Frame.Root>
-            ),
+            )
           )}
         </div>
       )}
@@ -788,6 +833,9 @@ function RouteComponent() {
         }}
         subchapter={selectedSubchapter}
         fileInfo={fileInfo}
+        onLessonGenerated={(subchapterTitle) => {
+          setGeneratedSubchapters((prev) => new Set(prev).add(subchapterTitle));
+        }}
       />
     </div>
   );

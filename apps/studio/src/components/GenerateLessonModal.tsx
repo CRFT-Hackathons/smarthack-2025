@@ -19,6 +19,7 @@ interface GenerateLessonModalProps {
   fileInfo: { uri: string; mimeType: string } | null;
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
+  onLessonGenerated?: (subchapterTitle: string) => void;
 }
 
 export function GenerateLessonModal({
@@ -26,6 +27,7 @@ export function GenerateLessonModal({
   fileInfo,
   isOpen,
   onOpenChange,
+  onLessonGenerated,
 }: GenerateLessonModalProps) {
   const lessonMutation = useMutation({
     mutationFn: async () => {
@@ -36,6 +38,11 @@ export function GenerateLessonModal({
           text: data,
         },
       };
+    },
+    onSuccess: (data) => {
+      if (data.success && subchapter && onLessonGenerated) {
+        onLessonGenerated(subchapter.titlu);
+      }
     },
   });
 
