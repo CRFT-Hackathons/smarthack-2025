@@ -45,6 +45,13 @@ import {
   DialogTitle,
 } from "../../components/ui/8bit/dialog";
 import Dialogue from "../../components/ui/8bit/blocks/dialogue";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectValue,
+  SelectTrigger,
+} from "~/components/ui/8bit/select";
 
 // --- Definirea Tipurilor ---
 interface Lesson {
@@ -240,7 +247,7 @@ function LessonBrowserPage() {
                 <SelectValue placeholder="Selectează o lecție..." />
               </SelectTrigger>
               <SelectContent>
-                {lessons.map((lesson: Lesson, index: number) => (
+                {lessons.map((lesson: Lesson) => (
                   <SelectItem key={lesson.title} value={lesson.title}>
                     {lesson.title}
                   </SelectItem>
