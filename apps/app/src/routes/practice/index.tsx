@@ -13,10 +13,16 @@ import {
   CardHeader,
   CardTitle,
 } from "~/components/ui/8bit/card";
-import { Checkbox } from "~/components/ui/8bit/checkbox";
 import { Label } from "~/components/ui/8bit/label";
 import { Input } from "~/components/ui/8bit/input";
 import { Progress } from "~/components/ui/8bit/progress";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "~/components/ui/8bit/select";
 import DifficultySelect, { type Difficulty } from "~/components/ui/8bit/blocks/difficulty-select";
 import GameOver from "~/components/ui/8bit/blocks/game-over";
 import "~/components/ui/8bit/styles/retro.css";
@@ -47,6 +53,7 @@ function PracticeTestPage() {
 
   // Setup state
   const [selectedTitles, setSelectedTitles] = useState<Set<string>>(new Set());
+  const [currentDropdownLesson, setCurrentDropdownLesson] = useState<string>("");
   const [numQuestions, setNumQuestions] = useState(5);
   const [difficulty, setDifficulty] = useState<Difficulty>("normal");
 
@@ -87,16 +94,23 @@ function PracticeTestPage() {
       }),
   });
 
-  const handleCheckboxChange = (title: string, isChecked: boolean) => {
+  const handleAddLesson = () => {
+    if (currentDropdownLesson && !selectedTitles.has(currentDropdownLesson)) {
+      setSelectedTitles((prevSet) => new Set(prevSet).add(currentDropdownLesson));
+      setCurrentDropdownLesson("");
+    }
+  };
+
+  const handleRemoveLesson = (title: string) => {
     setSelectedTitles((prevSet) => {
       const newSet = new Set(prevSet);
-      if (isChecked) {
-        newSet.add(title);
-      } else {
-        newSet.delete(title);
-      }
+      newSet.delete(title);
       return newSet;
     });
+  };
+
+  const handleClearAll = () => {
+    setSelectedTitles(new Set());
   };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -179,7 +193,7 @@ function PracticeTestPage() {
       case "setup":
         return (
           <form onSubmit={handleSubmit}>
-            <Card>
+            <Card className="border-4 border-foreground">
               <CardHeader>
                 <CardTitle>1. Alege Lecțiile</CardTitle>
                 <CardDescription>
@@ -195,23 +209,80 @@ function PracticeTestPage() {
                   </p>
                 )}
                 {lessons && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {lessons.map((lesson) => (
-                      <div
-                        key={lesson.title}
-                        className="flex items-center space-x-2 p-2 border rounded-md"
+                  <div className="space-y-4">
+                    {/* Dropdown pentru selectare lecție */}
+                    <div className="flex gap-4">
+                      <Select
+                        value={currentDropdownLesson}
+                        onValueChange={setCurrentDropdownLesson}
                       >
-                        <Checkbox
-                          id={lesson.title}
-                          onCheckedChange={(checked) =>
-                            handleCheckboxChange(lesson.title, !!checked)
-                          }
-                        />
-                        <Label htmlFor={lesson.title} className="cursor-pointer">
-                          {lesson.title}
-                        </Label>
+                        <SelectTrigger className="h-12 text-base font-medium">
+                          <SelectValue placeholder="📖 Selectează o lecție..." />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {lessons.map((lesson: Lesson) => (
+                            <SelectItem
+                              key={lesson.title}
+                              value={lesson.title}
+                              className="text-base py-2"
+                              disabled={selectedTitles.has(lesson.title)}
+                            >
+                              {selectedTitles.has(lesson.title) ? "✓ " : "📖 "}
+                              {lesson.title}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <Button
+                        type="button"
+                        onClick={handleAddLesson}
+                        disabled={!currentDropdownLesson || selectedTitles.has(currentDropdownLesson)}
+                        className="shrink-0"
+                      >
+                        Adaugă
+                      </Button>
+                    </div>
+
+                    {/* Lista lecțiilor selectate */}
+                    {selectedTitles.size > 0 && (
+                      <div className="space-y-2">
+                        <div className="flex justify-between items-center">
+                          <Label className="text-sm font-semibold">
+                            Lecții selectate ({selectedTitles.size})
+                          </Label>
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            onClick={handleClearAll}
+                            className="text-xs"
+                          >
+                            Șterge toate
+                          </Button>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                          {Array.from(selectedTitles).map((title) => (
+                            <div
+                              key={title}
+                              className="flex items-center justify-between gap-2 p-3 border-2 border-primary bg-primary/10 rounded-md"
+                            >
+                              <span className="text-sm font-medium flex-1">
+                                📖 {title}
+                              </span>
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => handleRemoveLesson(title)}
+                                className="shrink-0 h-6 w-6 p-0"
+                              >
+                                ✕
+                              </Button>
+                            </div>
+                          ))}
+                        </div>
                       </div>
-                    ))}
+                    )}
                   </div>
                 )}
               </CardContent>
@@ -219,7 +290,7 @@ function PracticeTestPage() {
             
             <div className="mt-6" />
             
-            <Card>
+            <Card className="border-4 border-foreground">
               <CardHeader className="text-center">
                 <CardTitle>2. Setează Opțiunile Testului</CardTitle>
               </CardHeader>
@@ -267,7 +338,7 @@ function PracticeTestPage() {
 
       case "loading":
         return (
-          <Card>
+          <Card className="border-4 border-foreground">
             <CardContent className="text-center p-8">
               <p className="text-lg font-semibold">
                 Se generează întrebările...
@@ -286,7 +357,7 @@ function PracticeTestPage() {
         const progress = ((currentQuestionIndex + 1) / quiz.length) * 100;
         
         return (
-          <Card>
+          <Card className="border-4 border-foreground">
             <CardHeader>
               <div className="mb-4">
                 <div className="flex justify-between text-sm mb-2">
@@ -334,7 +405,7 @@ function PracticeTestPage() {
         const percentage = Math.round((score / quiz.length) * 100);
         
         return (
-          <Card>
+          <Card className="border-4 border-foreground">
             <CardHeader>
               <CardTitle className="text-3xl text-center">
                 📊 Revizuire Detaliată

@@ -35,7 +35,7 @@ export default function Header() {
               <Link to="/" className="hover:text-primary transition-colors">
                 Dashboard
               </Link>
-              <a href="#" className="hover:text-primary transition-colors">
+              <a href="/lesson" className="hover:text-primary transition-colors">
                 Courses
               </a>
               <Link to="/practice" className="hover:text-primary transition-colors">
