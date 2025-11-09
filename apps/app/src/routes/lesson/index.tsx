@@ -24,7 +24,14 @@ import {
 } from "../../components/ui/8bit/card";
 import { Input } from "../../components/ui/8bit/input";
 import { Textarea } from "../../components/ui/8bit/textarea";
-import { ScrollArea, ScrollBar } from "../../components/ui/8bit/scroll-area";
+import { ScrollArea } from "../../components/ui/8bit/scroll-area";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../../components/ui/8bit/select";
 import {
   Alert,
   AlertDescription,
@@ -208,19 +215,26 @@ function LessonBrowserPage() {
         </CardHeader>
         <CardContent>
           {lessons && lessons.length > 0 ? (
-            <ScrollArea className="w-full whitespace-nowrap rounded-md">
-              <div className="flex space-x-2 pb-4">
-                {lessons.map((lesson: Lesson) => (
-                  <Button
-                    key={lesson.title}
-                    onClick={() => handleLessonSelect(lesson)}
-                  >
+            <Select
+              value={selectedLesson?.title ?? ""}
+              onValueChange={(value) => {
+                const lesson = lessons.find((l) => l.title === value);
+                if (lesson) {
+                  handleLessonSelect(lesson);
+                }
+              }}
+            >
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="Selectează o lecție..." />
+              </SelectTrigger>
+              <SelectContent>
+                {lessons.map((lesson: Lesson, index: number) => (
+                  <SelectItem key={lesson.title} value={lesson.title}>
                     {lesson.title}
-                  </Button>
+                  </SelectItem>
                 ))}
-              </div>
-              <ScrollBar orientation="horizontal" />
-            </ScrollArea>
+              </SelectContent>
+            </Select>
           ) : (
             <Alert variant="destructive">
               <AlertTitle>Eroare</AlertTitle>
@@ -315,7 +329,7 @@ function LessonBrowserPage() {
                               player={true}
                               avatarFallback="AI"
                               avatarSrc="https://imgcdn.stablediffusionweb.com/2024/9/12/3e17fdb4-90a1-434c-83cc-d827a0e91fdf.jpg"
-                              title="Relu"
+                              title="ReLu"
                               description={
                                 <div className="prose prose-sm max-w-none dark:prose-invert">
                                   <Streamdown>{message.content}</Streamdown>
@@ -338,7 +352,7 @@ function LessonBrowserPage() {
                           player={true}
                           avatarSrc="https://imgcdn.stablediffusionweb.com/2024/9/12/3e17fdb4-90a1-434c-83cc-d827a0e91fdf.jpg"
                           avatarFallback="AI"
-                          title="Relu"
+                          title="ReLu"
                           description="Se gândește..."
                         />
                       )}
