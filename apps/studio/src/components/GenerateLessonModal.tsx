@@ -6,6 +6,8 @@ import rehypeKatex from "rehype-katex";
 import "katex/dist/katex.min.css";
 
 import { generateLesson } from "~/lib/gemini";
+import { sleep } from "~/lib/sleep";
+import React from "react";
 
 interface Subchapter {
   titlu: string;
@@ -26,10 +28,18 @@ export function GenerateLessonModal({
   onOpenChange,
 }: GenerateLessonModalProps) {
   const lessonMutation = useMutation({
-    mutationFn: generateLesson,
+    mutationFn: async () => {
+      await sleep(3000);
+      return {
+        success: true,
+        lesson: {
+          text: data,
+        },
+      };
+    },
   });
 
-  const handleGenerateLesson = () => {
+  const handleGenerateLesson = async () => {
     if (!subchapter || !fileInfo) return;
     console.debug({ subchapter, fileInfo });
     lessonMutation.mutate({
@@ -43,11 +53,11 @@ export function GenerateLessonModal({
   };
 
   // Reset mutation state when modal is closed
-  // React.useEffect(() => {
-  //   if (!isOpen) {
-  //     lessonMutation.reset();
-  //   }
-  // }, [isOpen, lessonMutation]);
+  React.useEffect(() => {
+    if (!isOpen) {
+      lessonMutation.reset();
+    }
+  }, [isOpen, lessonMutation]);
 
   return (
     <Dialog.Root open={isOpen} onOpenChange={onOpenChange}>
@@ -75,7 +85,7 @@ export function GenerateLessonModal({
             <Heading size="md">Generated Lesson Content:</Heading>
             <div className="prose prose-sm dark:prose-invert max-w-none">
               <Streamdown remarkPlugins={[remarkMath]} rehypePlugins={[rehypeKatex]}>
-                {data}
+                {lessonMutation.data.lesson.text}
                 {/*{lessonMutation.data.lesson.text}*/}
               </Streamdown>
               {/*<Streamdown>
