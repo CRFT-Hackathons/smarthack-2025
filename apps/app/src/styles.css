@@ -26,6 +26,24 @@
   pointer-events: none;
 }
 
+.bg-image-shop {
+  position: relative;
+  z-index: 0;
+}
+.bg-image-shop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("https://media.pxlart.com/52297ad3-whimsical-8-bit-pixel-art-of-a-witch-s-potion-shop-packed-thumbnail.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.1; /* Only show the image at 20% opacity */
+  z-index: -1;
+  pointer-events: none;
+}
+
 html {
   cursor: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABFklEQVRYR9WXURLDIAhE6/0PbSdOtUpcd1Gnpv1KGpTHBpCE1/cXq+vrMph7dGvXZTtpfW10DCA5jrH1H0Jhs5E0hnZdCR+vb5S8Nn8mQCeS9BdSalYJqMBjAGzq59xAESN7VFVUgV8AZB/dZBR7QTFDCqGquvUBVVoEtgIwpQRzmANSFHgWQKExHdIrPeuMvQNDarXe6nC/AutgV3JW+6bgqQLeV8FekRtgV+ToDKEKnACYKsfZjjkam7a0ZpYTytwmgainpC3HvwBocgKOxqRjehoR9DFKNFYtOwCGYCszobeCbl26N6yyQ6g8X/Wex/rBPsNEV6qAMaJPMynIHQCoSqS9JSMmwef51LflTgCRszU7DvAGiV6mHWfsaVUAAAAASUVORK5CYII=),
     auto;

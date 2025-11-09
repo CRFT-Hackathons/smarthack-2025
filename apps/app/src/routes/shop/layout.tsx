@@ -7,7 +7,7 @@ export const Route = createFileRoute("/shop")({
 
 function LayoutComponent() {
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="min-h-screen flex flex-col bg-image-shop">
       <Header />
       <main className="flex-1">
         <Outlet />

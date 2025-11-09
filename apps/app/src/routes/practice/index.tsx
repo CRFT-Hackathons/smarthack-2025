@@ -14,7 +14,6 @@ import {
   CardTitle,
 } from "~/components/ui/8bit/card";
 import { Label } from "~/components/ui/8bit/label";
-import { Input } from "~/components/ui/8bit/input";
 import { Progress } from "~/components/ui/8bit/progress";
 import {
   Select,
@@ -199,7 +198,7 @@ function PracticeTestPage() {
       case "setup":
         return (
           <form onSubmit={handleSubmit}>
-            <Card className="border-4 border-foreground">
+            <Card>
               <CardHeader>
                 <CardTitle>1. Choose Lessons</CardTitle>
                 <CardDescription>
@@ -306,7 +305,7 @@ function PracticeTestPage() {
 
             <div className="mt-8" />
 
-            <Card className="border-4 border-foreground">
+            <Card>
               <CardHeader className="text-center">
                 <CardTitle>2. Set Test Options</CardTitle>
               </CardHeader>
@@ -318,18 +317,31 @@ function PracticeTestPage() {
                   >
                     Number of Questions
                   </Label>
-                  <Input
-                    type="number"
-                    id="numQuestions"
-                    value={numQuestions}
-                    onChange={(e) =>
-                      setNumQuestions(parseInt(e.target.value, 10))
-                    }
-                    min="1"
-                    max="20"
-                    required
-                    className="text-center"
-                  />
+                  <div className="flex items-center gap-4 w-full justify-center">
+                    <Button
+                      type="button"
+                      onClick={() =>
+                        setNumQuestions(Math.max(5, numQuestions - 1))
+                      }
+                      className="w-12 h-12 text-2xl"
+                      disabled={numQuestions <= 5}
+                    >
+                      −
+                    </Button>
+                    <div className="text-3xl font-bold retro min-w-16 text-center">
+                      {numQuestions}
+                    </div>
+                    <Button
+                      type="button"
+                      onClick={() =>
+                        setNumQuestions(Math.min(20, numQuestions + 1))
+                      }
+                      className="w-12 h-12 text-2xl"
+                      disabled={numQuestions >= 20}
+                    >
+                      +
+                    </Button>
+                  </div>
                 </div>
 
                 <div className="flex justify-center items-center w-full max-w-sm">
@@ -359,7 +371,7 @@ function PracticeTestPage() {
 
       case "loading":
         return (
-          <Card className="border-4 border-foreground">
+          <Card>
             <CardContent className="text-center p-8">
               <p className="text-lg font-semibold">Generating questions...</p>
               <Progress value={undefined} className="mt-4" />
@@ -376,7 +388,7 @@ function PracticeTestPage() {
         const progress = ((currentQuestionIndex + 1) / quiz.length) * 100;
 
         return (
-          <Card className="border-4 border-foreground">
+          <Card>
             <CardHeader>
               <div className="mb-4">
                 <div className="flex justify-between text-sm mb-2">
@@ -430,7 +442,7 @@ function PracticeTestPage() {
         const percentage = Math.round((score / quiz.length) * 100);
 
         return (
-          <Card className="border-4 border-foreground">
+          <Card>
             <CardHeader>
               <CardTitle className="text-3xl text-center">
                 📊 Detailed Review

@@ -1,4 +1,4 @@
-'use client';
+"use client";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   Card,
@@ -10,10 +10,16 @@ import {
 } from "~/components/ui/8bit/card";
 import { Button } from "~/components/ui/8bit/button";
 import { Badge } from "~/components/ui/8bit/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/8bit/tabs";
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "~/components/ui/8bit/tabs";
 import "~/components/ui/8bit/styles/retro.css";
 import { toast } from "~/components/ui/8bit/toast";
 import { useCoins } from "~/hooks/use-coins";
+import PixelarticonsCoin from "~icons/pixelarticons/coin";
 
 export const Route = createFileRoute("/shop/")({
   component: ShopPage,
@@ -67,7 +73,7 @@ const shopItems: ShopItem[] = [
     category: "powerups",
     rarity: "epic",
   },
-  
+
   // Boosters
   {
     id: "xp-boost-1h",
@@ -201,22 +207,26 @@ function ShopPage() {
   };
 
   const renderShopItem = (item: ShopItem) => (
-    <Card key={item.id} className="h-full flex flex-col">
+    <Card key={item.id} className="h-full flex flex-col bg-card">
       <CardHeader>
         <div className="flex items-start justify-between mb-2">
           <div className="text-5xl">{item.emoji}</div>
           {item.rarity && (
-            <Badge className={`${rarityColors[item.rarity]} text-white text-xs`}>
+            <Badge
+              className={`${rarityColors[item.rarity]} text-white text-xs`}
+            >
               {rarityLabels[item.rarity]}
             </Badge>
           )}
         </div>
         <CardTitle className="text-lg">{item.name}</CardTitle>
-        <CardDescription className="text-sm">{item.description}</CardDescription>
+        <CardDescription className="text-sm">
+          {item.description}
+        </CardDescription>
       </CardHeader>
       <CardContent className="flex-1">
         <div className="flex items-center gap-2 text-2xl font-bold text-yellow-600 dark:text-yellow-400">
-          <span>💰</span>
+          <PixelarticonsCoin className="size-6 text-yellow-400" />
           <span>{item.price.toLocaleString()}</span>
         </div>
       </CardContent>
@@ -240,14 +250,16 @@ function ShopPage() {
         <p className="text-muted-foreground text-lg mb-6">
           Buy power-ups, boosters and exclusive cosmetics!
         </p>
-        
+
         {/* User Coins Display */}
         <Card className="max-w-md mx-auto border-2 border-yellow-500/50">
           <CardContent className="p-6">
             <div className="flex items-center justify-center gap-4">
-              <span className="text-3xl">💰</span>
+              <PixelarticonsCoin className="size-16 text-yellow-500" />
               <div className="text-center">
-                <div className="text-sm text-muted-foreground">Available Coins</div>
+                <div className="text-sm text-muted-foreground">
+                  Available Coins
+                </div>
                 <div className="text-4xl font-bold text-yellow-600 dark:text-yellow-400">
                   {userCoins.toLocaleString()}
                 </div>
@@ -307,8 +319,6 @@ function ShopPage() {
       </Tabs>
 
       {/* Info Section */}
-     
     </div>
   );
 }
-

@@ -2,7 +2,14 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import WelcomeBanner from "~/components/ui/8bit/blocks/welcome-banner";
 import DailyQuestsPanel from "~/components/ui/8bit/blocks/daily-quests-panel";
 import type { DailyQuest } from "~/components/ui/8bit/blocks/daily-quests-panel";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "~/components/ui/8bit/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "~/components/ui/8bit/card";
+import { Progress } from "~/components/ui/8bit/progress";
 
 export const Route = createFileRoute("/(dashboard)/")({
   component: RouteComponent,
@@ -24,7 +31,8 @@ const courses = [
     id: "fizica",
     title: "⚛️ Physics",
     emoji: "⚛️",
-    description: "Basic concepts, mechanical, thermal, electrical and optical phenomena",
+    description:
+      "Basic concepts, mechanical, thermal, electrical and optical phenomena",
     color: "from-purple-500 to-pink-500",
     chapters: 5,
     lessons: 48,
@@ -104,14 +112,20 @@ function RouteComponent() {
         <div className="flex-1 flex flex-col gap-6">
           <div>
             <h2 className="text-3xl font-bold mb-2">📚 Available Courses</h2>
-            <p className="text-muted-foreground">Choose a course to start learning</p>
+            <p className="text-muted-foreground">
+              Choose a course to start learning
+            </p>
           </div>
-          
+
           {/* Courses Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
             {courses.map((course) => (
-              <Link key={course.id} to="/lesson" search={{ subject: course.id }}>
-                <Card className="h-full cursor-pointer hover:shadow-lg transition-all duration-200 hover:scale-[1.02] border-2">
+              <Link
+                key={course.id}
+                to="/lesson"
+                search={{ subject: course.id }}
+              >
+                <Card className="h-full cursor-pointer hover:shadow-lg transition-all duration-200">
                   <CardHeader>
                     <div className="flex items-center justify-between mb-2">
                       <div className="text-4xl">{course.emoji}</div>
@@ -126,14 +140,14 @@ function RouteComponent() {
                     <div className="space-y-3">
                       <div className="flex justify-between text-sm">
                         <span className="text-muted-foreground">Progress</span>
-                        <span className="font-semibold">{course.progress}/{course.lessons}</span>
+                        <span className="font-semibold">
+                          {course.progress}/{course.lessons}
+                        </span>
                       </div>
-                      <div className="w-full bg-secondary rounded-full h-2.5">
-                        <div 
-                          className={`bg-linear-to-r ${course.color} h-2.5 rounded-full transition-all duration-300`}
-                          style={{ width: `${(course.progress / course.lessons) * 100}%` }}
-                        />
-                      </div>
+                      <Progress
+                        value={(course.progress / course.lessons) * 100}
+                        className="h-2"
+                      />
                       <div className="flex gap-2 text-xs text-muted-foreground">
                         <span>📖 {course.chapters} chapters</span>
                       </div>
@@ -147,15 +161,17 @@ function RouteComponent() {
           {/* Quick Actions */}
           <div className="mt-4">
             <h3 className="text-2xl font-bold mb-4">⚡ Quick Actions</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               <Link to="/practice">
-                <Card className="cursor-pointer hover:shadow-md transition-all hover:scale-[1.02] border-2 border-primary/50">
+                <Card>
                   <CardContent className="p-6">
                     <div className="flex items-center gap-4">
                       <div className="text-3xl">🎯</div>
                       <div>
                         <h4 className="font-bold">Practice Mode</h4>
-                        <p className="text-xs text-muted-foreground">Practice with questions</p>
+                        <p className="text-xs text-muted-foreground">
+                          Practice with questions
+                        </p>
                       </div>
                     </div>
                   </CardContent>
@@ -163,13 +179,15 @@ function RouteComponent() {
               </Link>
 
               <Link to="/quick-battle">
-                <Card className="cursor-pointer hover:shadow-md transition-all hover:scale-[1.02] border-2 border-destructive/50">
+                <Card>
                   <CardContent className="p-6">
                     <div className="flex items-center gap-4">
                       <div className="text-3xl">⚔️</div>
                       <div>
                         <h4 className="font-bold">Quick Battle</h4>
-                        <p className="text-xs text-muted-foreground">Fight 1v1 with bot</p>
+                        <p className="text-xs text-muted-foreground">
+                          Fight 1v1 with bot
+                        </p>
                       </div>
                     </div>
                   </CardContent>
@@ -177,13 +195,15 @@ function RouteComponent() {
               </Link>
 
               <Link to="/battle-royale">
-                <Card className="cursor-pointer hover:shadow-md transition-all hover:scale-[1.02] border-2 border-orange-500/50">
+                <Card>
                   <CardContent className="p-6">
                     <div className="flex items-center gap-4">
                       <div className="text-3xl">🏆</div>
                       <div>
                         <h4 className="font-bold">Battle Royale</h4>
-                        <p className="text-xs text-muted-foreground">10 players, 1 winner</p>
+                        <p className="text-xs text-muted-foreground">
+                          10 players, 1 winner
+                        </p>
                       </div>
                     </div>
                   </CardContent>
