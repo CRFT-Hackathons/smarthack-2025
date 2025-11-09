@@ -252,7 +252,7 @@ function ShopPage() {
         </p>
 
         {/* User Coins Display */}
-        <Card className="max-w-md mx-auto border-2 border-yellow-500/50">
+        <Card className="max-w-md mx-auto">
           <CardContent className="p-6">
             <div className="flex items-center justify-center gap-4">
               <PixelarticonsCoin className="size-16 text-yellow-500" />
