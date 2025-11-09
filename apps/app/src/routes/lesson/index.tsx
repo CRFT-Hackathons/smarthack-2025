@@ -5,6 +5,7 @@ import React from "react";
 
 // --- Import lessons data directly ---
 import lessonsData from "../../../public/lessons.json";
+import "~/components/ui/8bit/styles/retro.css";
 
 // --- Importă noile hook-uri și componente ---
 import {
@@ -24,12 +25,19 @@ import {
 } from "../../components/ui/8bit/card";
 import { Input } from "../../components/ui/8bit/input";
 import { Textarea } from "../../components/ui/8bit/textarea";
-import { ScrollArea, ScrollBar } from "../../components/ui/8bit/scroll-area";
+import { ScrollArea } from "../../components/ui/8bit/scroll-area";
 import {
   Alert,
   AlertDescription,
   AlertTitle,
 } from "../../components/ui/8bit/alert";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../../components/ui/8bit/select";
 // --- Importuri DIALOG (MODAL) ---
 import {
   Dialog,
@@ -199,28 +207,47 @@ function LessonBrowserPage() {
 
   return (
     <div className="max-w-5xl mx-auto p-4 md:p-8 space-y-6">
-      <h1 className="text-4xl font-bold text-center">Browser de Lecții</h1>
+      <div className="text-center space-y-2 mb-8">
+        <h1 className="text-5xl md:text-6xl font-bold retro">📚 Browser de Lecții</h1>
+        <p className="text-lg text-muted-foreground">
+          Selectează o lecție pentru a începe să înveți
+        </p>
+      </div>
 
-      {/* --- 1. Bara Orizontală de Selecție (neschimbată) --- */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Alege o Lecție</CardTitle>
+      {/* --- 1. Dropdown de Selecție --- */}
+      <Card className="shadow-lg">
+        <CardHeader className="space-y-2">
+          <CardTitle className="text-3xl flex items-center gap-2">
+            ✨ Alege o Lecție
+          </CardTitle>
+          <CardDescription className="text-base">
+            Selectează o lecție din listă pentru a începe
+          </CardDescription>
         </CardHeader>
         <CardContent>
           {lessons && lessons.length > 0 ? (
-            <ScrollArea className="w-full whitespace-nowrap rounded-md">
-              <div className="flex space-x-2 pb-4">
+            <Select
+              value={selectedLesson?.title || ""}
+              onValueChange={(value) => {
+                const lesson = lessons.find((l) => l.title === value);
+                if (lesson) handleLessonSelect(lesson);
+              }}
+            >
+              <SelectTrigger className="h-14 text-lg font-semibold">
+                <SelectValue placeholder="📖 Selectează o lecție..." />
+              </SelectTrigger>
+              <SelectContent>
                 {lessons.map((lesson: Lesson) => (
-                  <Button
+                  <SelectItem
                     key={lesson.title}
-                    onClick={() => handleLessonSelect(lesson)}
+                    value={lesson.title}
+                    className="text-base font-medium py-3"
                   >
-                    {lesson.title}
-                  </Button>
+                    📖 {lesson.title}
+                  </SelectItem>
                 ))}
-              </div>
-              <ScrollBar orientation="horizontal" />
-            </ScrollArea>
+              </SelectContent>
+            </Select>
           ) : (
             <Alert variant="destructive">
               <AlertTitle>Eroare</AlertTitle>
@@ -235,17 +262,19 @@ function LessonBrowserPage() {
       {/* --- Afișează restul paginii doar dacă o lecție e selectată --- */}
       {selectedLesson && (
         <>
-          {/* --- 2. Formularul de Personalizare (neschimbat) --- */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Personalizează Lecția</CardTitle>
-              <CardDescription>
+          {/* --- 2. Formularul de Personalizare --- */}
+          <Card className="shadow-lg">
+            <CardHeader className="space-y-2">
+              <CardTitle className="text-2xl flex items-center gap-2">
+                🎨 Personalizează Lecția
+              </CardTitle>
+              <CardDescription className="text-base">
                 Cum ai vrea să fie această lecție? (Ex: "mai simplă", "pentru un
-                copil")
+                copil", "mai detaliată")
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <form onSubmit={handlePersonalizeSubmit} className="flex gap-8">
+              <form onSubmit={handlePersonalizeSubmit} className="flex flex-col md:flex-row gap-3">
                 <Input
                   id="stylePrompt"
                   value={stylePrompt}
@@ -256,26 +285,32 @@ function LessonBrowserPage() {
                 <Button
                   type="submit"
                   disabled={personalizeMutation.isPending}
-                  className="h-11"
+                  className="h-12 px-8 font-semibold"
                 >
                   {personalizeMutation.isPending
-                    ? "Se personalizează..."
-                    : "Personalizează"}
+                    ? "⏳ Se personalizează..."
+                    : "✨ Personalizează"}
                 </Button>
               </form>
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader>
-              <CardTitle>{selectedLesson.title}</CardTitle>
+          <Card className="shadow-lg">
+            <CardHeader className="space-y-3">
+              <div className="flex items-center justify-between">
+                <CardTitle className="text-3xl">📝 {selectedLesson.title}</CardTitle>
+              </div>
               {personalizeMutation.data?.success && (
-                <Alert variant="default" className="bg-green-100">
-                  <AlertDescription>
-                    Textul a fost actualizat cu stilul tău!
+                <Alert variant="default" className="bg-green-100 dark:bg-green-900/20 border-green-500">
+                  <AlertDescription className="flex items-center gap-2">
+                    <span>✅</span>
+                    <span>Textul a fost actualizat cu stilul tău!</span>
                   </AlertDescription>
                 </Alert>
               )}
+              <CardDescription className="text-base">
+                💡 <strong>Sfat:</strong> Selectează orice text pentru a cere clarificări AI
+              </CardDescription>
             </CardHeader>
             <CardContent>
               <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
