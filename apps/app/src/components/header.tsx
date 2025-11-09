@@ -70,21 +70,26 @@ export default function Header() {
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <div className="flex flex-col gap-1 text-center">
-                      <span className="pb-1 font-semibold">Level 1</span>
+                      <span className="pb-1 font-semibold">Level 17</span>
                       <Progress value={xpProgress} className="h-2 w-24" />
                     </div>
                   </TooltipTrigger>
                   <TooltipContent side="top">
-                    <span className="text-xs">{xpProgress}% to Level 1</span>
+                    <span className="text-xs">{xpProgress}% to Level 17</span>
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
             </div>
 
             <Link to="/shop">
-              <Button variant="outline" className="hover:bg-yellow-500/10 transition-colors">
+              <Button
+                variant="outline"
+                className="hover:bg-yellow-500/10 transition-colors"
+              >
                 <PixelarticonsCoin className="size-6 text-yellow-500" />
-                <span className="font-semibold text-sm">{coins.toLocaleString()}</span>
+                <span className="font-semibold text-sm">
+                  {coins.toLocaleString()}
+                </span>
               </Button>
             </Link>
 

@@ -68,6 +68,8 @@ function PracticeTestPage() {
     useState<string>("");
   const [numQuestions, setNumQuestions] = useState(5);
   const [difficulty, setDifficulty] = useState<Difficulty>("normal");
+  const [isShaking, setIsShaking] = useState(false);
+  const [shakeVariant, setShakeVariant] = useState<1 | 2 | 3>(1);
 
   // Convert difficulty to numeric value for API
   const getDifficultyNumber = (diff: Difficulty): number => {
@@ -125,6 +127,14 @@ function PracticeTestPage() {
 
   const handleClearAll = () => {
     setSelectedTitles(new Set());
+  };
+
+  const triggerShake = () => {
+    // Randomly select a shake variant (1, 2, or 3)
+    const randomVariant = (Math.floor(Math.random() * 3) + 1) as 1 | 2 | 3;
+    setShakeVariant(randomVariant);
+    setIsShaking(true);
+    setTimeout(() => setIsShaking(false), 500);
   };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -335,9 +345,10 @@ function PracticeTestPage() {
                   <div className="flex items-center gap-4 w-full justify-center">
                     <Button
                       type="button"
-                      onClick={() =>
-                        setNumQuestions(Math.max(5, numQuestions - 1))
-                      }
+                      onClick={() => {
+                        setNumQuestions(Math.max(5, numQuestions - 1));
+                        triggerShake();
+                      }}
                       className="w-12 h-12 text-2xl"
                       disabled={numQuestions <= 5}
                     >
@@ -348,9 +359,10 @@ function PracticeTestPage() {
                     </div>
                     <Button
                       type="button"
-                      onClick={() =>
-                        setNumQuestions(Math.min(20, numQuestions + 1))
-                      }
+                      onClick={() => {
+                        setNumQuestions(Math.min(20, numQuestions + 1));
+                        triggerShake();
+                      }}
                       className="w-12 h-12 text-2xl"
                       disabled={numQuestions >= 20}
                     >
@@ -523,7 +535,11 @@ function PracticeTestPage() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto p-6 md:p-8">
+    <div
+      className={`max-w-4xl mx-auto p-6 md:p-8 ${
+        isShaking ? `animate-shake-${shakeVariant}` : ""
+      }`}
+    >
       <h1 className="text-4xl font-bold text-center mb-10 retro">
         Practice Test
       </h1>
