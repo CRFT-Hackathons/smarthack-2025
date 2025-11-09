@@ -13,6 +13,10 @@ import {
   useGenerateClarification,
 } from "../api/helper/gemini";
 import { Streamdown } from "streamdown";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
+import "katex/dist/katex.min.css";
+
 // --- Importă componentele shadcn/ui ---
 import { Button } from "../../components/ui/8bit/button";
 import {
@@ -316,7 +320,12 @@ function LessonBrowserPage() {
                   onMouseUp={handleTextSelection}
                   className="prose prose-lg dark:prose-invert max-w-none cursor-text select-text"
                 >
-                  <Streamdown>{displayedText}</Streamdown>
+                  <Streamdown
+                    remarkPlugins={[remarkMath]}
+                    rehypePlugins={[rehypeKatex]}
+                  >
+                    {displayedText}
+                  </Streamdown>
                 </article>
 
                 <DialogContent className="sm:max-w-[1000px] max-h-[92vh] flex flex-col">
@@ -351,7 +360,12 @@ function LessonBrowserPage() {
                               title="ReLu"
                               description={
                                 <div className="prose prose-sm max-w-none dark:prose-invert">
-                                  <Streamdown>{message.content}</Streamdown>
+                                  <Streamdown
+                                    remarkPlugins={[remarkMath]}
+                                    rehypePlugins={[rehypeKatex]}
+                                  >
+                                    {message.content}
+                                  </Streamdown>
                                 </div>
                               }
                             />
