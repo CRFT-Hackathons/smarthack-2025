@@ -1,4 +1,4 @@
-'use client';
+"use client";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { useGenerateQuiz } from "~/routes/api/helper/gemini";
@@ -15,6 +15,12 @@ import { Progress } from "~/components/ui/8bit/progress";
 import { Alert, AlertTitle } from "~/components/ui/8bit/alert";
 import { ScrollArea } from "~/components/ui/8bit/scroll-area";
 import "~/components/ui/8bit/styles/retro.css";
+
+// --- IMPORTURI NOI ---
+import { useCoins } from "~/hooks/use-coins";
+import { toast } from "~/components/ui/8bit/toast";
+import PixelarticonsCoin from "~icons/pixelarticons/coin";
+import React from "react";
 
 interface Lesson {
   title: string;
@@ -65,7 +71,9 @@ const PlayerCard = ({ player }: { player: Player }) => {
           {player.name} {player.isYou && "(YOU)"}
         </span>
         {player.isEliminated && (
-          <span className="text-xs text-destructive font-bold">❌ ELIMINATED</span>
+          <span className="text-xs text-destructive font-bold">
+            ❌ ELIMINATED
+          </span>
         )}
       </div>
       <Progress value={player.health} className="mt-2" />
@@ -78,19 +86,24 @@ const PlayerCard = ({ player }: { player: Player }) => {
 function BattleRoyalePage() {
   const quizMutation = useGenerateQuiz();
 
+  // --- HOOK NOU ---
+  const { addCoins } = useCoins();
+
   // --- Starea Jocului ---
   const [lessons, setLessons] = useState<Lesson[]>([]);
-  const [selectedLessonIndex, setSelectedLessonIndex] = useState<number | null>(null);
+  const [selectedLessonIndex, setSelectedLessonIndex] = useState<number | null>(
+    null
+  );
   const [gameStatus, setGameStatus] = useState<GameStatus>("idle");
   const [quiz, setQuiz] = useState<Question[]>([]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
 
   // --- Încărcare lecții ---
   useEffect(() => {
-    fetch('/lessons.json')
-      .then(response => response.json())
-      .then(data => setLessons(data))
-      .catch(error => console.error('Error loading lessons:', error));
+    fetch("/lessons.json")
+      .then((response) => response.json())
+      .then((data) => setLessons(data))
+      .catch((error) => console.error("Error loading lessons:", error));
   }, []);
 
   // --- Starea Battle Royale ---
@@ -114,32 +127,98 @@ function BattleRoyalePage() {
     }
     setGameStatus("loadingQuiz");
     setBattleLog([]);
-    
+
     quizMutation.mutate(
-      { lessonTexts: [selectedLesson.text], numberOfQuestions: 10, difficulty: 6 },
+      {
+        lessonTexts: [selectedLesson.text],
+        numberOfQuestions: 10,
+        difficulty: 6,
+      },
       {
         onSuccess: (data) => {
           if (data.success && data.quiz && data.quiz.length > 0) {
             setQuiz(data.quiz as Question[]);
             setCurrentQuestionIndex(0);
-            
+
             // Inițializează jucătorii
             const initialPlayers: Player[] = [
-              { id: 1, name: "You", health: 100, isEliminated: false, isYou: true },
-              { id: 2, name: "Bot Alpha", health: 100, isEliminated: false, isYou: false },
-              { id: 3, name: "Bot Beta", health: 100, isEliminated: false, isYou: false },
-              { id: 4, name: "Bot Gamma", health: 100, isEliminated: false, isYou: false },
-              { id: 5, name: "Bot Delta", health: 100, isEliminated: false, isYou: false },
-              { id: 6, name: "Bot Epsilon", health: 100, isEliminated: false, isYou: false },
-              { id: 7, name: "Bot Zeta", health: 100, isEliminated: false, isYou: false },
-              { id: 8, name: "Bot Eta", health: 100, isEliminated: false, isYou: false },
-              { id: 9, name: "Bot Theta", health: 100, isEliminated: false, isYou: false },
-              { id: 10, name: "Bot Iota", health: 100, isEliminated: false, isYou: false },
+              {
+                id: 1,
+                name: "You",
+                health: 100,
+                isEliminated: false,
+                isYou: true,
+              },
+              {
+                id: 2,
+                name: "Bot Alpha",
+                health: 100,
+                isEliminated: false,
+                isYou: false,
+              },
+              {
+                id: 3,
+                name: "Bot Beta",
+                health: 100,
+                isEliminated: false,
+                isYou: false,
+              },
+              {
+                id: 4,
+                name: "Bot Gamma",
+                health: 100,
+                isEliminated: false,
+                isYou: false,
+              },
+              {
+                id: 5,
+                name: "Bot Delta",
+                health: 100,
+                isEliminated: false,
+                isYou: false,
+              },
+              {
+                id: 6,
+                name: "Bot Epsilon",
+                health: 100,
+                isEliminated: false,
+                isYou: false,
+              },
+              {
+                id: 7,
+                name: "Bot Zeta",
+                health: 100,
+                isEliminated: false,
+                isYou: false,
+              },
+              {
+                id: 8,
+                name: "Bot Eta",
+                health: 100,
+                isEliminated: false,
+                isYou: false,
+              },
+              {
+                id: 9,
+                name: "Bot Theta",
+                health: 100,
+                isEliminated: false,
+                isYou: false,
+              },
+              {
+                id: 10,
+                name: "Bot Iota",
+                health: 100,
+                isEliminated: false,
+                isYou: false,
+              },
             ];
             setPlayers(initialPlayers);
             setWinner(null);
             setGameStatus("playing");
-            setBattleLog(["🎮 Battle Royale a început! Ultimul supraviețuitor câștigă!"]);
+            setBattleLog([
+              "🎮 Battle Royale a început! Ultimul supraviețuitor câștigă!",
+            ]);
           } else {
             alert("Eroare: Nu s-a putut genera quiz-ul.");
             setGameStatus("idle");
@@ -153,6 +232,7 @@ function BattleRoyalePage() {
     );
   };
 
+  // --- MODIFICAT: AICI SE ACORDĂ MONEDELE ---
   const handleAnswer = (selectedAnswerId: number) => {
     const question = quiz[currentQuestionIndex];
     if (!question) return;
@@ -187,7 +267,7 @@ function BattleRoyalePage() {
       if (!isCorrect) {
         const newHealth = Math.max(0, player.health - DAMAGE_AMOUNT);
         const isEliminated = newHealth <= 0;
-        
+
         if (isEliminated && !player.isEliminated) {
           setBattleLog((prev) => [
             `💀 ${player.name} a fost eliminat! (răspuns greșit: "${answerText}")`,
@@ -223,7 +303,11 @@ function BattleRoyalePage() {
     // 1. Jucătorul a fost eliminat
     // 2. Mai este un singur supraviețuitor
     // 3. S-au terminat întrebările
-    if (isPlayerEliminated || activePlayers.length <= 1 || nextQuestionIndex >= quiz.length) {
+    if (
+      isPlayerEliminated ||
+      activePlayers.length <= 1 ||
+      nextQuestionIndex >= quiz.length
+    ) {
       if (isPlayerEliminated && activePlayers.length > 1) {
         setBattleLog((prev) => [
           `🎮 Joc terminat! Ai fost eliminat cu ${activePlayers.length} jucători încă în viață!`,
@@ -231,17 +315,35 @@ function BattleRoyalePage() {
         ]);
       }
       setGameStatus("gameOver");
+
+      let finalWinner: Player | null = null;
       if (activePlayers.length === 1 && activePlayers[0]) {
-        setWinner(activePlayers[0]);
+        finalWinner = activePlayers[0];
       } else if (activePlayers.length === 0) {
-        setWinner(null); // No survivors
+        finalWinner = null; // Nimeni nu a supraviețuit
       } else {
-        // Multiple survivors but player is eliminated - find the one with highest health
-        const bestPlayer = activePlayers.reduce((prev, current) => 
-          (prev.health > current.health) ? prev : current
+        // Mai mulți supraviețuitori (dar jucătorul e eliminat sau s-au terminat întrebările)
+        // Găsește câștigătorul pe baza celui mai mare HP
+        finalWinner = activePlayers.reduce((prev, current) =>
+          prev.health > current.health ? prev : current
         );
-        setWinner(bestPlayer);
       }
+      setWinner(finalWinner);
+
+      // --- LOGICA DE RECOMPENSĂ ---
+      const isWinner = finalWinner?.isYou || false;
+      if (isWinner) {
+        addCoins(50);
+        toast("🏆 Victory Royale! Ai câștigat 50 de monede!", {
+          icon: <PixelarticonsCoin className="text-yellow-400" />,
+        });
+      } else {
+        addCoins(5);
+        toast("Ai fost eliminat! Ai primit 5 monede de consolare!", {
+          icon: <PixelarticonsCoin className="text-yellow-400" />,
+        });
+      }
+      // --- SFÂRȘIT LOGICA DE RECOMPENSĂ ---
     } else {
       setCurrentQuestionIndex(nextQuestionIndex);
     }
@@ -259,16 +361,21 @@ function BattleRoyalePage() {
         return (
           <Card>
             <CardHeader className="text-center pb-6">
-              <CardTitle className="text-3xl mb-2">🎮 Battle Royale Quiz 🎮</CardTitle>
+              <CardTitle className="text-3xl mb-2">
+                🎮 Battle Royale Quiz 🎮
+              </CardTitle>
               <CardDescription className="text-base">
-                Selectează o lecție. 10 jucători intră, doar 1 supraviețuiește! 🏆
+                Selectează o lecție. 10 jucători intră, doar 1 supraviețuiește!
+                🏆
               </CardDescription>
             </CardHeader>
             <CardContent>
               {lessons.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-12">
                   <Progress value={undefined} className="w-48 mb-4" />
-                  <p className="text-center text-muted-foreground">Se încarcă lecțiile...</p>
+                  <p className="text-center text-muted-foreground">
+                    Se încarcă lecțiile...
+                  </p>
                 </div>
               ) : (
                 <ScrollArea className="h-[450px] w-full pr-4">
@@ -285,18 +392,22 @@ function BattleRoyalePage() {
                       >
                         <CardHeader className="p-5 h-full">
                           <div className="flex items-start gap-4 h-full">
-                            <div className={`shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm ${
-                              selectedLessonIndex === index
-                                ? "bg-primary text-primary-foreground"
-                                : "bg-muted text-muted-foreground"
-                            }`}>
+                            <div
+                              className={`shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm ${
+                                selectedLessonIndex === index
+                                  ? "bg-primary text-primary-foreground"
+                                  : "bg-muted text-muted-foreground"
+                              }`}
+                            >
                               {index + 1}
                             </div>
                             <CardTitle className="text-sm leading-tight flex-1 pt-1">
                               {lesson.title}
                             </CardTitle>
                             {selectedLessonIndex === index && (
-                              <div className="text-primary text-xl shrink-0">✓</div>
+                              <div className="text-primary text-xl shrink-0">
+                                ✓
+                              </div>
                             )}
                           </div>
                         </CardHeader>
@@ -309,15 +420,20 @@ function BattleRoyalePage() {
             <CardFooter className="flex flex-col gap-2 pt-6">
               {selectedLessonIndex !== null && (
                 <div className="w-full text-center text-sm text-muted-foreground mb-2">
-                  ✨ Ai selectat: <span className="font-semibold text-foreground">{lessons[selectedLessonIndex]?.title}</span>
+                  ✨ Ai selectat:{" "}
+                  <span className="font-semibold text-foreground">
+                    {lessons[selectedLessonIndex]?.title}
+                  </span>
                 </div>
               )}
-              <Button 
-                onClick={handleStartBattle} 
+              <Button
+                onClick={handleStartBattle}
                 className="w-full text-lg py-6"
                 disabled={selectedLessonIndex === null}
               >
-                {selectedLessonIndex === null ? "🎯 Selectează o lecție" : "🎮 Start Battle Royale"}
+                {selectedLessonIndex === null
+                  ? "🎯 Selectează o lecție"
+                  : "🎮 Start Battle Royale"}
               </Button>
             </CardFooter>
           </Card>
@@ -347,7 +463,8 @@ function BattleRoyalePage() {
               <Card className="gap-0!">
                 <CardHeader className="pb-4">
                   <CardTitle className="text-center text-lg">
-                    Jucători: {players.filter((p) => !p.isEliminated).length}/{NUM_PLAYERS}
+                    Jucători: {players.filter((p) => !p.isEliminated).length}/
+                    {NUM_PLAYERS}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="pt-0">
@@ -378,15 +495,17 @@ function BattleRoyalePage() {
                 </CardHeader>
                 <CardContent>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {quiz[currentQuestionIndex].possibleAnswers.map((answer) => (
-                      <Button
-                        key={answer.id}
-                        onClick={() => handleAnswer(answer.id)}
-                        className="w-full h-auto min-h-16 whitespace-normal justify-start text-left"
-                      >
-                        {answer.text}
-                      </Button>
-                    ))}
+                    {quiz[currentQuestionIndex].possibleAnswers.map(
+                      (answer) => (
+                        <Button
+                          key={answer.id}
+                          onClick={() => handleAnswer(answer.id)}
+                          className="w-full h-auto min-h-16 whitespace-normal justify-start text-left"
+                        >
+                          {answer.text}
+                        </Button>
+                      )
+                    )}
                   </div>
                 </CardContent>
               </Card>
@@ -400,7 +519,10 @@ function BattleRoyalePage() {
                   <ScrollArea className="h-[250px] w-full">
                     <div className="flex flex-col-reverse">
                       {battleLog.map((log, index) => (
-                        <p key={index} className="pb-2 mb-2 border-b border-border text-xs">
+                        <p
+                          key={index}
+                          className="pb-2 mb-2 border-b border-border text-xs"
+                        >
                           {log}
                         </p>
                       ))}
@@ -412,6 +534,7 @@ function BattleRoyalePage() {
           </div>
         );
 
+      // --- MODIFICAT: TEXTUL PENTRU RECOMPENSE ---
       case "gameOver":
         return (
           <Card>
@@ -423,17 +546,23 @@ function BattleRoyalePage() {
             <CardContent>
               {winner && winner.isYou && (
                 <Alert variant="default" className="text-center mb-6">
-                  <AlertTitle>🏆 VICTORY ROYALE! 🏆</AlertTitle>
+                  <AlertTitle>
+                    🏆 VICTORY ROYALE! Ai primit 50 de monede! 🏆
+                  </AlertTitle>
                 </Alert>
               )}
               {winner && !winner.isYou && (
                 <Alert variant="destructive" className="text-center mb-6">
-                  <AlertTitle>💀 {winner.name} a câștigat! 💀</AlertTitle>
+                  <AlertTitle>
+                    💀 {winner.name} a câștigat! Ai primit 5 monede. 💀
+                  </AlertTitle>
                 </Alert>
               )}
               {!winner && (
                 <Alert variant="default" className="text-center mb-6">
-                  <AlertTitle>⚖️ Toți eliminați! Nimeni nu supraviețuiește! ⚖️</AlertTitle>
+                  <AlertTitle>
+                    ⚖️ Toți eliminați! Ai primit 5 monede. ⚖️
+                  </AlertTitle>
                 </Alert>
               )}
 
@@ -462,8 +591,7 @@ function BattleRoyalePage() {
   };
 
   return (
-    
-      <div className="max-w-7xl mx-auto p-4 md:p-8">
+    <div className="max-w-7xl mx-auto p-4 md:p-8">
       <h1 className="text-4xl font-bold text-center mb-8 retro">
         ⚔️ Battle Royale Quiz ⚔️
       </h1>
@@ -472,4 +600,3 @@ function BattleRoyalePage() {
     </div>
   );
 }
-

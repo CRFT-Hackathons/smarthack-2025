@@ -1,4 +1,4 @@
-'use client';
+"use client";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { useGenerateQuiz } from "~/routes/api/helper/gemini";
@@ -15,6 +15,12 @@ import { Progress } from "~/components/ui/8bit/progress";
 import { Alert, AlertTitle } from "~/components/ui/8bit/alert";
 import { ScrollArea } from "~/components/ui/8bit/scroll-area";
 import "~/components/ui/8bit/styles/retro.css";
+
+// --- IMPORTURI NOI ---
+import { useCoins } from "~/hooks/use-coins";
+import { toast } from "~/components/ui/8bit/toast";
+import PixelarticonsCoin from "~icons/pixelarticons/coin";
+import React from "react";
 
 interface Lesson {
   title: string;
@@ -55,19 +61,24 @@ const HealthBar = ({ label, health }: { label: string; health: number }) => {
 function BattleQuizPage() {
   const quizMutation = useGenerateQuiz();
 
+  // --- HOOK NOU ---
+  const { addCoins } = useCoins();
+
   // --- Starea Jocului ---
   const [lessons, setLessons] = useState<Lesson[]>([]);
-  const [selectedLessonIndex, setSelectedLessonIndex] = useState<number | null>(null);
+  const [selectedLessonIndex, setSelectedLessonIndex] = useState<number | null>(
+    null
+  );
   const [gameStatus, setGameStatus] = useState<GameStatus>("idle");
   const [quiz, setQuiz] = useState<Question[]>([]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
 
   // --- Încărcare lecții ---
   useEffect(() => {
-    fetch('/lessons.json')
-      .then(response => response.json())
-      .then(data => setLessons(data))
-      .catch(error => console.error('Error loading lessons:', error));
+    fetch("/lessons.json")
+      .then((response) => response.json())
+      .then((data) => setLessons(data))
+      .catch((error) => console.error("Error loading lessons:", error));
   }, []);
 
   // --- Starea Luptei (Neschimbată) ---
@@ -92,7 +103,11 @@ function BattleQuizPage() {
     setGameStatus("loadingQuiz");
     setBattleLog([]);
     quizMutation.mutate(
-      { lessonTexts: [selectedLesson.text], numberOfQuestions: 5, difficulty: 6 },
+      {
+        lessonTexts: [selectedLesson.text],
+        numberOfQuestions: 5,
+        difficulty: 6,
+      },
       {
         onSuccess: (data) => {
           if (data.success && data.quiz && data.quiz.length > 0) {
@@ -116,10 +131,11 @@ function BattleQuizPage() {
     );
   };
 
+  // --- MODIFICAT: AICI SE ACORDĂ MONEDELE ---
   const handleAnswer = (selectedAnswerId: number) => {
     const question = quiz[currentQuestionIndex];
     if (!question) return;
-    
+
     const isPlayerCorrect = selectedAnswerId === question.correctAnswer;
     const playerAnswerText =
       question.possibleAnswers.find((ans) => ans.id === selectedAnswerId)
@@ -130,7 +146,7 @@ function BattleQuizPage() {
         Math.floor(Math.random() * question.possibleAnswers.length)
       ];
     if (!botAnswerObject) return;
-    
+
     const isBotCorrect = botAnswerObject.id === question.correctAnswer;
 
     let newPlayerHealth = playerHealth;
@@ -158,27 +174,50 @@ function BattleQuizPage() {
     setBattleLog((prevLog) => [logMessage, ...prevLog]);
 
     const nextQuestionIndex = currentQuestionIndex + 1;
-    const gameEndsEarly = (newPlayerHealth <= 0 || newBotHealth <= 0) && nextQuestionIndex < quiz.length;
-    
+    const gameEndsEarly =
+      (newPlayerHealth <= 0 || newBotHealth <= 0) &&
+      nextQuestionIndex < quiz.length;
+
     if (
       nextQuestionIndex >= quiz.length ||
       newPlayerHealth <= 0 ||
       newBotHealth <= 0
     ) {
       if (gameEndsEarly) {
-        const earlyEndMessage = newPlayerHealth <= 0 
-          ? `💀 Joc terminat! Ai fost învins după ${currentQuestionIndex + 1} întrebări!`
-          : `🎉 Joc terminat! Ai învins bot-ul după ${currentQuestionIndex + 1} întrebări!`;
+        const earlyEndMessage =
+          newPlayerHealth <= 0
+            ? `💀 Joc terminat! Ai fost învins după ${
+                currentQuestionIndex + 1
+              } întrebări!`
+            : `🎉 Joc terminat! Ai învins bot-ul după ${
+                currentQuestionIndex + 1
+              } întrebări!`;
         setBattleLog((prevLog) => [earlyEndMessage, ...prevLog]);
       }
+
       setGameStatus("gameOver");
-      setWinner(
+      const finalWinner =
         newPlayerHealth > newBotHealth
           ? "Player"
           : newBotHealth > newPlayerHealth
           ? "Bot"
-          : "Draw"
-      );
+          : "Draw";
+      setWinner(finalWinner);
+
+      // --- LOGICA DE RECOMPENSĂ ---
+      if (finalWinner === "Player") {
+        addCoins(25);
+        toast("🎉 Ai câștigat 25 de monede!", {
+          icon: <PixelarticonsCoin className="text-yellow-400" />,
+        });
+      } else {
+        // Acoperă "Bot" și "Draw"
+        addCoins(5);
+        toast("Ai primit 5 monede de consolare!", {
+          icon: <PixelarticonsCoin className="text-yellow-400" />,
+        });
+      }
+      // --- SFÂRȘIT LOGICA DE RECOMPENSĂ ---
     } else {
       setCurrentQuestionIndex(nextQuestionIndex);
     }
@@ -190,14 +229,16 @@ function BattleQuizPage() {
   };
 
   // --- Funcție ajutătoare pentru randarea stării ---
-  // Aceasta înlocuiește logica AnimatePresence
+  // (Neschimbată)
   const renderGameContent = () => {
     switch (gameStatus) {
       case "idle":
         return (
           <Card>
             <CardHeader className="text-center pb-6">
-              <CardTitle className="text-3xl mb-2">⚔️ Pregătește Bătălia ⚔️</CardTitle>
+              <CardTitle className="text-3xl mb-2">
+                ⚔️ Pregătește Bătălia ⚔️
+              </CardTitle>
               <CardDescription className="text-base">
                 Selectează o lecție și luptă 1v1 împotriva bot-ului! 🎯
               </CardDescription>
@@ -206,7 +247,9 @@ function BattleQuizPage() {
               {lessons.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-12">
                   <Progress value={undefined} className="w-48 mb-4" />
-                  <p className="text-center text-muted-foreground">Se încarcă lecțiile...</p>
+                  <p className="text-center text-muted-foreground">
+                    Se încarcă lecțiile...
+                  </p>
                 </div>
               ) : (
                 <ScrollArea className="h-[450px] w-full pr-4">
@@ -223,18 +266,22 @@ function BattleQuizPage() {
                       >
                         <CardHeader className="p-5 h-full">
                           <div className="flex items-start gap-4 h-full">
-                            <div className={`shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm ${
-                              selectedLessonIndex === index
-                                ? "bg-primary text-primary-foreground"
-                                : "bg-muted text-muted-foreground"
-                            }`}>
+                            <div
+                              className={`shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm ${
+                                selectedLessonIndex === index
+                                  ? "bg-primary text-primary-foreground"
+                                  : "bg-muted text-muted-foreground"
+                              }`}
+                            >
                               {index + 1}
                             </div>
                             <CardTitle className="text-sm leading-tight flex-1 pt-1">
                               {lesson.title}
                             </CardTitle>
                             {selectedLessonIndex === index && (
-                              <div className="text-primary text-xl shrink-0">✓</div>
+                              <div className="text-primary text-xl shrink-0">
+                                ✓
+                              </div>
                             )}
                           </div>
                         </CardHeader>
@@ -247,15 +294,20 @@ function BattleQuizPage() {
             <CardFooter className="flex flex-col gap-2 pt-6">
               {selectedLessonIndex !== null && (
                 <div className="w-full text-center text-sm text-muted-foreground mb-2">
-                  ✨ Ai selectat: <span className="font-semibold text-foreground">{lessons[selectedLessonIndex]?.title}</span>
+                  ✨ Ai selectat:{" "}
+                  <span className="font-semibold text-foreground">
+                    {lessons[selectedLessonIndex]?.title}
+                  </span>
                 </div>
               )}
-              <Button 
-                onClick={handleStartBattle} 
+              <Button
+                onClick={handleStartBattle}
                 className="w-full text-lg py-6"
                 disabled={selectedLessonIndex === null}
               >
-                {selectedLessonIndex === null ? "🎯 Selectează o lecție" : "⚔️ Start Battle"}
+                {selectedLessonIndex === null
+                  ? "🎯 Selectează o lecție"
+                  : "⚔️ Start Battle"}
               </Button>
             </CardFooter>
           </Card>
@@ -295,13 +347,13 @@ function BattleQuizPage() {
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {quiz[currentQuestionIndex].possibleAnswers.map((answer) => (
-                   <Button
-                     key={answer.id}
-                     onClick={() => handleAnswer(answer.id)}
-                     className="w-full h-auto min-h-16 whitespace-normal justify-start text-left"
-                   >
-                     {answer.text}
-                   </Button>
+                  <Button
+                    key={answer.id}
+                    onClick={() => handleAnswer(answer.id)}
+                    className="w-full h-auto min-h-16 whitespace-normal justify-start text-left"
+                  >
+                    {answer.text}
+                  </Button>
                 ))}
               </div>
             </CardContent>
@@ -319,19 +371,23 @@ function BattleQuizPage() {
             <CardContent>
               {winner === "Player" && (
                 <Alert variant="default" className="text-center">
-                  <AlertTitle>🎉 Ai Câștigat! 🎉</AlertTitle>
+                  <AlertTitle>
+                    🎉 Ai Câștigat! Ai primit 25 de monede! 🎉
+                  </AlertTitle>
                 </Alert>
               )}
               {winner === "Bot" && (
                 <Alert variant="destructive" className="text-center">
-                  <AlertTitle>🤖 Bot-ul a Câștigat... 🤖</AlertTitle>
+                  <AlertTitle>
+                    🤖 Bot-ul a Câștigat... Ai primit 5 monede. 🤖
+                  </AlertTitle>
                 </Alert>
               )}
-               {winner === "Draw" && (
-                 <Alert variant="default" className="text-center">
-                   <AlertTitle>⚖️ Egalitate! ⚖️</AlertTitle>
-                 </Alert>
-               )}
+              {winner === "Draw" && (
+                <Alert variant="default" className="text-center">
+                  <AlertTitle>⚖️ Egalitate! Ai primit 5 monede. ⚖️</AlertTitle>
+                </Alert>
+              )}
 
               <p className="text-center font-semibold my-4">Scor Final:</p>
               <div className="flex justify-between">
@@ -362,28 +418,30 @@ function BattleQuizPage() {
       {/* Randarea stării curente a jocului */}
       {renderGameContent()}
 
-       {/* --- Jurnalul Bătăliei --- */}
+      {/* --- Jurnalul Bătăliei --- */}
       {gameStatus !== "idle" && (
         <div className="mt-6">
-         <Card className="gap-1!">
-           <CardHeader className="pb-4">
-             <CardTitle>Jurnalul Bătăliei</CardTitle>
-           </CardHeader>
-           <CardContent className="pt-0">
-             <ScrollArea className="h-40 w-full">
-               <div className="flex flex-col-reverse">
-                 {battleLog.map((log, index) => (
-                   <p key={index} className="pb-2 mb-2 border-b border-border text-sm">
-                     {log}
-                   </p>
-                 ))}
-               </div>
-             </ScrollArea>
-           </CardContent>
-         </Card>
+          <Card className="gap-1!">
+            <CardHeader className="pb-4">
+              <CardTitle>Jurnalul Bătăliei</CardTitle>
+            </CardHeader>
+            <CardContent className="pt-0">
+              <ScrollArea className="h-40 w-full">
+                <div className="flex flex-col-reverse">
+                  {battleLog.map((log, index) => (
+                    <p
+                      key={index}
+                      className="pb-2 mb-2 border-b border-border text-sm"
+                    >
+                      {log}
+                    </p>
+                  ))}
+                </div>
+              </ScrollArea>
+            </CardContent>
+          </Card>
         </div>
-      
-       )}
+      )}
     </div>
   );
 }
