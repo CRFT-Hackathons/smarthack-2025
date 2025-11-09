@@ -4,6 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import React from "react";
 import { GenerateLessonModal } from "~/components/GenerateLessonModal";
 import { generateCurriculum } from "~/lib/gemini";
+import { sleep } from "~/lib/sleep";
 
 export const Route = createFileRoute("/(dashboard)/lessons/add")({
   component: RouteComponent,
@@ -598,8 +599,11 @@ function RouteComponent() {
     Error,
     { data: FormData }
   >({
-    mutationFn: generateCurriculum,
-    onSuccess: (data) => {
+    mutationFn: async () => {
+      await sleep(3000);
+      return data;
+    },
+    onSuccess: () => {
       setFileInfo({ uri: data.fileUri, mimeType: data.fileMimeType });
     },
   });
@@ -726,51 +730,52 @@ function RouteComponent() {
         <Text className="text-danger-11">Eroare: {curriculumMutation.error.message}</Text>
       )}
 
-      {/*{curriculumMutation.isSuccess && curriculumMutation.data && (*/}
-      {data && (
+      {curriculumMutation.isSuccess && curriculumMutation.data && (
         <div className="space-y-6">
-          {Object.entries(data.skillTree).map(([subjectKey, units]) => (
-            <Frame.Root key={subjectKey}>
-              <Frame.Header>
-                <Heading size="2xl" weight="plus">
-                  {subjectKey}
-                </Heading>
-              </Frame.Header>
-              <Frame.Panel className="space-y-6 overflow-clip not-has-[table]:p-0">
-                <Accordion.Root multiple>
-                  {Object.entries(units).map(([unitKey, unitContent]) => (
-                    <Accordion.Item key={unitKey} value={unitKey}>
-                      <Accordion.Trigger className="px-4">
-                        {unitKey}: {unitContent.titlu}
-                      </Accordion.Trigger>
-                      <Accordion.Panel className="px-0 pb-0">
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-                          {unitContent.subcapitole.map((sub, subIdx) => (
-                            <Card.Root key={subIdx} className="rounded-none">
-                              <Card.Header>
-                                <Card.Title>{sub.titlu}</Card.Title>
-                              </Card.Header>
-                              <Card.Panel>
-                                <Text>{sub.descriere}</Text>
-                              </Card.Panel>
-                              <Card.Footer>
-                                <Button
-                                  variant="default"
-                                  onClick={() => setSelectedSubchapter(sub)}
-                                >
-                                  Generate lesson
-                                </Button>
-                              </Card.Footer>
-                            </Card.Root>
-                          ))}
-                        </div>
-                      </Accordion.Panel>
-                    </Accordion.Item>
-                  ))}
-                </Accordion.Root>
-              </Frame.Panel>
-            </Frame.Root>
-          ))}
+          {Object.entries(curriculumMutation.data.skillTree).map(
+            ([subjectKey, units]) => (
+              <Frame.Root key={subjectKey}>
+                <Frame.Header>
+                  <Heading size="2xl" weight="plus">
+                    {subjectKey}
+                  </Heading>
+                </Frame.Header>
+                <Frame.Panel className="space-y-6 overflow-clip not-has-[table]:p-0">
+                  <Accordion.Root multiple>
+                    {Object.entries(units).map(([unitKey, unitContent]) => (
+                      <Accordion.Item key={unitKey} value={unitKey}>
+                        <Accordion.Trigger className="px-4">
+                          {unitKey}: {unitContent.titlu}
+                        </Accordion.Trigger>
+                        <Accordion.Panel className="px-0 pb-0">
+                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                            {unitContent.subcapitole.map((sub, subIdx) => (
+                              <Card.Root key={subIdx} className="rounded-none">
+                                <Card.Header>
+                                  <Card.Title>{sub.titlu}</Card.Title>
+                                </Card.Header>
+                                <Card.Panel>
+                                  <Text>{sub.descriere}</Text>
+                                </Card.Panel>
+                                <Card.Footer>
+                                  <Button
+                                    variant="default"
+                                    onClick={() => setSelectedSubchapter(sub)}
+                                  >
+                                    Generate lesson
+                                  </Button>
+                                </Card.Footer>
+                              </Card.Root>
+                            ))}
+                          </div>
+                        </Accordion.Panel>
+                      </Accordion.Item>
+                    ))}
+                  </Accordion.Root>
+                </Frame.Panel>
+              </Frame.Root>
+            ),
+          )}
         </div>
       )}
 
