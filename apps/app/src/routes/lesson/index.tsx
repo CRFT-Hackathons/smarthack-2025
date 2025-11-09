@@ -8,14 +8,12 @@ import lessonsData from "../../../public/lessons.json";
 import "~/components/ui/8bit/styles/retro.css";
 
 // --- Importă noile hook-uri și componente ---
-import {
-  usePersonalizeLesson,
-  useGenerateClarification,
-} from "../api/helper/gemini";
+import { usePersonalizeLesson, useGenerateClarification } from "../api/helper/gemini";
 import { Streamdown } from "streamdown";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import "katex/dist/katex.min.css";
+import { toast } from "sonner";
 
 // --- Importă componentele shadcn/ui ---
 import { Button } from "../../components/ui/8bit/button";
@@ -29,13 +27,6 @@ import {
 import { Input } from "../../components/ui/8bit/input";
 import { Textarea } from "../../components/ui/8bit/textarea";
 import { ScrollArea } from "../../components/ui/8bit/scroll-area";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../../components/ui/8bit/select";
 import {
   Alert,
   AlertDescription,
@@ -51,6 +42,13 @@ import {
   DialogTitle,
 } from "../../components/ui/8bit/dialog";
 import Dialogue from "../../components/ui/8bit/blocks/dialogue";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectValue,
+  SelectTrigger,
+} from "~/components/ui/8bit/select";
 
 // --- Definirea Tipurilor ---
 interface Lesson {
@@ -83,7 +81,7 @@ function LessonBrowserPage() {
   useEffect(() => {
     if (scrollAreaRef.current) {
       const scrollContainer = scrollAreaRef.current.querySelector(
-        "[data-radix-scroll-area-viewport]"
+        "[data-radix-scroll-area-viewport]",
       );
       if (scrollContainer) {
         scrollContainer.scrollTop = scrollContainer.scrollHeight;
@@ -121,14 +119,15 @@ function LessonBrowserPage() {
         onSuccess: (data) => {
           if (data.success) {
             setDisplayedText(data.newLessonText ?? null);
+            toast.success("Lecția a fost personalizată cu succes!");
           } else {
-            alert(`Eroare la personalizare: ${data.error}`);
+            toast.error(`Eroare la personalizare: ${data.error}`);
           }
         },
         onError: (error) => {
-          alert(`Eroare de rețea: ${error.message}`);
+          toast.error(`Eroare de rețea: ${error.message}`);
         },
-      }
+      },
     );
   };
 
@@ -158,7 +157,7 @@ function LessonBrowserPage() {
     e.preventDefault();
 
     if (!highlightedText || !selectedLesson || !clarificationQuestion.trim()) {
-      alert(
+      toast.error(
         "A apărut o eroare, te rog re-selectează textul și pune o întrebare."
       );
       return;
@@ -166,10 +165,7 @@ function LessonBrowserPage() {
 
     // Add user question to conversation history
     const userMessage = clarificationQuestion;
-    setConversationHistory((prev) => [
-      ...prev,
-      { role: "user", content: userMessage },
-    ]);
+    setConversationHistory((prev) => [...prev, { role: "user", content: userMessage }]);
     setClarificationQuestion("");
 
     clarificationMutation.mutate(
@@ -186,8 +182,7 @@ function LessonBrowserPage() {
               ...prev,
               {
                 role: "assistant",
-                content:
-                  data.clarificationText ?? "Eroare: Nu am primit un răspuns.",
+                content: data.clarificationText ?? "Eroare: Nu am primit un răspuns.",
               },
             ]);
           } else {
@@ -203,7 +198,7 @@ function LessonBrowserPage() {
             { role: "assistant", content: `Eroare de rețea: ${error.message}` },
           ]);
         },
-      }
+      },
     );
   };
 
@@ -212,7 +207,9 @@ function LessonBrowserPage() {
   return (
     <div className="max-w-5xl mx-auto p-4 md:p-8 space-y-6">
       <div className="text-center space-y-2 mb-8">
-        <h1 className="text-5xl md:text-6xl font-bold retro">📚 Browser de Lecții</h1>
+        <h1 className="text-5xl md:text-6xl font-bold retro">
+          📚 Browser de Lecții
+        </h1>
         <p className="text-lg text-muted-foreground">
           Selectează o lecție pentru a începe să înveți
         </p>
@@ -243,7 +240,7 @@ function LessonBrowserPage() {
                 <SelectValue placeholder="Selectează o lecție..." />
               </SelectTrigger>
               <SelectContent>
-                {lessons.map((lesson: Lesson, index: number) => (
+                {lessons.map((lesson: Lesson) => (
                   <SelectItem key={lesson.title} value={lesson.title}>
                     {lesson.title}
                   </SelectItem>
@@ -253,9 +250,7 @@ function LessonBrowserPage() {
           ) : (
             <Alert variant="destructive">
               <AlertTitle>Eroare</AlertTitle>
-              <AlertDescription>
-                Nu s-au putut încărca lecțiile.
-              </AlertDescription>
+              <AlertDescription>Nu s-au putut încărca lecțiile.</AlertDescription>
             </Alert>
           )}
         </CardContent>
@@ -271,12 +266,15 @@ function LessonBrowserPage() {
                 🎨 Personalizează Lecția
               </CardTitle>
               <CardDescription className="text-base">
-                Cum ai vrea să fie această lecție? (Ex: "mai simplă", "pentru un
-                copil", "mai detaliată")
+                Cum ai vrea să fie această lecție? (Ex: "mai simplă", "pentru un copil",
+                "mai detaliată")
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <form onSubmit={handlePersonalizeSubmit} className="flex flex-col md:flex-row gap-3">
+              <form
+                onSubmit={handlePersonalizeSubmit}
+                className="flex flex-col md:flex-row gap-6"
+              >
                 <Input
                   id="stylePrompt"
                   value={stylePrompt}
@@ -287,11 +285,11 @@ function LessonBrowserPage() {
                 <Button
                   type="submit"
                   disabled={personalizeMutation.isPending}
-                  className="h-12 px-8 font-semibold"
+                  className="h-11 px-8 font-semibold"
                 >
                   {personalizeMutation.isPending
-                    ? "⏳ Se personalizează..."
-                    : "✨ Personalizează"}
+                    ? "Se personalizează..."
+                    : "Personalizează"}
                 </Button>
               </form>
             </CardContent>
@@ -300,18 +298,13 @@ function LessonBrowserPage() {
           <Card className="shadow-lg">
             <CardHeader className="space-y-3">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-3xl">📝 {selectedLesson.title}</CardTitle>
+                <CardTitle className="text-3xl">
+                  📝 {selectedLesson.title}
+                </CardTitle>
               </div>
-              {personalizeMutation.data?.success && (
-                <Alert variant="default" className="bg-green-100 dark:bg-green-900/20 border-green-500">
-                  <AlertDescription className="flex items-center gap-2">
-                    <span>✅</span>
-                    <span>Textul a fost actualizat cu stilul tău!</span>
-                  </AlertDescription>
-                </Alert>
-              )}
               <CardDescription className="text-base">
-                💡 <strong>Sfat:</strong> Selectează orice text pentru a cere clarificări AI
+                💡 <strong>Sfat:</strong> Selectează orice text pentru a cere
+                clarificări AI
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -320,10 +313,7 @@ function LessonBrowserPage() {
                   onMouseUp={handleTextSelection}
                   className="prose prose-lg dark:prose-invert max-w-none cursor-text select-text"
                 >
-                  <Streamdown
-                    remarkPlugins={[remarkMath]}
-                    rehypePlugins={[rehypeKatex]}
-                  >
+                  <Streamdown remarkPlugins={[remarkMath]} rehypePlugins={[rehypeKatex]}>
                     {displayedText}
                   </Streamdown>
                 </article>
@@ -393,17 +383,12 @@ function LessonBrowserPage() {
                   </ScrollArea>
 
                   {/* Input Form */}
-                  <form
-                    onSubmit={handleClarificationSubmit}
-                    className="border-t pt-4"
-                  >
+                  <form onSubmit={handleClarificationSubmit} className="border-t pt-4">
                     <div className="flex gap-2">
                       <Textarea
                         id="clarificationQuestion"
                         value={clarificationQuestion}
-                        onChange={(e) =>
-                          setClarificationQuestion(e.target.value)
-                        }
+                        onChange={(e) => setClarificationQuestion(e.target.value)}
                         placeholder="Pune o întrebare..."
                         className="flex-1 min-h-[60px] max-h-[120px]"
                         onKeyDown={(e) => {
@@ -416,8 +401,7 @@ function LessonBrowserPage() {
                       <Button
                         type="submit"
                         disabled={
-                          clarificationMutation.isPending ||
-                          !clarificationQuestion.trim()
+                          clarificationMutation.isPending || !clarificationQuestion.trim()
                         }
                         className="self-end"
                       >
@@ -425,8 +409,7 @@ function LessonBrowserPage() {
                       </Button>
                     </div>
                     <p className="text-xs text-muted-foreground mt-2">
-                      Apasă Enter pentru a trimite, Shift+Enter pentru linie
-                      nouă
+                      Apasă Enter pentru a trimite, Shift+Enter pentru linie nouă
                     </p>
                   </form>
                 </DialogContent>

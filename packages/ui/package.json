@@ -26,6 +26,7 @@
     "radix-ui": "^1.4.3",
     "react": "catalog:react",
     "react-dom": "catalog:react",
+    "recharts": "^2.15.3",
     "tailwind-merge": "catalog:styling"
   },
   "devDependencies": {
