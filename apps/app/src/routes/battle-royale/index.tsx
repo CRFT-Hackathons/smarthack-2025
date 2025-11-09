@@ -519,7 +519,7 @@ function BattleRoyalePage() {
             {/* Left Sidebar - Players */}
             <div className="lg:col-span-1">
               <Card className="border-[3px] border-primary">
-                <CardHeader className="pb-4 bg-primary/10 border-b-[3px] border-border">
+                <CardHeader className="pb-4 border-b-[3px] border-border">
                   <div className="flex items-center justify-between">
                     <CardTitle className="text-lg retro">🏆 Players</CardTitle>
                     <div className="text-sm font-bold px-3 py-1 bg-primary text-primary-foreground rounded-lg">
@@ -545,7 +545,7 @@ function BattleRoyalePage() {
               <Card className="border-[3px] border-accent">
                 <CardHeader className="bg-accent/10 border-b-[3px] border-border">
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-sm font-bold text-accent">
+                    <span className="text-sm font-bold">
                       ❓ Question {currentQuestionIndex + 1} / {quiz.length}
                     </span>
                     <span className="text-sm font-bold text-muted-foreground">
@@ -553,12 +553,12 @@ function BattleRoyalePage() {
                     </span>
                   </div>
                   <Progress value={progress} className="h-2 mb-4" />
-                  <CardTitle className="text-xl text-center leading-tight">
+                  <CardTitle className="text-xl text-center leading-tight mb-6">
                     {quiz[currentQuestionIndex].question}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="pt-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     {quiz[currentQuestionIndex].possibleAnswers.map(
                       (answer) => (
                         <Button
@@ -578,7 +578,7 @@ function BattleRoyalePage() {
 
               {/* Battle Log */}
               <Card className="border-[3px] border-destructive">
-                <CardHeader className="pb-3 bg-destructive/10 border-b-[3px] border-border">
+                <CardHeader className="pb-3 border-b-[3px] border-border">
                   <CardTitle className="text-base retro flex items-center gap-2">
                     📜 Battle Log
                   </CardTitle>
