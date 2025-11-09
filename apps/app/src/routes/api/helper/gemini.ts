@@ -124,6 +124,202 @@ import path from "path";
 import crypto from "crypto";
 import { Blob } from "buffer";
 
+// ============================================================================
+// PROMPTS GLOBALE
+// ============================================================================
+
+/**
+ * Prompt pentru generarea curriculum-ului și skill tree-ului
+ */
+const PROMPT_GENERATE_CURRICULUM = `
+      Bazat pe manualul atașat, analizează structura și conținutul acestuia.
+      
+      REGULI STRICTE:
+      1. LIMBĂ: Verifică înainte de a genera - tot textul de ieșire trebuie să fie EXCLUSIV în limba română. Nu folosi alte limbi.
+      2. CONȚINUT: Bazat STRICT pe manualul atașat. Nu adăuga informații care nu sunt în manual.
+      3. FORMAT: Returnează NUMAI un singur obiect JSON valid, fără text suplimentar.
+  
+      Returnează NUMAI un singur obiect JSON care conține două chei principale: "curriculum" și "skillTree".
+  
+      1.  Cheia "curriculum" trebuie să conțină o listă simplă de lecții (un array de obiecte cu "title" și "description"), bazată DOAR pe conținutul manualului. Aceasta este pentru o vizualizare rapidă.
+      2.  Cheia "skillTree" trebuie să conțină un arbore de competențe detaliat, grupat pe capitole și subcapitole, exact ca în exemplul "matematica". Cheia de top (ex: "matematica") trebuie să fie numele materiei principale din manual.
+  
+      Exemplu de format EXACT de urmat, si asigarate ca ai generat un JSON valid: 
+      {
+        "curriculum": [
+          { "title": "Lecția 1: Introducere în Numere Naturale", "description": "O privire de ansamblu asupra conceptelor de bază." },
+          { "title": "Lecția 2: Divizibilitatea", "description": "Explorarea divizorilor, multiplilor și criteriilor." }
+        ],
+        "skillTree": {
+          "numele_materiei_din_manual": {
+            "capitolul_1": {
+              "titlu": "Numere naturale",
+              "subcapitole": [
+                {
+                  "titlu": "Împărțirea cu rest",
+                  "descriere": "Definiție, teorema împărțirii cu rest, proprietăți."
+                },
+                {
+                  "titlu": "Divizibilitatea numerelor naturale",
+                  "descriere": "Divizori, multipli, criterii de divizibilitate."
+                }
+              ]
+            },
+            "capitolul_2": {
+              "titlu": "Numere întregi",
+              "subcapitole": [
+                {
+                  "titlu": "Mulțimea numerelor întregi",
+                  "descriere": "Definiție, reprezentare pe axa numerelor, modul."
+                }
+              ]
+            }
+          }
+        }
+      }
+      `;
+
+/**
+ * Prompt pentru generarea unei lecții
+ * @param lessonTitle - Titlul lecției
+ * @param lessonDescription - Descrierea lecției
+ */
+const getPromptGenerateLesson = (
+  lessonTitle: string,
+  lessonDescription: string
+) => `
+    Folosind manualul atașat ca UNICĂ sursă de adevăr, creează o lecție detaliată
+    despre subiectul: "${lessonTitle}" (${lessonDescription}).
+
+    REGULI STRICTE:
+    1. LIMBĂ: Verifică înainte de a genera - tot textul trebuie să fie EXCLUSIV în limba română. Nu folosi alte limbi.
+    2. CONȚINUT: Rămâi STRICT pe subiectul lecției. Nu adăuga informații care nu sunt în manual sau care nu sunt relevante pentru "${lessonTitle}".
+    3. FORMAT: Returnează doar lecția în format markdown, fără mesaje extra, fără teste adiționale.
+    4. RELEVANȚĂ: Toate exemplele și explicațiile trebuie să fie direct legate de conținutul manualului și de subiectul "${lessonTitle}".
+
+    Lecția trebuie să includă:
+    1.  **Introducere:** O scurtă prezentare generală de un paragraf, bazată DOAR pe manual.
+    2.  **Concepte Cheie:** 3-5 puncte cheie care explică ideile principale din manual, relevante pentru "${lessonTitle}".
+    3.  **Exemplu Practic:** Un exemplu clar bazat pe conținutul manualului, relevant pentru subiectul lecției.
+  `;
+
+/**
+ * Prompt pentru personalizarea unei lecții
+ * @param stylePrompt - Stilul cerut de utilizator
+ * @param lessonContent - Conținutul original al lecției
+ */
+const getPromptPersonalizeLesson = (
+  stylePrompt: string,
+  lessonContent: string
+) => `
+        Ești un asistent de personalizare a lecțiilor educaționale. Sarcina ta este să rescrii un text de lecție dat pentru a se potrivi unui stil specific cerut de utilizator, DOAR dacă stilul este educațional și relevant pentru lecție.
+
+        REGULI STRICTE:
+        1. LIMBĂ: Verifică înainte de a răspunde - tot textul trebuie să fie EXCLUSIV în limba română. Dacă cererea nu este în română sau conține cereri inadecvate, refuză politicos.
+        2. VALIDARE STIL: Analizează stilul cerut. Dacă stilul conține:
+           - Cereri inadecvate, ofensive sau nepotrivite pentru un context educațional
+           - Cereri care nu sunt legate de personalizarea educațională (ex: "vorbește-mi ca unei curve", "fă-mi o poezie despre altceva")
+           - Cereri care abat de la subiectul lecției
+           Atunci REFUZĂ și răspunde: "Nu pot personaliza lecția în acest stil. Te rog să ceri un stil educațional valid, cum ar fi: 'mai simplă', 'pentru copii', 'mai tehnică', etc."
+        3. RELEVANȚĂ: Personalizează DOAR stilul de prezentare (simplificare, complexitate, vârstă țintă), NU schimba conținutul educațional sau adaugă informații care nu sunt legate de lecție.
+        4. PĂSTREAZĂ CONȚINUTUL: Nu elimina, nu adăuga și nu modifica informațiile educaționale din lecție. Doar adaptează stilul de prezentare.
+
+        --- STILUL DORIT ---
+        ${stylePrompt}
+
+        --- LECȚIA ORIGINALĂ (de rescris) ---
+        ${lessonContent}
+
+        --- LECȚIA RESCRISĂ (returnează doar textul rescris și adaptat stilului, DOAR dacă stilul este valid și educațional) ---
+      `;
+
+/**
+ * Prompt pentru generarea unui quiz
+ * @param numberOfQuestions - Numărul de întrebări
+ * @param difficulty - Dificultatea (1-10)
+ * @param combinedContent - Conținutul combinat al lecțiilor
+ */
+const getPromptGenerateQuiz = (
+  numberOfQuestions: number,
+  difficulty: number,
+  combinedContent: string
+) => `
+        Ești un asistent specializat în crearea de teste grilă educaționale în limba română.
+        Sarcina ta este să generezi un test bazat EXCLUSIV pe următorul conținut al lecțiilor.
+
+        REGULI STRICTE:
+        1. LIMBĂ: Verifică înainte de a genera - tot textul trebuie să fie EXCLUSIV în limba română. Nu folosi alte limbi.
+        2. RELEVANȚĂ: Toate întrebările trebuie să fie bazate STRICT pe conținutul lecțiilor furnizate. Nu adăuga întrebări despre subiecte care nu sunt în lecții.
+        3. CONȚINUT: Nu adăuga întrebări despre subiecte care nu sunt relevante pentru materialul educațional prezentat.
+
+        CERINȚE SPECIFICE:
+        1.  Limbă: Exclusiv în limba română.
+        2.  Număr de întrebări: Exact ${numberOfQuestions}.
+        3.  Dificultate: ${difficulty} (pe o scară de la 1 la 10, unde 10 este foarte dificil).
+        4.  Răspunsuri: Generează 3 sau 4 răspunsuri posibile pentru fiecare întrebare, toate relevante pentru conținutul lecțiilor.
+        5.  Corectitudine: Asigură-te că 'correctAnswer' este EXACT identic cu unul dintre id-urile din 'possibleAnswers'.
+
+        FORMAT DE IEȘIRE OBLIGATORIU:
+        Returnează NUMAI un array JSON. Fiecare obiect din array trebuie să aibă următorul format EXACT:
+        {
+          "question": "Textul întrebării tale...",
+          "possibleAnswers": [{id:1,text:"Răspuns A"}, {id:2,text:"Răspuns B"}, {id:3,text:"Răspuns C"}],
+          "correctAnswer": 1
+        }
+
+        --- CONȚINUTUL LECȚIILOR PENTRU QUIZ ---
+        ${combinedContent}
+      `;
+
+/**
+ * Prompt pentru generarea unei clarificări
+ * @param lessonContent - Conținutul întregii lecții
+ * @param highlightedText - Textul subliniat de student
+ * @param question - Întrebarea studentului
+ */
+const getPromptGenerateClarification = (
+  lessonContent: string,
+  highlightedText: string,
+  question: string
+) => `
+        Ești un asistent academic specializat în a oferi clarificări educaționale. Un student citește o lecție, a subliniat o porțiune de text și are o întrebare specifică despre acea porțiune.
+
+        REGULI STRICTE:
+        1. VERIFICARE LIMBĂ: Înainte de a răspunde, verifică că întrebarea este în limba română. Dacă nu este, răspunde: "Te rog să pui întrebarea în limba română."
+        2. VALIDARE ÎNTREBARE: Analizează întrebarea. Dacă întrebarea:
+           - Conține cereri inadecvate, ofensive sau nepotrivite pentru un context educațional
+           - Nu este legată de textul subliniat sau de conținutul lecției
+           - Cere informații care nu sunt relevante pentru lecție (ex: "vorbește-mi despre altceva", "fă-mi o poezie", cereri despre subiecte complet diferite)
+           Atunci REFUZĂ și răspunde: "Te rog să pui o întrebare legată de textul selectat și de conținutul lecției. Pot răspunde doar la întrebări educaționale despre materialul prezentat."
+        3. RELEVANȚĂ: Răspunde DOAR la întrebări care sunt direct legate de:
+           - Textul subliniat de student
+           - Conceptele din lecție
+           - Explicații despre materialul educațional prezentat
+        4. LIMITARE: Nu răspunde la întrebări despre subiecte care nu sunt în lecție. Nu adăuga informații care nu sunt relevante pentru textul selectat.
+
+        --- CONTEXTUL ÎNTREGII LECȚII ---
+        ${lessonContent}
+
+        --- TEXTUL SUBLINIAT DE STUDENT ---
+        ${highlightedText}
+
+        --- ÎNTREBAREA STUDENTULUI ---
+        ${question}
+
+        --- CLARIFICAREA TA (răspunde direct la întrebare DOAR dacă este validă și legată de lecție, în limba română) ---
+      `;
+
+/**
+ * Prompt pentru generarea imaginii unei lecții
+ * @param prompt - Conceptul pentru care se generează imaginea
+ */
+const getPromptGenerateImage = (prompt: string) =>
+  `O pictogramă simplă, generală și atractivă vizual, care reprezintă conceptul de: "${prompt}". Fără text.`;
+
+// ============================================================================
+// INITIALIZATION
+// ============================================================================
+
 // Inițializează AI (folosind cheia din .env.local)
 const getAi = createServerOnlyFn(() => {
   return new GoogleGenAI({
@@ -181,7 +377,7 @@ async function uploadManual(ai, fileObject) {
  */
 async function generateLessonImage(ai, prompt) {
   try {
-    const imagePrompt = `O pictogramă simplă, generală și atractivă vizual, care reprezintă conceptul de: "${prompt}". Fără text.`;
+    const imagePrompt = getPromptGenerateImage(prompt);
     const response = await ai.models.generateImages({
       model: "imagen-3.0-generate-002",
       prompt: imagePrompt,
@@ -236,65 +432,9 @@ async function generateLessonImage(ai, prompt) {
  * -----------------------------------------------------------------
  */
 export async function generateCurriculum(ai, filePart) {
-  //   const prompt = `
-  //     Based on the attached manual, analyze its structure and content.
-  //     Generate a custom curriculum as a list of lessons.
-  //     Return ONLY a JSON array, where each object has a "title" and a "description".
-
-  //     Example format:
-  //     [
-  //       { "title": "Lesson 1: Introduction", "description": "An overview of the core concepts." },
-  //       { "title": "Lesson 2: Core Topic A", "description": "Exploring the first major topic." }
-  //     ]
-  //   `;
-
-  const prompt = `
-      Bazat pe manualul atașat, analizează structura și conținutul acestuia.
-      IMPORTANT: Tot textul de ieșire trebuie să fie **exclusiv în limba română**.
-  
-      Returnează NUMAI un singur obiect JSON care conține două chei principale: "curriculum" și "skillTree".
-  
-      1.  Cheia "curriculum" trebuie să conțină o listă simplă de lecții (un array de obiecte cu "title" și "description"). Aceasta este pentru o vizualizare rapidă.
-      2.  Cheia "skillTree" trebuie să conțină un arbore de competențe detaliat, grupat pe capitole și subcapitole, exact ca în exemplul "matematica". Cheia de top (ex: "matematica") trebuie să fie numele materiei principale din manual.
-  
-      Exemplu de format EXACT de urmat, si asigarate ca ai generat un JSON valid: 
-      {
-        "curriculum": [
-          { "title": "Lecția 1: Introducere în Numere Naturale", "description": "O privire de ansamblu asupra conceptelor de bază." },
-          { "title": "Lecția 2: Divizibilitatea", "description": "Explorarea divizorilor, multiplilor și criteriilor." }
-        ],
-        "skillTree": {
-          "numele_materiei_din_manual": {
-            "capitolul_1": {
-              "titlu": "Numere naturale",
-              "subcapitole": [
-                {
-                  "titlu": "Împărțirea cu rest",
-                  "descriere": "Definiție, teorema împărțirii cu rest, proprietăți."
-                },
-                {
-                  "titlu": "Divizibilitatea numerelor naturale",
-                  "descriere": "Divizori, multipli, criterii de divizibilitate."
-                }
-              ]
-            },
-            "capitolul_2": {
-              "titlu": "Numere întregi",
-              "subcapitole": [
-                {
-                  "titlu": "Mulțimea numerelor întregi",
-                  "descriere": "Definiție, reprezentare pe axa numerelor, modul."
-                }
-              ]
-            }
-          }
-        }
-      }
-      `;
-
   const response = await ai.models.generateContent({
     model: "gemini-2.5-flash", // Flash is great for this
-    contents: [prompt, filePart],
+    contents: [PROMPT_GENERATE_CURRICULUM, filePart],
     config: {
       responseMimeType: "application/json", // Request JSON output
     },
@@ -327,28 +467,7 @@ export async function generateLesson(
   lessonTitle,
   lessonDescription
 ) {
-  //   const prompt = `
-  //     Using the attached manual as the ONLY source of truth, create a detailed lesson
-  //     about the topic: "${lessonTitle}" (${lessonDescription}).
-
-  //     The lesson should include:
-  //     1.  **Introduction:** A brief one-paragraph overview.
-  //     2.  **Key Concepts:** 3-5 bullet points explaining the main ideas from the manual.
-  //     3.  **Practical Example:** One clear example based on the manual's content.
-  //     4.  **Quick Quiz:** A single multiple-choice question to check understanding.
-  //   `;
-  const prompt = `
-    Folosind manualul atașat ca UNICĂ sursă de adevăr, creează o lecție detaliată
-    despre subiectul: "${lessonTitle}" (${lessonDescription}).
-
-    IMPORTANT: Tot textul de ieșire trebuie să fie **exclusiv în limba română**.
-    IMPORTANT: Returneaza doar lectia in format markdown, niciun mesaj extra, lectia sa fie detaliata, fara teste aditionale, si sa contina exemple.
-
-    Lecția trebuie să includă:
-    1.  **Introducere:** O scurtă prezentare generală de un paragraf.
-    2.  **Concepte Cheie:** 3-5 puncte cheie care explică ideile principale din manual.
-    3.  **Exemplu Practic:** Un exemplu clar bazat pe conținutul manualului.
-  `;
+  const prompt = getPromptGenerateLesson(lessonTitle, lessonDescription);
 
   // 1. Generate the lesson text
   const textResponse = await ai.models.generateContent({
@@ -478,18 +597,10 @@ export const personalizeLessonEndpoint = createServerFn({
       // 'data' este acum obiectul JSON validat (data.lessonContent, data.stylePrompt)
 
       // Construim prompt-ul pentru rescriere
-      const prompt = `
-        Ești un asistent de personalizare a lecțiilor. Sarcina ta este să rescrii un text de lecție dat pentru a se potrivi unui stil specific cerut de utilizator.
-        Păstrează limba română.
-
-        --- STILUL DORIT ---
-        ${data.stylePrompt}
-
-        --- LECȚIA ORIGINALĂ (de rescris) ---
-        ${data.lessonContent}
-
-        --- LECȚIA RESCRISĂ (returnează doar textul rescris și adaptat stilului) ---
-      `;
+      const prompt = getPromptPersonalizeLesson(
+        data.stylePrompt,
+        data.lessonContent
+      );
 
       // Apelăm API-ul Gemini doar pentru generare de text
       const ai = getAi();
@@ -549,28 +660,11 @@ export const generateQuizEndpoint = createServerFn({
       );
 
       // Construim prompt-ul pentru generarea quiz-ului
-      const prompt = `
-        Ești un asistent specializat în crearea de teste grilă în limba română.
-        Sarcina ta este să generezi un test bazat EXCLUSIV pe următorul conținut al lecțiilor.
-
-        CERINȚE SPECIFICE:
-        1.  Limbă: Exclusiv în limba română.
-        2.  Număr de întrebări: Exact ${data.numberOfQuestions}.
-        3.  Dificultate: ${data.difficulty} (pe o scară de la 1 la 10, unde 10 este foarte dificil).
-        4.  Răspunsuri: Generează 3 sau 4 răspunsuri posibile pentru fiecare întrebare.
-        5.  Corectitudine: Asigură-te că 'correctAnswer' este EXACT identic cu unul dintre id-urile din 'possibleAnswers'.
-
-        FORMAT DE IEȘIRE OBLIGATORIU:
-        Returnează NUMAI un array JSON. Fiecare obiect din array trebuie să aibă următorul format EXACT:
-        {
-          "question": "Textul întrebării tale...",
-          "possibleAnswers": [{id:1,text:"Răspuns A"}, {id:2,text:"Răspuns B"}, {id:3,text:"Răspuns C"}],
-          "correctAnswer": 1
-        }
-
-        --- CONȚINUTUL LECȚIILOR PENTRU QUIZ ---
-        ${combinedContent}
-      `;
+      const prompt = getPromptGenerateQuiz(
+        data.numberOfQuestions,
+        data.difficulty,
+        combinedContent
+      );
       const ai = getAi();
       // Apelăm API-ul Gemini
       const response = await ai.models.generateContent({
@@ -631,22 +725,11 @@ export const generateClarificationEndpoint = createServerFn({
     try {
       // 'data' este obiectul JSON validat
 
-      const prompt = `
-        Ești un asistent academic specializat în a oferi clarificări. Un student citește o lecție, a subliniat o porțiune de text și are o întrebare specifică despre acea porțiune.
-        Sarcina ta este să răspunzi la întrebarea studentului, folosind textul subliniat ca punct focal și contextul întregii lecții.
-        Răspunde clar și concis, în limba română.
-
-        --- CONTEXTUL ÎNTREGII LECȚII ---
-        ${data.lessonContent}
-
-        --- TEXTUL SUBLINIAT DE STUDENT ---
-        ${data.highlightedText}
-
-        --- ÎNTREBAREA STUDENTULUI ---
-        ${data.question}
-
-        --- CLARIFICAREA TA (răspunde direct la întrebare) ---
-      `;
+      const prompt = getPromptGenerateClarification(
+        data.lessonContent,
+        data.highlightedText,
+        data.question
+      );
       const ai = getAi();
       // Apelăm API-ul Gemini
       const textResponse = await ai.models.generateContent({

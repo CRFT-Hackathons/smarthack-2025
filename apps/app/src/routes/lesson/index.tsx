@@ -27,6 +27,13 @@ import { Input } from "../../components/ui/8bit/input";
 import { Textarea } from "../../components/ui/8bit/textarea";
 import { ScrollArea } from "../../components/ui/8bit/scroll-area";
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../../components/ui/8bit/select";
+import {
   Alert,
   AlertDescription,
   AlertTitle,
@@ -227,23 +234,21 @@ function LessonBrowserPage() {
         <CardContent>
           {lessons && lessons.length > 0 ? (
             <Select
-              value={selectedLesson?.title || ""}
+              value={selectedLesson?.title ?? ""}
               onValueChange={(value) => {
                 const lesson = lessons.find((l) => l.title === value);
-                if (lesson) handleLessonSelect(lesson);
+                if (lesson) {
+                  handleLessonSelect(lesson);
+                }
               }}
             >
-              <SelectTrigger className="h-14 text-lg font-semibold">
-                <SelectValue placeholder="📖 Selectează o lecție..." />
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="Selectează o lecție..." />
               </SelectTrigger>
               <SelectContent>
-                {lessons.map((lesson: Lesson) => (
-                  <SelectItem
-                    key={lesson.title}
-                    value={lesson.title}
-                    className="text-base font-medium py-3"
-                  >
-                    📖 {lesson.title}
+                {lessons.map((lesson: Lesson, index: number) => (
+                  <SelectItem key={lesson.title} value={lesson.title}>
+                    {lesson.title}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -350,7 +355,7 @@ function LessonBrowserPage() {
                               player={true}
                               avatarFallback="AI"
                               avatarSrc="https://imgcdn.stablediffusionweb.com/2024/9/12/3e17fdb4-90a1-434c-83cc-d827a0e91fdf.jpg"
-                              title="Relu"
+                              title="ReLu"
                               description={
                                 <div className="prose prose-sm max-w-none dark:prose-invert">
                                   <Streamdown>{message.content}</Streamdown>
@@ -373,7 +378,7 @@ function LessonBrowserPage() {
                           player={true}
                           avatarSrc="https://imgcdn.stablediffusionweb.com/2024/9/12/3e17fdb4-90a1-434c-83cc-d827a0e91fdf.jpg"
                           avatarFallback="AI"
-                          title="Relu"
+                          title="ReLu"
                           description="Se gândește..."
                         />
                       )}
