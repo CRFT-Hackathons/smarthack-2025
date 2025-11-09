@@ -519,7 +519,7 @@ export function SidebarMenuButton({
 
   return (
     <Tooltip.Root>
-      <Tooltip.Trigger>{button}</Tooltip.Trigger>
+      <Tooltip.Trigger render={button} />
       <Tooltip.Popup
         side="right"
         align="center"
