@@ -1,6 +1,6 @@
 // app/routes/lesson.tsx (sau cum se numește fișierul tău)
-import { createFileRoute } from "@tanstack/react-router";
-import { useState, useEffect, useRef } from "react";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useState, useEffect, useRef, useMemo } from "react";
 import React from "react";
 
 // --- Import lessons data directly ---
@@ -20,19 +20,13 @@ import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from "../../components/ui/8bit/card";
 import { Input } from "../../components/ui/8bit/input";
 import { Textarea } from "../../components/ui/8bit/textarea";
 import { ScrollArea } from "../../components/ui/8bit/scroll-area";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../../components/ui/8bit/select";
 import {
   Alert,
   AlertDescription,
@@ -62,15 +56,19 @@ interface Lesson {
   image: string | null;
 }
 
+// --- CHEIE PENTRU LOCALSTORAGE ---
+const LESSONS_READ_KEY = "lessonsRead"; // Cheie unică pentru localStorage
+
 // --- Componenta Principală a Paginii ---
 
 function LessonBrowserPage() {
   const lessons = lessonsData as Lesson[];
+  const navigate = useNavigate();
 
   const personalizeMutation = usePersonalizeLesson();
   const clarificationMutation = useGenerateClarification();
 
-  // --- State-uri (neschimbate) ---
+  // --- State-uri ---
   const [selectedLesson, setSelectedLesson] = useState<Lesson | null>(null);
   const [displayedText, setDisplayedText] = useState<string | null>(null);
   const [stylePrompt, setStylePrompt] = useState("");
@@ -82,7 +80,37 @@ function LessonBrowserPage() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
-  // Scroll to bottom whenever conversation history changes
+  // --- STATE PENTRU LECȚII CITITE ---
+  const [readLessons, setReadLessons] = useState<Set<string>>(new Set());
+
+  // --- Efecte pentru Sincronizarea cu LocalStorage ---
+  useEffect(() => {
+    try {
+      const storedData = localStorage.getItem(LESSONS_READ_KEY);
+      if (storedData) {
+        setReadLessons(new Set(JSON.parse(storedData)));
+      }
+    } catch (e) {
+      console.error("Failed to parse lessonsRead from localStorage", e);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (readLessons.size > 0 || localStorage.getItem(LESSONS_READ_KEY)) {
+      localStorage.setItem(
+        LESSONS_READ_KEY,
+        JSON.stringify(Array.from(readLessons))
+      );
+    }
+  }, [readLessons]);
+
+  // --- Verifică dacă toate lecțiile sunt citite ---
+  const allLessonsRead = useMemo(() => {
+    if (!lessons || lessons.length === 0) return false;
+    return lessons.length > 0 && readLessons.size === lessons.length;
+  }, [readLessons, lessons]);
+
+  // Scroll to bottom
   useEffect(() => {
     if (scrollAreaRef.current) {
       const scrollContainer = scrollAreaRef.current.querySelector(
@@ -105,6 +133,14 @@ function LessonBrowserPage() {
     setDialogOpen(false);
     personalizeMutation.reset();
     clarificationMutation.reset();
+    // Nu mai marcăm automat ca citit
+  };
+
+  // HANDLER NOU: Pentru butonul de marcare
+  const handleMarkAsRead = () => {
+    if (selectedLesson) {
+      setReadLessons((prevSet) => new Set(prevSet).add(selectedLesson.title));
+    }
   };
 
   const handlePersonalizeSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -135,22 +171,16 @@ function LessonBrowserPage() {
     );
   };
 
-  /**
-   * --- MODIFICAT ---
-   * Apelat când utilizatorul dă drumul la mouse deasupra textului lecției
-   */
   const handleTextSelection = () => {
     const selection = window.getSelection();
     const text = selection?.toString().trim() ?? "";
 
-    // Only proceed if there's actual selected text and dialog is not already open
     if (text.length > 0 && !dialogOpen) {
       setHighlightedText(text);
       setClarificationQuestion("");
       setConversationHistory([]);
       clarificationMutation.reset();
 
-      // Use requestAnimationFrame for better performance
       requestAnimationFrame(() => {
         setDialogOpen(true);
       });
@@ -167,7 +197,6 @@ function LessonBrowserPage() {
       return;
     }
 
-    // Add user question to conversation history
     const userMessage = clarificationQuestion;
     setConversationHistory((prev) => [
       ...prev,
@@ -184,7 +213,6 @@ function LessonBrowserPage() {
       {
         onSuccess: (data) => {
           if (data.success) {
-            // Add AI response to conversation history
             setConversationHistory((prev) => [
               ...prev,
               {
@@ -215,7 +243,9 @@ function LessonBrowserPage() {
   return (
     <div className="max-w-5xl mx-auto p-4 md:p-8 space-y-6">
       <div className="text-center space-y-2 mb-8">
-        <h1 className="text-5xl md:text-6xl font-bold retro">📚 Browser de Lecții</h1>
+        <h1 className="text-5xl md:text-6xl font-bold retro">
+          📚 Browser de Lecții
+        </h1>
         <p className="text-lg text-muted-foreground">
           Selectează o lecție pentru a începe să înveți
         </p>
@@ -228,7 +258,7 @@ function LessonBrowserPage() {
             ✨ Alege o Lecție
           </CardTitle>
           <CardDescription className="text-base">
-            Selectează o lecție din listă pentru a începe
+            Lecțiile citite vor fi marcate cu ✅
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -248,6 +278,8 @@ function LessonBrowserPage() {
               <SelectContent>
                 {lessons.map((lesson: Lesson, index: number) => (
                   <SelectItem key={lesson.title} value={lesson.title}>
+                    {/* --- Indicatorul vizual ✅ --- */}
+                    {readLessons.has(lesson.title) ? "✅ " : "⏳ "}
                     {lesson.title}
                   </SelectItem>
                 ))}
@@ -279,7 +311,10 @@ function LessonBrowserPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <form onSubmit={handlePersonalizeSubmit} className="flex flex-col md:flex-row gap-3">
+              <form
+                onSubmit={handlePersonalizeSubmit}
+                className="flex flex-col md:flex-row gap-3"
+              >
                 <Input
                   id="stylePrompt"
                   value={stylePrompt}
@@ -300,13 +335,19 @@ function LessonBrowserPage() {
             </CardContent>
           </Card>
 
+          {/* --- 3. Previewer-ul de Lecție --- */}
           <Card className="shadow-lg">
             <CardHeader className="space-y-3">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-3xl">📝 {selectedLesson.title}</CardTitle>
+                <CardTitle className="text-3xl">
+                  📝 {selectedLesson.title}
+                </CardTitle>
               </div>
               {personalizeMutation.data?.success && (
-                <Alert variant="default" className="bg-green-100 dark:bg-green-900/20 border-green-500">
+                <Alert
+                  variant="default"
+                  className="bg-green-100 dark:bg-green-900/20 border-green-500"
+                >
                   <AlertDescription className="flex items-center gap-2">
                     <span>✅</span>
                     <span>Textul a fost actualizat cu stilul tău!</span>
@@ -314,7 +355,8 @@ function LessonBrowserPage() {
                 </Alert>
               )}
               <CardDescription className="text-base">
-                💡 <strong>Sfat:</strong> Selectează orice text pentru a cere clarificări AI
+                💡 <strong>Sfat:</strong> Selectează orice text pentru a cere
+                clarificări AI
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -425,8 +467,47 @@ function LessonBrowserPage() {
                 </DialogContent>
               </Dialog>
             </CardContent>
+
+            {/* --- BUTONUL NOU DE MARCARE --- */}
+            <CardFooter className="flex justify-end border-t pt-6">
+              <Button
+                variant={
+                  readLessons.has(selectedLesson.title) ? "outline" : "default"
+                }
+                disabled={readLessons.has(selectedLesson.title)}
+                onClick={handleMarkAsRead}
+                className="font-semibold"
+              >
+                {readLessons.has(selectedLesson.title)
+                  ? "✅ Lecție Terminată"
+                  : "Marchează ca Terminat"}
+              </Button>
+            </CardFooter>
           </Card>
         </>
+      )}
+
+      {/* --- 4. BUTONUL BOSS BATTLE --- */}
+      {allLessonsRead && (
+        <Card className="shadow-lg border-4 border-red-500 bg-red-100/20 dark:bg-red-900/20">
+          <CardHeader>
+            <CardTitle className="text-3xl text-center text-red-700 dark:text-red-400 retro">
+              ☠️ TOATE LECȚIILE COMPLETATE! ☠️
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-col items-center gap-4">
+            <p className="text-lg text-center font-semibold">
+              Ești gata pentru provocarea finală?
+            </p>
+            <Button
+              variant="destructive"
+              className="px-16 py-8 text-2xl font-bold retro animate-pulse"
+              onClick={() => navigate({ to: "/boss-battle/matematica" })}
+            >
+              🔥 BOSS BATTLE 🔥
+            </Button>
+          </CardContent>
+        </Card>
       )}
     </div>
   );

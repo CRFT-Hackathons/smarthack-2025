@@ -32,6 +32,8 @@ import { Route as dashboardIndexRouteImport } from './routes/(dashboard)/index'
 import { Route as authSignUpRouteImport } from './routes/(auth)/sign-up'
 import { Route as authSignInRouteImport } from './routes/(auth)/sign-in'
 import { Route as authForgotPasswordRouteImport } from './routes/(auth)/forgot-password'
+import { Route as BossBattleSubjectLayoutRouteImport } from './routes/boss-battle.$subject/layout'
+import { Route as BossBattleSubjectIndexRouteImport } from './routes/boss-battle.$subject/index'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 
 const UiRoute = UiRouteImport.update({
@@ -147,6 +149,16 @@ const authForgotPasswordRoute = authForgotPasswordRouteImport.update({
   path: '/forgot-password',
   getParentRoute: () => authLayoutRoute,
 } as any)
+const BossBattleSubjectLayoutRoute = BossBattleSubjectLayoutRouteImport.update({
+  id: '/boss-battle/$subject',
+  path: '/boss-battle/$subject',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BossBattleSubjectIndexRoute = BossBattleSubjectIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => BossBattleSubjectLayoutRoute,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -164,6 +176,7 @@ export interface FileRoutesByFullPath {
   '/test-curriculum': typeof TestCurriculumRoute
   '/test-quiz': typeof TestQuizRoute
   '/ui': typeof UiRoute
+  '/boss-battle/$subject': typeof BossBattleSubjectLayoutRouteWithChildren
   '/forgot-password': typeof authForgotPasswordRoute
   '/sign-in': typeof authSignInRoute
   '/sign-up': typeof authSignUpRoute
@@ -176,6 +189,7 @@ export interface FileRoutesByFullPath {
   '/profile/': typeof ProfileIndexRoute
   '/quick-battle/': typeof QuickBattleIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/boss-battle/$subject/': typeof BossBattleSubjectIndexRoute
 }
 export interface FileRoutesByTo {
   '/test-curriculum': typeof TestCurriculumRoute
@@ -193,6 +207,7 @@ export interface FileRoutesByTo {
   '/profile': typeof ProfileIndexRoute
   '/quick-battle': typeof QuickBattleIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/boss-battle/$subject': typeof BossBattleSubjectIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -208,6 +223,7 @@ export interface FileRoutesById {
   '/test-curriculum': typeof TestCurriculumRoute
   '/test-quiz': typeof TestQuizRoute
   '/ui': typeof UiRoute
+  '/boss-battle/$subject': typeof BossBattleSubjectLayoutRouteWithChildren
   '/(auth)/forgot-password': typeof authForgotPasswordRoute
   '/(auth)/sign-in': typeof authSignInRoute
   '/(auth)/sign-up': typeof authSignUpRoute
@@ -220,6 +236,7 @@ export interface FileRoutesById {
   '/profile/': typeof ProfileIndexRoute
   '/quick-battle/': typeof QuickBattleIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/boss-battle/$subject/': typeof BossBattleSubjectIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -234,6 +251,7 @@ export interface FileRouteTypes {
     | '/test-curriculum'
     | '/test-quiz'
     | '/ui'
+    | '/boss-battle/$subject'
     | '/forgot-password'
     | '/sign-in'
     | '/sign-up'
@@ -246,6 +264,7 @@ export interface FileRouteTypes {
     | '/profile/'
     | '/quick-battle/'
     | '/api/auth/$'
+    | '/boss-battle/$subject/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/test-curriculum'
@@ -263,6 +282,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/quick-battle'
     | '/api/auth/$'
+    | '/boss-battle/$subject'
   id:
     | '__root__'
     | '/(auth)'
@@ -277,6 +297,7 @@ export interface FileRouteTypes {
     | '/test-curriculum'
     | '/test-quiz'
     | '/ui'
+    | '/boss-battle/$subject'
     | '/(auth)/forgot-password'
     | '/(auth)/sign-in'
     | '/(auth)/sign-up'
@@ -289,6 +310,7 @@ export interface FileRouteTypes {
     | '/profile/'
     | '/quick-battle/'
     | '/api/auth/$'
+    | '/boss-battle/$subject/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -304,6 +326,7 @@ export interface RootRouteChildren {
   TestCurriculumRoute: typeof TestCurriculumRoute
   TestQuizRoute: typeof TestQuizRoute
   UiRoute: typeof UiRoute
+  BossBattleSubjectLayoutRoute: typeof BossBattleSubjectLayoutRouteWithChildren
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
@@ -470,6 +493,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authForgotPasswordRouteImport
       parentRoute: typeof authLayoutRoute
     }
+    '/boss-battle/$subject': {
+      id: '/boss-battle/$subject'
+      path: '/boss-battle/$subject'
+      fullPath: '/boss-battle/$subject'
+      preLoaderRoute: typeof BossBattleSubjectLayoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/boss-battle/$subject/': {
+      id: '/boss-battle/$subject/'
+      path: '/'
+      fullPath: '/boss-battle/$subject/'
+      preLoaderRoute: typeof BossBattleSubjectIndexRouteImport
+      parentRoute: typeof BossBattleSubjectLayoutRoute
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -589,6 +626,20 @@ const QuickBattleLayoutRouteChildren: QuickBattleLayoutRouteChildren = {
 const QuickBattleLayoutRouteWithChildren =
   QuickBattleLayoutRoute._addFileChildren(QuickBattleLayoutRouteChildren)
 
+interface BossBattleSubjectLayoutRouteChildren {
+  BossBattleSubjectIndexRoute: typeof BossBattleSubjectIndexRoute
+}
+
+const BossBattleSubjectLayoutRouteChildren: BossBattleSubjectLayoutRouteChildren =
+  {
+    BossBattleSubjectIndexRoute: BossBattleSubjectIndexRoute,
+  }
+
+const BossBattleSubjectLayoutRouteWithChildren =
+  BossBattleSubjectLayoutRoute._addFileChildren(
+    BossBattleSubjectLayoutRouteChildren,
+  )
+
 const rootRouteChildren: RootRouteChildren = {
   authLayoutRoute: authLayoutRouteWithChildren,
   dashboardLayoutRoute: dashboardLayoutRouteWithChildren,
@@ -602,6 +653,7 @@ const rootRouteChildren: RootRouteChildren = {
   TestCurriculumRoute: TestCurriculumRoute,
   TestQuizRoute: TestQuizRoute,
   UiRoute: UiRoute,
+  BossBattleSubjectLayoutRoute: BossBattleSubjectLayoutRouteWithChildren,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport

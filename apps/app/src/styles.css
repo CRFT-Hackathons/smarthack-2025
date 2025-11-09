@@ -45,3 +45,105 @@ option:hover {
       14 0,
     pointer;
 }
+
+/* În globals.css sau retro.css */
+
+/* ... (stilurile tale .retro și .pixelated) ... */
+
+@keyframes hitEffect {
+  0%,
+  100% {
+    transform: translateX(0);
+    filter: none;
+  }
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-5px);
+  }
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(5px);
+  }
+  25%,
+  75% {
+    filter: brightness(2.5) grayscale(1); /* Flash alb */
+  }
+}
+
+.animate-hit {
+  animation: hitEffect 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease-out forwards;
+}
+
+@keyframes bounceSlow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.animate-bounce-slow {
+  animation: bounceSlow 3s infinite ease-in-out;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-100px) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.animate-confetti {
+  animation: confettiFall 5s infinite ease-in-out;
+}
+
+@keyframes glitch {
+  /* ... (definiția completă pentru glitch de mai înainte) ... */
+}
+
+.animate-glitch {
+  animation: glitch 1.5s infinite linear alternate-reverse;
+}
+
+@keyframes pulseSlow {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulseSlow 4s infinite ease-in-out;
+}
