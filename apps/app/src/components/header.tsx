@@ -5,7 +5,7 @@ import PixelarticonsAvatar from "~icons/pixelarticons/avatar";
 import PixelarticonsCoin from "~icons/pixelarticons/coin";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ThemeSelector } from "./theme-toggle";
+import { ThemeSelector, ThemeToggle } from "./theme-toggle";
 import { Progress } from "./ui/8bit/progress";
 import {
   Tooltip,
@@ -35,18 +35,27 @@ export default function Header() {
               <Link to="/" className="hover:text-primary transition-colors">
                 Dashboard
               </Link>
-              <a href="/lesson" className="hover:text-primary transition-colors">
+              <a
+                href="/lesson"
+                className="hover:text-primary transition-colors"
+              >
                 Courses
               </a>
-              <Link to="/practice" className="hover:text-primary transition-colors">
-                Training
+              <Link
+                to="/practice"
+                className="hover:text-primary transition-colors"
+              >
+                Practice
               </Link>
-              <Link to="/arena" className="hover:text-primary transition-colors">
+              <Link
+                to="/arena"
+                className="hover:text-primary transition-colors"
+              >
                 Arena
               </Link>
-              <a href="#" className="hover:text-primary transition-colors">
+              {/* <a href="#" className="hover:text-primary transition-colors">
                 Guilds
-              </a>
+              </a> */}
               <Link
                 to="/leaderboard"
                 className="hover:text-primary transition-colors"
@@ -78,7 +87,7 @@ export default function Header() {
               <span className="font-semibold text-sm">1337</span>
             </Button>
 
-            <Button variant="outline" size="icon" className="relative p-6">
+            {/* <Button variant="outline" size="icon" className="relative p-6">
               <PixelarticonsNotification className="size-6" />
               {notificationCount > 0 && (
                 <div
@@ -86,7 +95,9 @@ export default function Header() {
                   style={{ backgroundColor: "var(--destructive)" }}
                 />
               )}
-            </Button>
+            </Button> */}
+
+            {/* <ThemeToggle /> */}
 
             <ThemeSelector />
 
