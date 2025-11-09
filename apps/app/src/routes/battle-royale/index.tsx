@@ -392,11 +392,11 @@ function BattleRoyalePage() {
   const renderGameContent = () => {
     switch (gameStatus) {
       case "idle":
-        return (
-          <Card className="border-[3px]">
-            <CardHeader className="text-center pb-6 border-b-[3px] border-border">
-              <CardTitle className="text-4xl mb-3 retro">
-                ⚔️ Battle Royale Quiz ⚔️
+          return (
+            <Card className="border-[3px]">
+              <CardHeader className="text-center pb-6 border-none">
+                <CardTitle className="text-4xl mb-3 retro">
+                  ⚔️ Battle Royale Quiz ⚔️
               </CardTitle>
               <CardDescription className="text-base">
                 Choose your lesson. 10 players enter, only 1 survives! 🏆
@@ -441,13 +441,13 @@ function BattleRoyalePage() {
                           }`}
                           onClick={() => setSelectedLessonIndex(index)}
                         >
-                          <CardHeader className="p-4">
+                          <CardHeader className="p-4 border-none">
                             <div className="flex items-center gap-3">
                               <div
-                                className={`shrink-0 w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm border-2 ${
+                                className={`shrink-0 w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm ${
                                   selectedLessonIndex === index
-                                    ? "bg-primary text-primary-foreground border-primary"
-                                    : "bg-muted text-muted-foreground border-border"
+                                    ? "bg-primary text-primary-foreground"
+                                    : "bg-muted text-muted-foreground"
                                 }`}
                               >
                                 {index + 1}
@@ -564,7 +564,8 @@ function BattleRoyalePage() {
                         <Button
                           key={answer.id}
                           onClick={() => handleAnswer(answer.id)}
-                          className="w-full h-auto min-h-16 whitespace-normal text-left justify-start p-4 text-base"
+                          className="w-full h-auto min-h-16
+ whitespace-normal text-left justify-start p-4 text-base"
                         >
                           <span className="font-bold mr-2">•</span>
                           {answer.text}
