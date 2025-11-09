@@ -11,6 +11,7 @@ import type React from "react";
 import { Devtools } from "~/components/devtools";
 import { ThemeProvider } from "~/lib/theme";
 import { Toaster } from "~/components/ui/sonner";
+import { CoinsProvider } from "~/contexts/coins-context";
 
 import styles from "~/styles.css?url";
 import "@project/theme/fonts";
@@ -36,9 +37,11 @@ export const Route = createRootRouteWithContext<{ client: QueryClient }>()({
 function RootComponent() {
   return (
     <ThemeProvider>
-      <RootDocument>
-        <Outlet />
-      </RootDocument>
+      <CoinsProvider>
+        <RootDocument>
+          <Outlet />
+        </RootDocument>
+      </CoinsProvider>
     </ThemeProvider>
   );
 }

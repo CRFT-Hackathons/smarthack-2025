@@ -91,7 +91,7 @@ function PracticeTestPage() {
     queryFn: () =>
       fetch("/lessons.json").then((res) => {
         if (!res.ok) {
-          throw new Error("Nu am putut încărca lessons.json");
+          throw new Error("Could not load lessons.json");
         }
         return res.json();
       }),
@@ -148,12 +148,12 @@ function PracticeTestPage() {
             setScore(0);
             setGameStatus("playing");
           } else {
-            alert("Eroare: Nu s-a putut genera quiz-ul.");
+            alert("Error: Could not generate quiz.");
             setGameStatus("setup");
           }
         },
         onError: (error) => {
-          alert(`Eroare de rețea: ${error.message}`);
+          alert(`Network error: ${error.message}`);
           setGameStatus("setup");
         },
       }
@@ -200,17 +200,16 @@ function PracticeTestPage() {
           <form onSubmit={handleSubmit}>
             <Card className="border-4 border-foreground">
               <CardHeader>
-                <CardTitle>1. Alege Lecțiile</CardTitle>
+                <CardTitle>1. Choose Lessons</CardTitle>
                 <CardDescription>
-                  Selectează una sau mai multe lecții pe baza cărora să generezi
-                  testul.
+                  Select one or more lessons to generate the test from.
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                {isLoadingLessons && <p>Se încarcă lecțiile...</p>}
+                {isLoadingLessons && <p>Loading lessons...</p>}
                 {lessonsError && (
                   <p className="text-red-500">
-                    Eroare la încărcarea lecțiilor: {lessonsError.message}
+                    Error loading lessons: {lessonsError.message}
                   </p>
                 )}
                 {lessons && (
@@ -223,7 +222,7 @@ function PracticeTestPage() {
                           onValueChange={setCurrentDropdownLesson}
                         >
                           <SelectTrigger className="h-12 text-base font-medium w-full max-w-[675px]">
-                            <SelectValue placeholder="📖 Selectează o lecție..." />
+                            <SelectValue placeholder="📖 Select a lesson..." />
                           </SelectTrigger>
                           <SelectContent
                             position="popper"
@@ -255,7 +254,7 @@ function PracticeTestPage() {
                         }
                         className="shrink-0 h-12"
                       >
-                        Adaugă
+                        Add
                       </Button>
                     </div>
 
@@ -264,7 +263,7 @@ function PracticeTestPage() {
                       <div className="space-y-2">
                         <div className="flex justify-between items-center">
                           <Label className="text-sm font-semibold">
-                            Lecții selectate ({selectedTitles.size})
+                            Selected lessons ({selectedTitles.size})
                           </Label>
                           <Button
                             type="button"
@@ -273,7 +272,7 @@ function PracticeTestPage() {
                             onClick={handleClearAll}
                             className="text-xs"
                           >
-                            Șterge toate
+                            Clear all
                           </Button>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
@@ -308,7 +307,7 @@ function PracticeTestPage() {
 
             <Card className="border-4 border-foreground">
               <CardHeader className="text-center">
-                <CardTitle>2. Setează Opțiunile Testului</CardTitle>
+                <CardTitle>2. Set Test Options</CardTitle>
               </CardHeader>
               <CardContent className="flex flex-col items-center space-y-6">
                 <div className="flex flex-col items-center gap-2 w-full max-w-sm">
@@ -316,7 +315,7 @@ function PracticeTestPage() {
                     htmlFor="numQuestions"
                     className="text-lg font-semibold"
                   >
-                    Număr de Întrebări
+                    Number of Questions
                   </Label>
                   <Input
                     type="number"
@@ -336,7 +335,7 @@ function PracticeTestPage() {
                   <DifficultySelect
                     value={difficulty}
                     onChange={setDifficulty}
-                    title="Dificultate"
+                    title="Difficulty"
                     vertical={false}
                     className="flex justify-center items-center"
                   />
@@ -349,8 +348,8 @@ function PracticeTestPage() {
                   className="w-full max-w-sm"
                 >
                   {quizMutation.isPending
-                    ? "Se generează testul..."
-                    : "Generează Testul"}
+                    ? "Generating test..."
+                    : "Generate Test"}
                 </Button>
               </CardFooter>
             </Card>
@@ -362,11 +361,11 @@ function PracticeTestPage() {
           <Card className="border-4 border-foreground">
             <CardContent className="text-center p-8">
               <p className="text-lg font-semibold">
-                Se generează întrebările...
+                Generating questions...
               </p>
               <Progress value={undefined} className="mt-4" />
               <p className="text-sm text-muted-foreground mt-2">
-                Te rog așteaptă...
+                Please wait...
               </p>
             </CardContent>
           </Card>
@@ -383,10 +382,10 @@ function PracticeTestPage() {
               <div className="mb-4">
                 <div className="flex justify-between text-sm mb-2">
                   <span>
-                    Întrebarea {currentQuestionIndex + 1} din {quiz.length}
+                    Question {currentQuestionIndex + 1} of {quiz.length}
                   </span>
                   <span>
-                    Scor: {score}/{currentQuestionIndex}
+                    Score: {score}/{currentQuestionIndex}
                   </span>
                 </div>
                 <Progress value={progress} className="h-2" />
@@ -417,7 +416,7 @@ function PracticeTestPage() {
 
         return (
           <GameOver
-            title={passed ? "🎉 Felicitări! 🎉" : "📚 Mai încearcă! 📚"}
+            title={passed ? "🎉 Congratulations! 🎉" : "📚 Try Again! 📚"}
             score={score}
             total={quiz.length}
             percentage={percentage}
@@ -435,10 +434,10 @@ function PracticeTestPage() {
           <Card className="border-4 border-foreground">
             <CardHeader>
               <CardTitle className="text-3xl text-center">
-                📊 Revizuire Detaliată
+                📊 Detailed Review
               </CardTitle>
               <CardDescription className="text-center text-lg mt-2">
-                Scor: {score}/{quiz.length} ({percentage}%)
+                Score: {score}/{quiz.length} ({percentage}%)
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -471,11 +470,11 @@ function PracticeTestPage() {
                           isCorrect ? "text-green-600" : "text-red-600"
                         }
                       >
-                        {isCorrect ? "✓" : "✗"} Răspunsul tău: {userAnswerText}
+                        {isCorrect ? "✓" : "✗"} Your answer: {userAnswerText}
                       </p>
                       {!isCorrect && (
                         <p className="text-green-600">
-                          ✓ Răspuns corect: {correctAnswerText}
+                          ✓ Correct answer: {correctAnswerText}
                         </p>
                       )}
                     </div>
@@ -485,7 +484,7 @@ function PracticeTestPage() {
             </CardContent>
             <CardFooter>
               <Button onClick={resetQuiz} className="w-full">
-                🔄 Încearcă din nou
+                🔄 Try Again
               </Button>
             </CardFooter>
           </Card>
@@ -500,7 +499,7 @@ function PracticeTestPage() {
   return (
     <div className="max-w-4xl mx-auto p-6 md:p-8">
       <h1 className="text-4xl font-bold text-center mb-10 retro">
-        Test de Antrenament
+        Practice Test
       </h1>
       {renderContent()}
     </div>

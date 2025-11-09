@@ -225,13 +225,13 @@ function LessonBrowserPage() {
   const getSubjectTitle = (subjectId: string) => {
     switch (subjectId) {
       case "matematica":
-        return "📐 Matematică";
+        return "📐 Mathematics";
       case "fizica":
-        return "⚛️ Fizică";
+        return "⚛️ Physics";
       case "geometrie":
-        return "📏 Geometrie";
+        return "📏 Geometry";
       default:
-        return "📚 Lecții";
+        return "📚 Lessons";
     }
   };
 
@@ -242,7 +242,7 @@ function LessonBrowserPage() {
           {getSubjectTitle(subject || "matematica")}
         </h1>
         <p className="text-lg text-muted-foreground">
-          Selectează o lecție pentru a începe să înveți
+          Select a lesson to start learning
         </p>
       </div>
 
@@ -250,10 +250,10 @@ function LessonBrowserPage() {
       <Card className="shadow-lg">
         <CardHeader className="space-y-2">
           <CardTitle className="text-3xl flex items-center gap-2">
-            ✨ Alege o Lecție
+            ✨ Choose a Lesson
           </CardTitle>
           <CardDescription className="text-base">
-            Selectează o lecție din listă pentru a începe
+            Select a lesson from the list to begin
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -268,7 +268,7 @@ function LessonBrowserPage() {
               }}
             >
               <SelectTrigger className="w-full">
-                <SelectValue placeholder="Selectează o lecție..." />
+                <SelectValue placeholder="Select a lesson..." />
               </SelectTrigger>
               <SelectContent>
                 {lessons.map((lesson: Lesson) => (
@@ -280,8 +280,8 @@ function LessonBrowserPage() {
             </Select>
           ) : (
             <Alert variant="destructive">
-              <AlertTitle>Eroare</AlertTitle>
-              <AlertDescription>Nu s-au putut încărca lecțiile.</AlertDescription>
+              <AlertTitle>Error</AlertTitle>
+              <AlertDescription>Could not load lessons.</AlertDescription>
             </Alert>
           )}
         </CardContent>
@@ -294,11 +294,11 @@ function LessonBrowserPage() {
           <Card className="shadow-lg">
             <CardHeader className="space-y-2">
               <CardTitle className="text-2xl flex items-center gap-2">
-                🎨 Personalizează Lecția
+                🎨 Personalize Lesson
               </CardTitle>
               <CardDescription className="text-base">
-                Cum ai vrea să fie această lecție? (Ex: "mai simplă", "pentru un copil",
-                "mai detaliată")
+                How would you like this lesson? (e.g., "simpler", "for a child",
+                "more detailed")
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -310,7 +310,7 @@ function LessonBrowserPage() {
                   id="stylePrompt"
                   value={stylePrompt}
                   onChange={(e) => setStylePrompt(e.target.value)}
-                  placeholder="Ce stil dorești pentru această lecție?"
+                  placeholder="What style do you want for this lesson?"
                   className="h-12 flex-1"
                 />
                 <Button
@@ -319,8 +319,8 @@ function LessonBrowserPage() {
                   className="h-11 px-8 font-semibold"
                 >
                   {personalizeMutation.isPending
-                    ? "Se personalizează..."
-                    : "Personalizează"}
+                    ? "Personalizing..."
+                    : "Personalize"}
                 </Button>
               </form>
             </CardContent>
@@ -334,8 +334,8 @@ function LessonBrowserPage() {
                 </CardTitle>
               </div>
               <CardDescription className="text-base">
-                💡 <strong>Sfat:</strong> Selectează orice text pentru a cere
-                clarificări AI
+                💡 <strong>Tip:</strong> Select any text to ask for AI
+                clarifications
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -351,8 +351,8 @@ function LessonBrowserPage() {
 
                 <DialogContent className="sm:max-w-[1000px] max-h-[92vh] flex flex-col">
                   <DialogHeader>
-                    <DialogTitle>AI, explică-mi!</DialogTitle>
-                    <DialogDescription>Ai selectat:</DialogDescription>
+                    <DialogTitle>AI, explain to me!</DialogTitle>
+                    <DialogDescription>You selected:</DialogDescription>
                     <div className="mt-2 p-3 bg-gray-100 dark:bg-gray-800 rounded border-l-4 border-gray-400 dark:border-gray-600">
                       <p className="text-sm text-gray-700 dark:text-gray-300 italic">
                         "{highlightedText?.substring(0, 150)}..."
@@ -368,7 +368,7 @@ function LessonBrowserPage() {
                     <div className="space-y-4 px-4">
                       {conversationHistory.length === 0 && (
                         <div className="text-center text-sm text-muted-foreground py-8">
-                          Pune o întrebare despre textul selectat
+                          Ask a question about the selected text
                         </div>
                       )}
                       {conversationHistory.map((message, index) => (
@@ -407,7 +407,7 @@ function LessonBrowserPage() {
                           avatarSrc="https://imgcdn.stablediffusionweb.com/2024/9/12/3e17fdb4-90a1-434c-83cc-d827a0e91fdf.jpg"
                           avatarFallback="AI"
                           title="ReLu"
-                          description="Se gândește..."
+                          description="Thinking..."
                         />
                       )}
                     </div>
@@ -420,7 +420,7 @@ function LessonBrowserPage() {
                         id="clarificationQuestion"
                         value={clarificationQuestion}
                         onChange={(e) => setClarificationQuestion(e.target.value)}
-                        placeholder="Pune o întrebare..."
+                        placeholder="Ask a question..."
                         className="flex-1 min-h-[60px] max-h-[120px]"
                         onKeyDown={(e) => {
                           if (e.key === "Enter" && !e.shiftKey) {
@@ -436,11 +436,11 @@ function LessonBrowserPage() {
                         }
                         className="self-end"
                       >
-                        Trimite
+                        Send
                       </Button>
                     </div>
                     <p className="text-xs text-muted-foreground mt-2">
-                      Apasă Enter pentru a trimite, Shift+Enter pentru linie nouă
+                      Press Enter to send, Shift+Enter for new line
                     </p>
                   </form>
                 </DialogContent>

@@ -1,6 +1,5 @@
 'use client';
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
 import {
   Card,
   CardContent,
@@ -13,7 +12,8 @@ import { Button } from "~/components/ui/8bit/button";
 import { Badge } from "~/components/ui/8bit/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/8bit/tabs";
 import "~/components/ui/8bit/styles/retro.css";
-import { toast } from "sonner";
+import { toast } from "~/components/ui/8bit/toast";
+import { useCoins } from "~/hooks/use-coins";
 
 export const Route = createFileRoute("/shop/")({
   component: ShopPage,
@@ -33,8 +33,8 @@ const shopItems: ShopItem[] = [
   // Power-ups
   {
     id: "hint-pack-5",
-    name: "Pachet 5 Indicii",
-    description: "5 indicii pentru a te ajuta în Practice Mode",
+    name: "5 Hints Pack",
+    description: "5 hints to help you in Practice Mode",
     price: 250,
     emoji: "💡",
     category: "powerups",
@@ -42,8 +42,8 @@ const shopItems: ShopItem[] = [
   },
   {
     id: "hint-pack-15",
-    name: "Pachet 15 Indicii",
-    description: "15 indicii pentru Practice Mode - economisești 20%!",
+    name: "15 Hints Pack",
+    description: "15 hints for Practice Mode - save 20%!",
     price: 600,
     emoji: "💡",
     category: "powerups",
@@ -51,8 +51,8 @@ const shopItems: ShopItem[] = [
   },
   {
     id: "time-freeze",
-    name: "Îngheață Timpul",
-    description: "Oprește cronometrul pentru 30 de secunde în battle",
+    name: "Time Freeze",
+    description: "Stop the timer for 30 seconds in battle",
     price: 400,
     emoji: "⏰",
     category: "powerups",
@@ -60,8 +60,8 @@ const shopItems: ShopItem[] = [
   },
   {
     id: "double-damage",
-    name: "Damage Dublu",
-    description: "Dublează damage-ul tău pentru o rundă de battle",
+    name: "Double Damage",
+    description: "Double your damage for one battle round",
     price: 500,
     emoji: "⚔️",
     category: "powerups",
@@ -71,8 +71,8 @@ const shopItems: ShopItem[] = [
   // Boosters
   {
     id: "xp-boost-1h",
-    name: "XP Boost - 1 Oră",
-    description: "+50% XP pentru 1 oră",
+    name: "XP Boost - 1 Hour",
+    description: "+50% XP for 1 hour",
     price: 300,
     emoji: "⭐",
     category: "boosters",
@@ -80,8 +80,8 @@ const shopItems: ShopItem[] = [
   },
   {
     id: "xp-boost-24h",
-    name: "XP Boost - 24 Ore",
-    description: "+50% XP pentru 24 de ore",
+    name: "XP Boost - 24 Hours",
+    description: "+50% XP for 24 hours",
     price: 2000,
     emoji: "⭐",
     category: "boosters",
@@ -89,8 +89,8 @@ const shopItems: ShopItem[] = [
   },
   {
     id: "coin-boost-1h",
-    name: "Coin Boost - 1 Oră",
-    description: "+100% coins pentru 1 oră",
+    name: "Coin Boost - 1 Hour",
+    description: "+100% coins for 1 hour",
     price: 400,
     emoji: "💰",
     category: "boosters",
@@ -98,8 +98,8 @@ const shopItems: ShopItem[] = [
   },
   {
     id: "mega-boost-24h",
-    name: "Mega Boost - 24 Ore",
-    description: "+100% XP și Coins pentru 24 de ore!",
+    name: "Mega Boost - 24 Hours",
+    description: "+100% XP and Coins for 24 hours!",
     price: 5000,
     emoji: "🚀",
     category: "boosters",
@@ -109,8 +109,8 @@ const shopItems: ShopItem[] = [
   // Cosmetics
   {
     id: "avatar-frame-gold",
-    name: "Ramă Avatar - Aur",
-    description: "Arată-ți statutul cu o ramă aurie",
+    name: "Avatar Frame - Gold",
+    description: "Show your status with a golden frame",
     price: 1000,
     emoji: "🖼️",
     category: "cosmetics",
@@ -118,8 +118,8 @@ const shopItems: ShopItem[] = [
   },
   {
     id: "avatar-frame-diamond",
-    name: "Ramă Avatar - Diamant",
-    description: "Cea mai exclusivă ramă pentru avatar",
+    name: "Avatar Frame - Diamond",
+    description: "The most exclusive avatar frame",
     price: 5000,
     emoji: "💎",
     category: "cosmetics",
@@ -127,8 +127,8 @@ const shopItems: ShopItem[] = [
   },
   {
     id: "title-mathmaster",
-    name: "Titlu: Math Master",
-    description: "Titlu exclusiv pentru matematicieni dedicați",
+    name: "Title: Math Master",
+    description: "Exclusive title for dedicated mathematicians",
     price: 1500,
     emoji: "📐",
     category: "cosmetics",
@@ -136,8 +136,8 @@ const shopItems: ShopItem[] = [
   },
   {
     id: "title-physicist",
-    name: "Titlu: Physicist",
-    description: "Pentru cei pasionați de fizică",
+    name: "Title: Physicist",
+    description: "For those passionate about physics",
     price: 1500,
     emoji: "⚛️",
     category: "cosmetics",
@@ -147,8 +147,8 @@ const shopItems: ShopItem[] = [
   // Special Items
   {
     id: "lesson-unlock",
-    name: "Deblochează Lecție Premium",
-    description: "Deblochează instant o lecție premium la alegere",
+    name: "Unlock Premium Lesson",
+    description: "Instantly unlock a premium lesson of your choice",
     price: 800,
     emoji: "🔓",
     category: "special",
@@ -156,8 +156,8 @@ const shopItems: ShopItem[] = [
   },
   {
     id: "name-change",
-    name: "Schimbare Nume",
-    description: "Schimbă-ți numele de utilizator",
+    name: "Name Change",
+    description: "Change your username",
     price: 1000,
     emoji: "✏️",
     category: "special",
@@ -165,8 +165,8 @@ const shopItems: ShopItem[] = [
   },
   {
     id: "vip-week",
-    name: "VIP - 7 Zile",
-    description: "Acces VIP cu beneficii exclusive pentru 7 zile",
+    name: "VIP - 7 Days",
+    description: "VIP access with exclusive benefits for 7 days",
     price: 3000,
     emoji: "👑",
     category: "special",
@@ -182,21 +182,21 @@ const rarityColors = {
 };
 
 const rarityLabels = {
-  common: "Comun",
-  rare: "Rar",
+  common: "Common",
+  rare: "Rare",
   epic: "Epic",
-  legendary: "Legendar",
+  legendary: "Legendary",
 };
 
 function ShopPage() {
-  const [userCoins, setUserCoins] = useState(1337);
+  const { coins: userCoins, removeCoins, hasEnoughCoins } = useCoins();
 
   const handlePurchase = (item: ShopItem) => {
-    if (userCoins >= item.price) {
-      setUserCoins(userCoins - item.price);
-      toast.success(`Ai cumpărat ${item.name}! 🎉`);
+    if (hasEnoughCoins(item.price)) {
+      removeCoins(item.price);
+      toast(`🎉 You purchased ${item.name}!`);
     } else {
-      toast.error("Nu ai suficiente coins! 💰");
+      toast("💰 Not enough coins!");
     }
   };
 
@@ -223,10 +223,10 @@ function ShopPage() {
       <CardFooter>
         <Button
           onClick={() => handlePurchase(item)}
-          disabled={userCoins < item.price}
+          disabled={!hasEnoughCoins(item.price)}
           className="w-full"
         >
-          {userCoins >= item.price ? "Cumpără" : "Insuficient"}
+          {hasEnoughCoins(item.price) ? "Purchase" : "Insufficient"}
         </Button>
       </CardFooter>
     </Card>
@@ -238,7 +238,7 @@ function ShopPage() {
       <div className="text-center mb-8">
         <h1 className="text-5xl font-bold mb-4 retro">🛒 Shop 🛒</h1>
         <p className="text-muted-foreground text-lg mb-6">
-          Cumpără power-ups, boosters și cosmetice exclusive!
+          Buy power-ups, boosters and exclusive cosmetics!
         </p>
         
         {/* User Coins Display */}
@@ -247,7 +247,7 @@ function ShopPage() {
             <div className="flex items-center justify-center gap-4">
               <span className="text-3xl">💰</span>
               <div className="text-center">
-                <div className="text-sm text-muted-foreground">Coins disponibile</div>
+                <div className="text-sm text-muted-foreground">Available Coins</div>
                 <div className="text-4xl font-bold text-yellow-600 dark:text-yellow-400">
                   {userCoins.toLocaleString()}
                 </div>
@@ -260,7 +260,7 @@ function ShopPage() {
       {/* Shop Tabs */}
       <Tabs defaultValue="all" className="w-full">
         <TabsList className="grid w-full grid-cols-5 mb-8">
-          <TabsTrigger value="all">🌟 Toate</TabsTrigger>
+          <TabsTrigger value="all">🌟 All</TabsTrigger>
           <TabsTrigger value="powerups">⚡ Power-ups</TabsTrigger>
           <TabsTrigger value="boosters">📈 Boosters</TabsTrigger>
           <TabsTrigger value="cosmetics">✨ Cosmetics</TabsTrigger>
@@ -307,45 +307,7 @@ function ShopPage() {
       </Tabs>
 
       {/* Info Section */}
-      <Card className="mt-12 border-2 border-primary/30">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <span className="text-2xl">ℹ️</span> Cum să obții mai multe Coins?
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="flex gap-3">
-              <span className="text-2xl">📚</span>
-              <div>
-                <div className="font-semibold">Completează Lecții</div>
-                <div className="text-sm text-muted-foreground">Câștigă 50-100 coins per lecție</div>
-              </div>
-            </div>
-            <div className="flex gap-3">
-              <span className="text-2xl">🎯</span>
-              <div>
-                <div className="font-semibold">Practice Mode</div>
-                <div className="text-sm text-muted-foreground">10 coins per întrebare corectă</div>
-              </div>
-            </div>
-            <div className="flex gap-3">
-              <span className="text-2xl">⚔️</span>
-              <div>
-                <div className="font-semibold">Câștigă Battles</div>
-                <div className="text-sm text-muted-foreground">100-500 coins per victorie</div>
-              </div>
-            </div>
-            <div className="flex gap-3">
-              <span className="text-2xl">✅</span>
-              <div>
-                <div className="font-semibold">Daily Quests</div>
-                <div className="text-sm text-muted-foreground">75-200 coins per quest</div>
-              </div>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+     
     </div>
   );
 }

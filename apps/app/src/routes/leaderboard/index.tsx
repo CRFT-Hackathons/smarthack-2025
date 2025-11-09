@@ -183,7 +183,7 @@ function LeaderboardPage() {
       <div className="text-center mb-8">
         <h1 className="text-5xl font-bold mb-4 retro">🏆 Leaderboard 🏆</h1>
         <p className="text-muted-foreground retro text-lg">
-          Cei mai buni jucători din comunitate
+          Top players in the community
         </p>
       </div>
 
@@ -191,14 +191,14 @@ function LeaderboardPage() {
       <Card className="mb-8 border-2 border-primary/50">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <span className="text-2xl">📊</span> Statisticile Tale
+            <span className="text-2xl">📊</span> Your Statistics
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="text-center p-4 bg-primary/10 rounded-lg">
               <div className="text-3xl font-bold text-primary">#{currentRank}</div>
-              <div className="text-sm text-muted-foreground mt-1">Rank Global</div>
+              <div className="text-sm text-muted-foreground mt-1">Global Rank</div>
             </div>
             <div className="text-center p-4 bg-secondary rounded-lg">
               <div className="text-3xl font-bold">{currentPlayer?.score.toLocaleString()}</div>
@@ -206,11 +206,11 @@ function LeaderboardPage() {
             </div>
             <div className="text-center p-4 bg-secondary rounded-lg">
               <div className="text-3xl font-bold">47</div>
-              <div className="text-sm text-muted-foreground mt-1">Lecții Complete</div>
+              <div className="text-sm text-muted-foreground mt-1">Lessons Completed</div>
             </div>
             <div className="text-center p-4 bg-secondary rounded-lg">
               <div className="text-3xl font-bold">23</div>
-              <div className="text-sm text-muted-foreground mt-1">Victorii Battle</div>
+              <div className="text-sm text-muted-foreground mt-1">Battle Wins</div>
             </div>
           </div>
         </CardContent>
@@ -220,8 +220,8 @@ function LeaderboardPage() {
       <Tabs defaultValue="all-time" className="w-full">
         <TabsList className="grid w-full grid-cols-3 mb-6">
           <TabsTrigger value="all-time">🌟 All Time</TabsTrigger>
-          <TabsTrigger value="monthly">📅 Luna Aceasta</TabsTrigger>
-          <TabsTrigger value="weekly">⚡ Săptămâna Aceasta</TabsTrigger>
+          <TabsTrigger value="monthly">📅 This Month</TabsTrigger>
+          <TabsTrigger value="weekly">⚡ This Week</TabsTrigger>
         </TabsList>
         
         <TabsContent value="all-time">
@@ -260,10 +260,10 @@ function LeaderboardPage() {
 
       <div className="mt-8 text-center space-y-2">
         <p className="text-sm text-muted-foreground retro">
-          🔄 Clasamentul se actualizează în timp real
+          🔄 Leaderboard updates in real-time
         </p>
         <p className="text-xs text-muted-foreground">
-          Câștigă XP completând lecții, practicând și câștigând battles!
+          Earn XP by completing lessons, practicing, and winning battles!
         </p>
       </div>
     </div>
