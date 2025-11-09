@@ -211,33 +211,35 @@ function PracticeTestPage() {
                 {lessons && (
                   <div className="space-y-4">
                     {/* Dropdown pentru selectare lecție */}
-                    <div className="flex gap-4">
-                      <Select
-                        value={currentDropdownLesson}
-                        onValueChange={setCurrentDropdownLesson}
-                      >
-                        <SelectTrigger className="h-12 text-base font-medium">
-                          <SelectValue placeholder="📖 Selectează o lecție..." />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {lessons.map((lesson: Lesson) => (
-                            <SelectItem
-                              key={lesson.title}
-                              value={lesson.title}
-                              className="text-base py-2"
-                              disabled={selectedTitles.has(lesson.title)}
-                            >
-                              {selectedTitles.has(lesson.title) ? "✓ " : "📖 "}
-                              {lesson.title}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
+                    <div className="flex gap-2 w-full">
+                      <div className="flex-1">
+                        <Select
+                          value={currentDropdownLesson}
+                          onValueChange={setCurrentDropdownLesson}
+                        >
+                          <SelectTrigger className="h-12 text-base font-medium w-full max-w-[675px]">
+                            <SelectValue placeholder="📖 Selectează o lecție..." />
+                          </SelectTrigger>
+                          <SelectContent position="popper" className="max-w-[600px]" sideOffset={5}>
+                            {lessons.map((lesson: Lesson) => (
+                              <SelectItem
+                                key={lesson.title}
+                                value={lesson.title}
+                                className="text-base py-2"
+                                disabled={selectedTitles.has(lesson.title)}
+                              >
+                                {selectedTitles.has(lesson.title) ? "✓ " : "📖 "}
+                                {lesson.title}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
                       <Button
                         type="button"
                         onClick={handleAddLesson}
                         disabled={!currentDropdownLesson || selectedTitles.has(currentDropdownLesson)}
-                        className="shrink-0"
+                        className="shrink-0 h-12"
                       >
                         Adaugă
                       </Button>
@@ -264,9 +266,9 @@ function PracticeTestPage() {
                           {Array.from(selectedTitles).map((title) => (
                             <div
                               key={title}
-                              className="flex items-center justify-between gap-2 p-3 border-2 border-primary bg-primary/10 rounded-md"
+                              className="flex items-start justify-between gap-2 p-3 border-2 border-primary bg-primary/10 rounded-md"
                             >
-                              <span className="text-sm font-medium flex-1">
+                              <span className="text-sm font-medium flex-1 wrap-break-word">
                                 📖 {title}
                               </span>
                               <Button

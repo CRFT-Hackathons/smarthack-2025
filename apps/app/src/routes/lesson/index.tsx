@@ -41,13 +41,7 @@ import {
   AlertDescription,
   AlertTitle,
 } from "../../components/ui/8bit/alert";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../../components/ui/8bit/select";
+
 // --- Importuri DIALOG (MODAL) ---
 import {
   Dialog,
