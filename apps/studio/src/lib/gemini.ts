@@ -1,5 +1,6 @@
 import { createPartFromUri, GoogleGenAI } from "@google/genai";
 import { createServerFn, createServerOnlyFn } from "@tanstack/react-start";
+import * as v from "valibot";
 
 const PROMPT_GENERATE_CURRICULUM = `
       Bazat pe manualul atașat, analizează structura și conținutul acestuia.
@@ -187,10 +188,6 @@ const getPromptGenerateClarification = (
       `;
 };
 
-function getPromptGenerateImage(prompt: string) {
-  return `O pictogramă simplă, generală și atractivă vizual, care reprezintă conceptul de: "${prompt}". Fără text.`;
-}
-
 const getAi = createServerOnlyFn(() => {
   return new GoogleGenAI({
     vertexai: false,
@@ -233,8 +230,6 @@ async function uploadManual(ai: Agent, fileObject: File) {
   };
 }
 
-import * as v from "valibot";
-
 export const generateCurriculum = createServerFn({
   method: "POST",
 })
@@ -272,5 +267,38 @@ export const generateCurriculum = createServerFn({
       console.error("  ❌ Failed to parse curriculum JSON:", e);
       console.error("  Raw response:", response.text);
       return [];
+    }
+  });
+
+export const generateLesson = createServerFn({ method: "POST" })
+  .inputValidator(
+    v.object({
+      title: v.string(),
+      description: v.string(),
+      fileUri: v.string(),
+      fileMimeType: v.string(),
+    }),
+  )
+  .handler(async ({ data }) => {
+    try {
+      const filePart = createPartFromUri(data.fileUri, data.fileMimeType);
+      const prompt = getPromptGenerateLesson(data.title, data.description);
+
+      const ai = getAi();
+      const textResponse = await ai.models.generateContent({
+        model: "gemini-2.5-flash",
+        contents: [prompt, filePart],
+      });
+      const lessonText = textResponse.text;
+
+      return {
+        success: true,
+        lesson: {
+          text: lessonText,
+        },
+      };
+    } catch (e) {
+      console.error(e);
+      return { success: false, error: e.message };
     }
   });
