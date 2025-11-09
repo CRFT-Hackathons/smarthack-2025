@@ -26,10 +26,10 @@ export function WelcomeBanner({
   return (
     <div>
       <h1 className="text-md font-bold mb-1">
-        Ah {username}! You're back! Ready to write some code?
+        Ah {username}! You're back! Ready for a challenge?
       </h1>
       <p className="text-xs text-muted-foreground">
-        {greeting}! Let's continue your coding journey.
+        {greeting}! Let's continue your learning journey.
       </p>
     </div>
   );

@@ -1,6 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import WelcomeBanner from "~/components/ui/8bit/blocks/welcome-banner";
 import DailyQuestsPanel from "~/components/ui/8bit/blocks/daily-quests-panel";
+import PixelarticonsAndroid from "~icons/pixelarticons/android";
+import PixelarticonsTrophy from "~icons/pixelarticons/trophy";
+import PixelarticonsBullseyeArrow from "~icons/pixelarticons/bullseye-arrow";
+import PixelarticonsCalculator from "~icons/pixelarticons/calculator";
+import PixelarticonsFillHalf from "~icons/pixelarticons/fill-half";
+import PixelarticonsBookOpen from "~icons/pixelarticons/book-open";
 import type { DailyQuest } from "~/components/ui/8bit/blocks/daily-quests-panel";
 import {
   Card,
@@ -10,6 +16,7 @@ import {
   CardTitle,
 } from "~/components/ui/8bit/card";
 import { Progress } from "~/components/ui/8bit/progress";
+import PixelarticonsInvert from "~icons/pixelarticons/invert";
 
 export const Route = createFileRoute("/(dashboard)/")({
   component: RouteComponent,
@@ -19,8 +26,8 @@ export const Route = createFileRoute("/(dashboard)/")({
 const courses = [
   {
     id: "matematica",
-    title: "📐 Mathematics",
-    emoji: "📐",
+    title: "Mathematics",
+    emoji: <PixelarticonsCalculator className="size-10 text-blue-400" />,
     description: "Natural numbers, fractions, geometry and more",
     color: "from-blue-500 to-cyan-500",
     chapters: 6,
@@ -29,8 +36,8 @@ const courses = [
   },
   {
     id: "fizica",
-    title: "⚛️ Physics",
-    emoji: "⚛️",
+    title: "Physics",
+    emoji: <PixelarticonsFillHalf className="size-10 text-purple-400" />,
     description:
       "Basic concepts, mechanical, thermal, electrical and optical phenomena",
     color: "from-purple-500 to-pink-500",
@@ -40,8 +47,8 @@ const courses = [
   },
   {
     id: "geometrie",
-    title: "📏 Geometry",
-    emoji: "📏",
+    title: "Geometry",
+    emoji: <PixelarticonsInvert className="size-10 text-green-400" />,
     description: "Points, lines, angles, geometric figures and theorems",
     color: "from-green-500 to-emerald-500",
     chapters: 4,
@@ -111,7 +118,10 @@ function RouteComponent() {
         {/* Main content */}
         <div className="flex-1 flex flex-col gap-6">
           <div>
-            <h2 className="text-3xl font-bold mb-2">📚 Available Courses</h2>
+            <div className="text-3xl font-bold mb-2 flex gap-4 justify-start items-baseline">
+              <PixelarticonsBookOpen className="size-7 text-orange-400" />{" "}
+              <span>Available Courses</span>
+            </div>
             <p className="text-muted-foreground">
               Choose a course to start learning
             </p>
@@ -166,7 +176,9 @@ function RouteComponent() {
                 <Card>
                   <CardContent className="p-6">
                     <div className="flex items-center gap-4">
-                      <div className="text-3xl">🎯</div>
+                      <div className="text-3xl">
+                        <PixelarticonsBullseyeArrow className="size-10 text-red-400" />
+                      </div>
                       <div>
                         <h4 className="font-bold">Practice Mode</h4>
                         <p className="text-xs text-muted-foreground">
@@ -182,7 +194,9 @@ function RouteComponent() {
                 <Card>
                   <CardContent className="p-6">
                     <div className="flex items-center gap-4">
-                      <div className="text-3xl">⚔️</div>
+                      <div className="text-3xl">
+                        <PixelarticonsAndroid className="size-10 text-green-400" />
+                      </div>
                       <div>
                         <h4 className="font-bold">Quick Battle</h4>
                         <p className="text-xs text-muted-foreground">
@@ -198,7 +212,9 @@ function RouteComponent() {
                 <Card>
                   <CardContent className="p-6">
                     <div className="flex items-center gap-4">
-                      <div className="text-3xl">🏆</div>
+                      <div className="text-3xl">
+                        <PixelarticonsTrophy className="size-10 text-yellow-400" />
+                      </div>
                       <div>
                         <h4 className="font-bold">Battle Royale</h4>
                         <p className="text-xs text-muted-foreground">

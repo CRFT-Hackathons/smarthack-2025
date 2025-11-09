@@ -60,6 +60,7 @@ export default function DifficultySelect({
           className={cn("gap-6", vertical ? "flex flex-col" : "flex flex-row")}
         >
           <Button
+            type="button"
             className="flex items-center justify-center"
             variant={selected === "easy" ? "default" : "secondary"}
             onClick={() => setSelected("easy")}
@@ -67,6 +68,7 @@ export default function DifficultySelect({
             EASY
           </Button>
           <Button
+            type="button"
             className="flex items-center justify-center"
             variant={selected === "normal" ? "default" : "secondary"}
             onClick={() => setSelected("normal")}
@@ -74,6 +76,7 @@ export default function DifficultySelect({
             NORMAL
           </Button>
           <Button
+            type="button"
             className="flex items-center justify-center"
             variant={selected === "hard" ? "default" : "secondary"}
             onClick={() => setSelected("hard")}
