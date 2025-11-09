@@ -1,4 +1,4 @@
-import { cn, Collapsible } from "@project/ui";
+import { Collapsible, cn } from "@project/ui";
 import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 
 import {
@@ -11,6 +11,9 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
@@ -18,9 +21,12 @@ import {
 import { ThemeToggle } from "~/components/theme-toggle";
 
 import { auth } from "~/lib/auth";
-
+import Group from "~icons/iconoir/group";
 import ChevronRight from "~icons/iconoir/nav-arrow-right";
 import Gauge from "~icons/iconoir/settings";
+import TestTube from "~icons/iconoir/test-tube";
+import User from "~icons/iconoir/user";
+import Book from "~icons/iconoir/book";
 
 export const Route = createFileRoute("/(dashboard)")({
   beforeLoad: () => auth.assertAuthenticated(),
@@ -28,9 +34,6 @@ export const Route = createFileRoute("/(dashboard)")({
 });
 
 function RouteComponent() {
-  const ctx = Route.useRouteContext();
-  const actor = ctx.session.user;
-
   return (
     <SidebarProvider>
       <AppSidebar />
@@ -92,14 +95,29 @@ function AppSidebar() {
                   key={item.title}
                   className="group/collapsible"
                   render={<SidebarMenuItem />}
+                  defaultOpen={item.defaultOpen || false}
                 >
                   <Collapsible.Trigger
                     render={<SidebarMenuButton tooltip={item.title} />}
                   >
                     {item.icon && <item.icon />}
                     <span>{item.title}</span>
-                    <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+                    <ChevronRight className="ml-auto transition-transform duration-200 group-data-open/collapsible:rotate-90" />
                   </Collapsible.Trigger>
+
+                  <Collapsible.Panel>
+                    <SidebarMenuSub>
+                      {item.items?.map((subItem) => (
+                        <SidebarMenuSubItem key={subItem.title}>
+                          <SidebarMenuSubButton asChild>
+                            <Link to={subItem.url}>
+                              <span>{subItem.title}</span>
+                            </Link>
+                          </SidebarMenuSubButton>
+                        </SidebarMenuSubItem>
+                      ))}
+                    </SidebarMenuSub>
+                  </Collapsible.Panel>
                 </Collapsible.Root>
               ),
             )}
@@ -132,5 +150,27 @@ const sidebarLinks = [
     title: "Dashboard",
     url: "/",
     icon: Gauge,
+  },
+  {
+    title: "Classes",
+    url: "/classes",
+    icon: Group,
+  },
+  {
+    title: "Students",
+    url: "/students",
+    icon: User,
+  },
+  { title: "Tests", url: "/tests", icon: TestTube },
+  {
+    title: "Curriculums",
+    url: "/lessons",
+    icon: Book,
+    defaultOpen: true,
+    items: [
+      { title: "Physics", url: "/lessons/physics" },
+      { title: "Math", url: "/lessons/math" },
+      { title: "Add curriculum", url: "/lessons/add" },
+    ],
   },
 ];

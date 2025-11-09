@@ -259,7 +259,7 @@ function BattleRoyalePage() {
         return (
           <Card>
             <CardHeader className="text-center pb-6">
-              <CardTitle className="text-3xl mb-2"></CardTitle>
+              <CardTitle className="text-3xl mb-2">🎮 Battle Royale Quiz 🎮</CardTitle>
               <CardDescription className="text-base">
                 Selectează o lecție. 10 jucători intră, doar 1 supraviețuiește! 🏆
               </CardDescription>

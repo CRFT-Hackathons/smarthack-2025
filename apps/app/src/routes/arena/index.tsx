@@ -8,7 +8,6 @@ import {
   CardTitle,
 } from "~/components/ui/8bit/card";
 import { Button } from "~/components/ui/8bit/button";
-import { Badge } from "~/components/ui/8bit/badge";
 import "~/components/ui/8bit/styles/retro.css";
 
 export const Route = createFileRoute("/arena/")({
@@ -25,7 +24,7 @@ function ArenaPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
           {/* Battle Royale Card */}
-          <Card className="">
+          <Card>
             <CardHeader className="text-center pb-4">
               <CardTitle className="text-3xl md:text-4xl mb-2">
                 🏆 Battle Royale
@@ -36,9 +35,9 @@ function ArenaPage() {
             </CardHeader>
 
             <CardContent className="space-y-4">
-              <div className="aspect-video bg-linear-to-br from-red-500/20 to-orange-500/20 border-4 border-foreground rounded-lg flex items-center justify-center">
+              <div className="aspect-video bg-linear-to-br from-red-500/20 to-orange-500/20 rounded-lg flex items-center justify-center">
                 <div
-                  className="aspect-video bg-linear-to-br from-blue-500/20 to-purple-500/20 border-4 border-foreground rounded-lg flex items-center justify-center"
+                  className="aspect-video bg-linear-to-br from-blue-500/20 to-purple-500/20 rounded-lg flex items-center justify-center"
                   style={{
                     backgroundImage: "url('/ffaq.jpg')",
                     width: "100%",
@@ -78,7 +77,7 @@ function ArenaPage() {
             <CardFooter>
               <Link to="/battle-royale" className="w-full">
                 <Button
-                  className="w-full text-xl py-6 relative text-white bg-cover bg-center hover:scale-105 transition-transform"
+                  className="w-full text-xl py-6 relative text-white bg-cover bg-center"
                   style={{
                     backgroundImage:
                       "linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/fireplace2.jpg')",
@@ -92,7 +91,7 @@ function ArenaPage() {
           </Card>
 
           {/* Quick Battle Card */}
-          <Card className="">
+          <Card>
             <CardHeader className="text-center pb-4">
               <CardTitle className="text-3xl md:text-4xl mb-2">
                 ⚔️ Quick Battle
@@ -104,7 +103,7 @@ function ArenaPage() {
 
             <CardContent className="space-y-4">
               <div
-                className="aspect-video bg-linear-to-br from-blue-500/20 to-purple-500/20 border-6 border-foreground rounded-lg flex items-center justify-center"
+                className="aspect-video bg-linear-to-br from-blue-500/20 to-purple-500/20 rounded-lg flex items-center justify-center"
                 style={{
                   backgroundImage: "url('/battleimagequick.jpg')",
                   width: "100%",
@@ -116,7 +115,10 @@ function ArenaPage() {
                 }}
               >
                 <div className="text-center">
-                  <p className="text-xl font-bold text-white" style={{ textShadow: "2px 2px 4px rgba(0,0,0,0.9)" }}>
+                  <p
+                    className="text-xl font-bold text-white"
+                    style={{ textShadow: "2px 2px 4px rgba(0,0,0,0.9)" }}
+                  >
                     1v1 Quiz Duel
                   </p>
                 </div>
@@ -147,7 +149,7 @@ function ArenaPage() {
             <CardFooter>
               <Link to="/quick-battle" className="w-full">
                 <Button
-                  className="w-full text-xl py-6 relative text-white bg-cover bg-center hover:scale-105 transition-transform"
+                  className="w-full text-xl py-6 relative text-white bg-cover bg-center"
                   style={{
                     backgroundImage:
                       "linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/mossy.jpeg')",

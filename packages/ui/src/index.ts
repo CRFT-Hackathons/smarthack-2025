@@ -6,6 +6,7 @@ export { Avatar } from "./avatar";
 export { Breadcrumb } from "./breadcrumb";
 export * from "./button";
 export { Card } from "./card";
+export * as Chart from "./charts";
 export { Checkbox } from "./checkbox";
 export { Chip } from "./chip";
 export * from "./cn";

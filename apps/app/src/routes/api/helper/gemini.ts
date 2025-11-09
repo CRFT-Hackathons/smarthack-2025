@@ -194,13 +194,65 @@ const getPromptGenerateLesson = (
     REGULI STRICTE:
     1. LIMBĂ: Verifică înainte de a genera - tot textul trebuie să fie EXCLUSIV în limba română. Nu folosi alte limbi.
     2. CONȚINUT: Rămâi STRICT pe subiectul lecției. Nu adăuga informații care nu sunt în manual sau care nu sunt relevante pentru "${lessonTitle}".
-    3. FORMAT: Returnează doar lecția în format markdown, fără mesaje extra, fără teste adiționale.
+    3. FORMAT: Returnează doar lecția în format Markdown compatibil cu Vercel Streamdown, fără mesaje extra, fără teste adiționale.
     4. RELEVANȚĂ: Toate exemplele și explicațiile trebuie să fie direct legate de conținutul manualului și de subiectul "${lessonTitle}".
+
+    FORMAT MARKDOWN (Vercel Streamdown):
+    Lecția trebuie să fie generată în format Markdown compatibil cu Vercel Streamdown, care suportă:
+    - GitHub Flavored Markdown: tabele, task lists (checkbox-uri), strikethrough
+    - Headings: # pentru H1, ## pentru H2, ### pentru H3, etc.
+    - Text formatting: **bold**, *italic*, code inline (folosind backticks), ~~strikethrough~~
+    - Links: [text](url)
+    - Code blocks: trei backticks urmate de numele limbajului pentru syntax highlighting (folosește Shiki)
+    - Lists: - pentru unordered, 1. pentru ordered
+    - Task lists: - [ ] pentru unchecked, - [x] pentru checked
+    - Tables: format standard markdown cu | și ---
+    - Mermaid diagrams: code blocks cu trei backticks urmate de "mermaid" pentru diagrame
+    - Blockquotes: > pentru citate
+
+    ⚠️⚠️⚠️ REGULI CRITICE PENTRU FORMULE MATEMATICE (KaTeX) ⚠️⚠️⚠️:
+    ATENȚIE: Sistemul folosește KaTeX pentru renderizarea formulelor matematice, NU LaTeX basic.
+    KaTeX necesită ca ORICE expresie matematică să fie WRAPPED (înconjurată) cu $ $ sau $$ $$.
+    
+    REGULĂ ABSOLUTĂ 1: ORICE expresie matematică, simbol matematic, variabilă matematică, formulă, ecuație, inegalitate, sau orice alt element matematic TREBUIE să fie wrapped cu $ $ (inline) sau $$ $$ (block).
+    
+    REGULĂ ABSOLUTĂ 2: Formulele matematice trebuie să fie în format LaTeX PUR, fără backticks, fără code blocks, fără nimic altceva în jurul lor.
+    
+    FORMAT CORECT pentru formule matematice:
+    - Inline math: $formula$ (exact așa, fără backticks, fără nimic altceva)
+    - Block math: $$formula$$ (exact așa, fără backticks, fără nimic altceva)
+    
+    EXEMPLE CORECTE (FOLOSEȘTE ACEST FORMAT):
+    - Text cu formula inline: Ecuația $x^2 + y^2 = z^2$ este teorema lui Pitagora.
+    - Variabilă matematică: Valoarea variabilei $x$ este necunoscută.
+    - Simbol matematic: Suma $\\sum_{i=1}^{n} i$ este calculată.
+    - Formula block: $$\\int_{-\\infty}^{\\infty} e^{-x^2} dx = \\sqrt{\\pi}$$
+    - Formula în propoziție: Valoarea $\\alpha = 3.14$ este aproximativă.
+    - Ecuație: Rezolvăm ecuația $ax^2 + bx + c = 0$.
+    - Inegalitate: Avem $x > 0$ și $y < 10$.
+    - Fracție: Rezultatul este $\\frac{a}{b}$.
+    - Radical: Calculăm $\\sqrt{x^2 + y^2}$.
+    
+    EXEMPLE INCORECTE (NU FACE AȘA - ACESTE FORMATE SUNT GREȘITE):
+    - ❌ Ecuația \`$x^2 + y^2 = z^2$\` este greșită (are backticks în jurul formulei)
+    - ❌ \`\`\`$x^2 + y^2 = z^2$\`\`\` este greșită (este în code block)
+    - ❌ \`$\\alpha$\` este greșită (are backticks)
+    - ❌ \`\`\`math\n$x^2$\n\`\`\` este greșită (este în code block)
+    - ❌ x^2 + y^2 = z^2 este greșită (lipsește $ $ wrapper-ul)
+    - ❌ Variabila x este greșită (variabila matematică trebuie wrapped: $x$)
+    - ❌ Suma Σ este greșită (simbolul matematic trebuie wrapped: $\\sum$)
+    
+    REGULĂ FINALĂ ABSOLUTĂ: 
+    - Dacă scrii ORICE expresie matematică, simbol matematic, variabilă matematică, formulă, ecuație, sau element matematic, TREBUIE să o wrappezi cu $ $ sau $$ $$.
+    - FĂRĂ backticks, FĂRĂ code blocks, FĂRĂ nimic altceva în jurul formulei.
+    - DOAR $ $ sau $$ $$, nimic altceva.
 
     Lecția trebuie să includă:
     1.  **Introducere:** O scurtă prezentare generală de un paragraf, bazată DOAR pe manual.
     2.  **Concepte Cheie:** 3-5 puncte cheie care explică ideile principale din manual, relevante pentru "${lessonTitle}".
     3.  **Exemplu Practic:** Un exemplu clar bazat pe conținutul manualului, relevant pentru subiectul lecției.
+
+    IMPORTANT: Folosește formatul Markdown corect pentru a fi renderizat corect de Vercel Streamdown.
   `;
 
 /**
@@ -289,7 +341,7 @@ const getPromptGenerateClarification = (
         2. VALIDARE ÎNTREBARE: Analizează întrebarea. Dacă întrebarea:
            - Conține cereri inadecvate, ofensive sau nepotrivite pentru un context educațional
            - Nu este legată de textul subliniat sau de conținutul lecției
-           - Cere informații care nu sunt relevante pentru lecție (ex: "vorbește-mi despre altceva", "fă-mi o poezie", cereri despre subiecte complet diferite)
+           - Cere inforații care nu sunt relevante pentru lecție (ex: "vorbește-mi despre altceva", "fă-mi o poezie", cereri despre subiecte complet diferite)
            Atunci REFUZĂ și răspunde: "Te rog să pui o întrebare legată de textul selectat și de conținutul lecției. Pot răspunde doar la întrebări educaționale despre materialul prezentat."
         3. RELEVANȚĂ: Răspunde DOAR la întrebări care sunt direct legate de:
            - Textul subliniat de student

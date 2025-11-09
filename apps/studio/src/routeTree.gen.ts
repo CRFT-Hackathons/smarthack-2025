@@ -15,7 +15,15 @@ import { Route as dashboardIndexRouteImport } from './routes/(dashboard)/index'
 import { Route as authSignUpRouteImport } from './routes/(auth)/sign-up'
 import { Route as authSignInRouteImport } from './routes/(auth)/sign-in'
 import { Route as authForgotPasswordRouteImport } from './routes/(auth)/forgot-password'
+import { Route as dashboardTestsIndexRouteImport } from './routes/(dashboard)/tests/index'
+import { Route as dashboardStudentsIndexRouteImport } from './routes/(dashboard)/students/index'
+import { Route as dashboardLessonsIndexRouteImport } from './routes/(dashboard)/lessons/index'
+import { Route as dashboardClassesIndexRouteImport } from './routes/(dashboard)/classes/index'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
+import { Route as dashboardStudentsIdRouteImport } from './routes/(dashboard)/students/$id'
+import { Route as dashboardLessonsAddRouteImport } from './routes/(dashboard)/lessons/add'
+import { Route as dashboardLessonsIdRouteImport } from './routes/(dashboard)/lessons/$id'
+import { Route as dashboardClassesIdRouteImport } from './routes/(dashboard)/classes/$id'
 
 const dashboardLayoutRoute = dashboardLayoutRouteImport.update({
   id: '/(dashboard)',
@@ -45,10 +53,50 @@ const authForgotPasswordRoute = authForgotPasswordRouteImport.update({
   path: '/forgot-password',
   getParentRoute: () => authLayoutRoute,
 } as any)
+const dashboardTestsIndexRoute = dashboardTestsIndexRouteImport.update({
+  id: '/tests/',
+  path: '/tests/',
+  getParentRoute: () => dashboardLayoutRoute,
+} as any)
+const dashboardStudentsIndexRoute = dashboardStudentsIndexRouteImport.update({
+  id: '/students/',
+  path: '/students/',
+  getParentRoute: () => dashboardLayoutRoute,
+} as any)
+const dashboardLessonsIndexRoute = dashboardLessonsIndexRouteImport.update({
+  id: '/lessons/',
+  path: '/lessons/',
+  getParentRoute: () => dashboardLayoutRoute,
+} as any)
+const dashboardClassesIndexRoute = dashboardClassesIndexRouteImport.update({
+  id: '/classes/',
+  path: '/classes/',
+  getParentRoute: () => dashboardLayoutRoute,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
+} as any)
+const dashboardStudentsIdRoute = dashboardStudentsIdRouteImport.update({
+  id: '/students/$id',
+  path: '/students/$id',
+  getParentRoute: () => dashboardLayoutRoute,
+} as any)
+const dashboardLessonsAddRoute = dashboardLessonsAddRouteImport.update({
+  id: '/lessons/add',
+  path: '/lessons/add',
+  getParentRoute: () => dashboardLayoutRoute,
+} as any)
+const dashboardLessonsIdRoute = dashboardLessonsIdRouteImport.update({
+  id: '/lessons/$id',
+  path: '/lessons/$id',
+  getParentRoute: () => dashboardLayoutRoute,
+} as any)
+const dashboardClassesIdRoute = dashboardClassesIdRouteImport.update({
+  id: '/classes/$id',
+  path: '/classes/$id',
+  getParentRoute: () => dashboardLayoutRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -56,14 +104,30 @@ export interface FileRoutesByFullPath {
   '/sign-in': typeof authSignInRoute
   '/sign-up': typeof authSignUpRoute
   '/': typeof dashboardIndexRoute
+  '/classes/$id': typeof dashboardClassesIdRoute
+  '/lessons/$id': typeof dashboardLessonsIdRoute
+  '/lessons/add': typeof dashboardLessonsAddRoute
+  '/students/$id': typeof dashboardStudentsIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/classes': typeof dashboardClassesIndexRoute
+  '/lessons': typeof dashboardLessonsIndexRoute
+  '/students': typeof dashboardStudentsIndexRoute
+  '/tests': typeof dashboardTestsIndexRoute
 }
 export interface FileRoutesByTo {
   '/forgot-password': typeof authForgotPasswordRoute
   '/sign-in': typeof authSignInRoute
   '/sign-up': typeof authSignUpRoute
   '/': typeof dashboardIndexRoute
+  '/classes/$id': typeof dashboardClassesIdRoute
+  '/lessons/$id': typeof dashboardLessonsIdRoute
+  '/lessons/add': typeof dashboardLessonsAddRoute
+  '/students/$id': typeof dashboardStudentsIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/classes': typeof dashboardClassesIndexRoute
+  '/lessons': typeof dashboardLessonsIndexRoute
+  '/students': typeof dashboardStudentsIndexRoute
+  '/tests': typeof dashboardTestsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -73,13 +137,47 @@ export interface FileRoutesById {
   '/(auth)/sign-in': typeof authSignInRoute
   '/(auth)/sign-up': typeof authSignUpRoute
   '/(dashboard)/': typeof dashboardIndexRoute
+  '/(dashboard)/classes/$id': typeof dashboardClassesIdRoute
+  '/(dashboard)/lessons/$id': typeof dashboardLessonsIdRoute
+  '/(dashboard)/lessons/add': typeof dashboardLessonsAddRoute
+  '/(dashboard)/students/$id': typeof dashboardStudentsIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/(dashboard)/classes/': typeof dashboardClassesIndexRoute
+  '/(dashboard)/lessons/': typeof dashboardLessonsIndexRoute
+  '/(dashboard)/students/': typeof dashboardStudentsIndexRoute
+  '/(dashboard)/tests/': typeof dashboardTestsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/forgot-password' | '/sign-in' | '/sign-up' | '/' | '/api/auth/$'
+  fullPaths:
+    | '/forgot-password'
+    | '/sign-in'
+    | '/sign-up'
+    | '/'
+    | '/classes/$id'
+    | '/lessons/$id'
+    | '/lessons/add'
+    | '/students/$id'
+    | '/api/auth/$'
+    | '/classes'
+    | '/lessons'
+    | '/students'
+    | '/tests'
   fileRoutesByTo: FileRoutesByTo
-  to: '/forgot-password' | '/sign-in' | '/sign-up' | '/' | '/api/auth/$'
+  to:
+    | '/forgot-password'
+    | '/sign-in'
+    | '/sign-up'
+    | '/'
+    | '/classes/$id'
+    | '/lessons/$id'
+    | '/lessons/add'
+    | '/students/$id'
+    | '/api/auth/$'
+    | '/classes'
+    | '/lessons'
+    | '/students'
+    | '/tests'
   id:
     | '__root__'
     | '/(auth)'
@@ -88,7 +186,15 @@ export interface FileRouteTypes {
     | '/(auth)/sign-in'
     | '/(auth)/sign-up'
     | '/(dashboard)/'
+    | '/(dashboard)/classes/$id'
+    | '/(dashboard)/lessons/$id'
+    | '/(dashboard)/lessons/add'
+    | '/(dashboard)/students/$id'
     | '/api/auth/$'
+    | '/(dashboard)/classes/'
+    | '/(dashboard)/lessons/'
+    | '/(dashboard)/students/'
+    | '/(dashboard)/tests/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -141,12 +247,68 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authForgotPasswordRouteImport
       parentRoute: typeof authLayoutRoute
     }
+    '/(dashboard)/tests/': {
+      id: '/(dashboard)/tests/'
+      path: '/tests'
+      fullPath: '/tests'
+      preLoaderRoute: typeof dashboardTestsIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/students/': {
+      id: '/(dashboard)/students/'
+      path: '/students'
+      fullPath: '/students'
+      preLoaderRoute: typeof dashboardStudentsIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/lessons/': {
+      id: '/(dashboard)/lessons/'
+      path: '/lessons'
+      fullPath: '/lessons'
+      preLoaderRoute: typeof dashboardLessonsIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/classes/': {
+      id: '/(dashboard)/classes/'
+      path: '/classes'
+      fullPath: '/classes'
+      preLoaderRoute: typeof dashboardClassesIndexRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
       fullPath: '/api/auth/$'
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/(dashboard)/students/$id': {
+      id: '/(dashboard)/students/$id'
+      path: '/students/$id'
+      fullPath: '/students/$id'
+      preLoaderRoute: typeof dashboardStudentsIdRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/lessons/add': {
+      id: '/(dashboard)/lessons/add'
+      path: '/lessons/add'
+      fullPath: '/lessons/add'
+      preLoaderRoute: typeof dashboardLessonsAddRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/lessons/$id': {
+      id: '/(dashboard)/lessons/$id'
+      path: '/lessons/$id'
+      fullPath: '/lessons/$id'
+      preLoaderRoute: typeof dashboardLessonsIdRouteImport
+      parentRoute: typeof dashboardLayoutRoute
+    }
+    '/(dashboard)/classes/$id': {
+      id: '/(dashboard)/classes/$id'
+      path: '/classes/$id'
+      fullPath: '/classes/$id'
+      preLoaderRoute: typeof dashboardClassesIdRouteImport
+      parentRoute: typeof dashboardLayoutRoute
     }
   }
 }
@@ -169,10 +331,26 @@ const authLayoutRouteWithChildren = authLayoutRoute._addFileChildren(
 
 interface dashboardLayoutRouteChildren {
   dashboardIndexRoute: typeof dashboardIndexRoute
+  dashboardClassesIdRoute: typeof dashboardClassesIdRoute
+  dashboardLessonsIdRoute: typeof dashboardLessonsIdRoute
+  dashboardLessonsAddRoute: typeof dashboardLessonsAddRoute
+  dashboardStudentsIdRoute: typeof dashboardStudentsIdRoute
+  dashboardClassesIndexRoute: typeof dashboardClassesIndexRoute
+  dashboardLessonsIndexRoute: typeof dashboardLessonsIndexRoute
+  dashboardStudentsIndexRoute: typeof dashboardStudentsIndexRoute
+  dashboardTestsIndexRoute: typeof dashboardTestsIndexRoute
 }
 
 const dashboardLayoutRouteChildren: dashboardLayoutRouteChildren = {
   dashboardIndexRoute: dashboardIndexRoute,
+  dashboardClassesIdRoute: dashboardClassesIdRoute,
+  dashboardLessonsIdRoute: dashboardLessonsIdRoute,
+  dashboardLessonsAddRoute: dashboardLessonsAddRoute,
+  dashboardStudentsIdRoute: dashboardStudentsIdRoute,
+  dashboardClassesIndexRoute: dashboardClassesIndexRoute,
+  dashboardLessonsIndexRoute: dashboardLessonsIndexRoute,
+  dashboardStudentsIndexRoute: dashboardStudentsIndexRoute,
+  dashboardTestsIndexRoute: dashboardTestsIndexRoute,
 }
 
 const dashboardLayoutRouteWithChildren = dashboardLayoutRoute._addFileChildren(
