@@ -344,7 +344,7 @@ function BattleRoyalePage() {
       const isWinner = finalWinner?.isYou || false;
       if (isWinner) {
         addCoins(50);
-          toast("🏆 Victory Royale! Ai câștigat 50 de monede!");
+        toast("🏆 Victory Royale! Ai câștigat 50 de monede!");
       } else {
         addCoins(5);
         toast("Ai fost eliminat! Ai primit 5 monede de consolare!");
