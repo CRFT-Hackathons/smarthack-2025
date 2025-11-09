@@ -3,8 +3,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, useEffect, useRef } from "react";
 import React from "react";
 
-// --- Import lessons data directly ---
-import lessonsData from "../../../public/lessons.json";
+// --- Import lessons data for different subjects ---
+import lessonsMateData from "../../../public/lessons_mate.json";
+import lessonsFizicaData from "../../../public/lessons.json"; // Default physics
 import "~/components/ui/8bit/styles/retro.css";
 
 // --- Importă noile hook-uri și componente ---
@@ -60,7 +61,25 @@ interface Lesson {
 // --- Componenta Principală a Paginii ---
 
 function LessonBrowserPage() {
-  const lessons = lessonsData as Lesson[];
+  const search = Route.useSearch();
+  const subject = search['subject'];
+  
+  // Select lessons based on subject
+  const getLessonsForSubject = (subjectId: string) => {
+    switch (subjectId) {
+      case "matematica":
+        return lessonsMateData.slice(0, 10) as Lesson[]; // Use first 10 for demo
+      case "fizica":
+        return lessonsFizicaData as Lesson[];
+      case "geometrie":
+        // For now, use math lessons as geometry placeholder
+        return lessonsMateData.slice(10, 20) as Lesson[];
+      default:
+        return lessonsFizicaData as Lesson[];
+    }
+  };
+
+  const lessons = getLessonsForSubject(subject || "matematica");
 
   const personalizeMutation = usePersonalizeLesson();
   const clarificationMutation = useGenerateClarification();
@@ -203,12 +222,24 @@ function LessonBrowserPage() {
   };
 
   // --- Randare JSX ---
+  const getSubjectTitle = (subjectId: string) => {
+    switch (subjectId) {
+      case "matematica":
+        return "📐 Matematică";
+      case "fizica":
+        return "⚛️ Fizică";
+      case "geometrie":
+        return "📏 Geometrie";
+      default:
+        return "📚 Lecții";
+    }
+  };
 
   return (
     <div className="max-w-5xl mx-auto p-4 md:p-8 space-y-6">
       <div className="text-center space-y-2 mb-8">
         <h1 className="text-5xl md:text-6xl font-bold retro">
-          📚 Browser de Lecții
+          {getSubjectTitle(subject || "matematica")}
         </h1>
         <p className="text-lg text-muted-foreground">
           Selectează o lecție pentru a începe să înveți
@@ -425,4 +456,9 @@ function LessonBrowserPage() {
 // Exportarea rutei
 export const Route = createFileRoute("/lesson/")({
   component: LessonBrowserPage,
+  validateSearch: (search: Record<string, unknown>) => {
+    return {
+      subject: (search['subject'] as string) || "matematica",
+    };
+  },
 });

@@ -1,11 +1,9 @@
 "use client";
 
-import PixelarticonsNotification from "~icons/pixelarticons/notification";
 import PixelarticonsAvatar from "~icons/pixelarticons/avatar";
 import PixelarticonsCoin from "~icons/pixelarticons/coin";
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { ThemeSelector, ThemeToggle } from "./theme-toggle";
+import { ThemeSelector } from "./theme-toggle";
 import { Progress } from "./ui/8bit/progress";
 import {
   Tooltip,
@@ -16,7 +14,6 @@ import {
 import { Button } from "./ui/8bit/button";
 
 export default function Header() {
-  const [notificationCount] = useState(3);
   const xpProgress = 57;
 
   return (
@@ -82,10 +79,12 @@ export default function Header() {
               </TooltipProvider>
             </div>
 
-            <Button variant="outline">
-              <PixelarticonsCoin className="size-6 text-yellow-500" />
-              <span className="font-semibold text-sm">1337</span>
-            </Button>
+            <Link to="/shop">
+              <Button variant="outline" className="hover:bg-yellow-500/10 transition-colors">
+                <PixelarticonsCoin className="size-6 text-yellow-500" />
+                <span className="font-semibold text-sm">1337</span>
+              </Button>
+            </Link>
 
             {/* <Button variant="outline" size="icon" className="relative p-6">
               <PixelarticonsNotification className="size-6" />
