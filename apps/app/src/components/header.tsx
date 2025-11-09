@@ -12,9 +12,11 @@ import {
   TooltipTrigger,
 } from "./ui/8bit/tooltip";
 import { Button } from "./ui/8bit/button";
+import { useCoins } from "~/hooks/use-coins";
 
 export default function Header() {
   const xpProgress = 57;
+  const { coins } = useCoins();
 
   return (
     <header className="border-b border-primary/30 bg-card/80 sticky top-0 z-50 backdrop-blur-md">
@@ -82,7 +84,7 @@ export default function Header() {
             <Link to="/shop">
               <Button variant="outline" className="hover:bg-yellow-500/10 transition-colors">
                 <PixelarticonsCoin className="size-6 text-yellow-500" />
-                <span className="font-semibold text-sm">1337</span>
+                <span className="font-semibold text-sm">{coins.toLocaleString()}</span>
               </Button>
             </Link>
 
