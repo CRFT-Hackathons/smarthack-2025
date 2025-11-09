@@ -29,6 +29,9 @@ import GameOver from "~/components/ui/8bit/blocks/game-over";
 import { toast } from "~/components/ui/8bit/toast";
 import "~/components/ui/8bit/styles/retro.css";
 
+// --- IMPORTĂM useStats ---
+import { useStats } from "~/hooks/use-stats";
+
 // --- Types ---
 interface Lesson {
   title: string;
@@ -52,6 +55,9 @@ type GameStatus = "setup" | "loading" | "playing" | "gameOver" | "results";
 // --- Main Component ---
 function PracticeTestPage() {
   const quizMutation = useGenerateQuiz();
+
+  // --- INIȚIALIZĂM useStats ---
+  const { incrementPracticeSessions, addMistakenQuestion } = useStats();
 
   // Setup state
   const [selectedTitles, setSelectedTitles] = useState<Set<string>>(new Set());
@@ -128,6 +134,9 @@ function PracticeTestPage() {
 
     setGameStatus("loading");
 
+    // --- ÎNREGISTRĂM SESIUNEA DE PRACTICĂ ---
+    incrementPracticeSessions();
+
     const selectedLessonTexts =
       lessons
         ?.filter((lesson) => selectedTitles.has(lesson.title))
@@ -170,6 +179,9 @@ function PracticeTestPage() {
 
     if (isCorrect) {
       setScore(score + 1);
+    } else {
+      // --- ÎNREGISTRĂM ÎNTREBAREA GREȘITĂ ---
+      addMistakenQuestion(question);
     }
 
     const nextIndex = currentQuestionIndex + 1;

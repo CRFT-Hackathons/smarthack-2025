@@ -21,6 +21,7 @@ import { useCoins } from "~/hooks/use-coins";
 import { toast } from "~/components/ui/8bit/toast";
 import PixelarticonsCoin from "~icons/pixelarticons/coin";
 import React from "react";
+import { useStats } from "~/hooks/use-stats";
 
 interface Lesson {
   title: string;
@@ -60,9 +61,10 @@ const HealthBar = ({ label, health }: { label: string; health: number }) => {
 
 function BattleQuizPage() {
   const quizMutation = useGenerateQuiz();
-
-  // --- HOOK NOU ---
   const { addCoins } = useCoins();
+
+  // --- 2. INIȚIALIZĂM useStats ---
+  const { incrementBattlesHad, addMistakenQuestion } = useStats();
 
   // --- Starea Jocului ---
   const [lessons, setLessons] = useState<Lesson[]>([]);
@@ -102,6 +104,10 @@ function BattleQuizPage() {
     }
     setGameStatus("loadingQuiz");
     setBattleLog([]);
+
+    // --- 3. ÎNREGISTRĂM BĂTĂLIA ---
+    incrementBattlesHad();
+
     quizMutation.mutate(
       {
         lessonTexts: [selectedLesson.text],
@@ -131,12 +137,17 @@ function BattleQuizPage() {
     );
   };
 
-  // --- MODIFICAT: AICI SE ACORDĂ MONEDELE ---
   const handleAnswer = (selectedAnswerId: number) => {
     const question = quiz[currentQuestionIndex];
     if (!question) return;
 
     const isPlayerCorrect = selectedAnswerId === question.correctAnswer;
+
+    // --- 4. ÎNREGISTRĂM ÎNTREBAREA GREȘITĂ ---
+    if (!isPlayerCorrect) {
+      addMistakenQuestion(question);
+    }
+
     const playerAnswerText =
       question.possibleAnswers.find((ans) => ans.id === selectedAnswerId)
         ?.text || "Răspuns invalid";
@@ -204,7 +215,7 @@ function BattleQuizPage() {
           : "Draw";
       setWinner(finalWinner);
 
-      // --- LOGICA DE RECOMPENSĂ ---
+      // --- LOGICA DE RECOMPENSĂ (Neschimbată) ---
       if (finalWinner === "Player") {
         addCoins(25);
         toast("🎉 Ai câștigat 25 de monede!", {
@@ -322,7 +333,7 @@ function BattleQuizPage() {
               </p>
               <Progress value={undefined} className="mt-4" />
               <p className="text-sm text-muted-foreground mt-2">
-                Te rog așteaptă...
+                Te rog așteptă...
               </p>
             </CardContent>
           </Card>
