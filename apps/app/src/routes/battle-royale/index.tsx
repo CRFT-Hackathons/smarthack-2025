@@ -12,7 +12,6 @@ import {
 } from "~/components/ui/8bit/card";
 import { Button } from "~/components/ui/8bit/button";
 import { Progress } from "~/components/ui/8bit/progress";
-import { Alert, AlertTitle } from "~/components/ui/8bit/alert";
 import { ScrollArea } from "~/components/ui/8bit/scroll-area";
 import "~/components/ui/8bit/styles/retro.css";
 
@@ -20,7 +19,6 @@ import "~/components/ui/8bit/styles/retro.css";
 import { useCoins } from "~/hooks/use-coins";
 import { toast } from "~/components/ui/8bit/toast";
 import PixelarticonsCoin from "~icons/pixelarticons/coin";
-import React from "react";
 import { useStats } from "~/hooks/use-stats"; // <-- 1. IMPORTĂM useStats
 
 interface Lesson {
@@ -56,29 +54,59 @@ interface Player {
 type GameStatus = "idle" | "loadingQuiz" | "playing" | "gameOver";
 
 // --- Componenta HealthBar pentru Battle Royale ---
-const PlayerCard = ({ player }: { player: Player }) => {
+const PlayerCard = ({ player, rank }: { player: Player; rank?: number }) => {
+  const getHealthColor = (health: number) => {
+    if (health >= 75) return "text-primary";
+    if (health >= 50) return "text-accent";
+    if (health >= 25) return "text-accent-foreground";
+    return "text-destructive";
+  };
+
   return (
     <div
-      className={`p-4 border-2 rounded ${
+      className={`p-3 border-[3px] rounded-lg transition-all ${
         player.isEliminated
-          ? "border-destructive bg-destructive/10"
+          ? "border-destructive bg-destructive/10 opacity-60"
           : player.isYou
-          ? "border-primary bg-primary/10"
-          : "border-foreground"
+          ? "border-primary bg-primary/10 shadow-lg shadow-primary/20"
+          : "border-foreground/30 bg-background/50"
       }`}
     >
-      <div className="flex justify-between items-center mb-2">
-        <span className={`font-bold ${player.isYou ? "text-primary" : ""}`}>
-          {player.name} {player.isYou && "(YOU)"}
-        </span>
-        {player.isEliminated && (
-          <span className="text-xs text-destructive font-bold">
-            ❌ ELIMINATED
+      <div className="flex justify-between items-start mb-2">
+        <div className="flex items-center gap-2">
+          {rank && (
+            <span className="text-xs font-bold text-muted-foreground w-6">
+              #{rank}
+            </span>
+          )}
+          <span
+            className={`font-bold text-sm ${
+              player.isYou ? "text-primary" : ""
+            }`}
+          >
+            {player.name}
+          </span>
+        </div>
+        {player.isYou && (
+          <span className="text-xs font-bold bg-primary text-primary-foreground px-2 py-0.5 rounded">
+            YOU
           </span>
         )}
+        {player.isEliminated && (
+          <span className="text-xs font-bold text-destructive">💀 OUT</span>
+        )}
       </div>
-      <Progress value={player.health} className="mt-2" />
-      <p className="text-xs font-semibold mt-1">{player.health} HP</p>
+      <Progress
+        value={player.health}
+        className={`mt-2 h-2 ${player.isEliminated ? "opacity-50" : ""}`}
+      />
+      <p
+        className={`text-xs font-semibold mt-1 ${getHealthColor(
+          player.health
+        )}`}
+      >
+        {player.health} HP
+      </p>
     </div>
   );
 };
@@ -365,81 +393,101 @@ function BattleRoyalePage() {
     switch (gameStatus) {
       case "idle":
         return (
-          <Card>
-            <CardHeader className="text-center pb-6">
-              <CardTitle className="text-3xl mb-2">
-                🎮 Battle Royale Quiz 🎮
+          <Card className="border-[3px]">
+            <CardHeader className="text-center pb-6 border-b-[3px] border-border">
+              <CardTitle className="text-4xl mb-3 retro">
+                ⚔️ Battle Royale Quiz ⚔️
               </CardTitle>
               <CardDescription className="text-base">
-                Selectează o lecție. 10 jucători intră, doar 1 supraviețuiește!
-                🏆
+                Choose your lesson. 10 players enter, only 1 survives! 🏆
               </CardDescription>
+              <div className="flex justify-center gap-6 mt-4 text-sm">
+                <div className="flex items-center gap-2">
+                  <span className="text-2xl">👥</span>
+                  <span className="text-muted-foreground">10 Players</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-2xl">❓</span>
+                  <span className="text-muted-foreground">10 Questions</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <PixelarticonsCoin className="size-5 text-accent" />
+                  <span className="text-muted-foreground">50 Coins</span>
+                </div>
+              </div>
             </CardHeader>
-            <CardContent>
+            <CardContent className="pt-6">
               {lessons.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-12">
                   <Progress value={undefined} className="w-48 mb-4" />
                   <p className="text-center text-muted-foreground">
-                    Se încarcă lecțiile...
+                    Loading lessons...
                   </p>
                 </div>
               ) : (
-                <ScrollArea className="h-[450px] w-full pr-4">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 auto-rows-fr">
-                    {lessons.map((lesson, index) => (
-                      <Card
-                        key={index}
-                        className={`cursor-pointer transition-all duration-200 h-full ${
-                          selectedLessonIndex === index
-                            ? "border-[3px] border-primary bg-primary/20 shadow-lg shadow-primary/20"
-                            : "border-[3px] border-border hover:border-primary/50"
-                        }`}
-                        onClick={() => setSelectedLessonIndex(index)}
-                      >
-                        <CardHeader className="p-5 h-full">
-                          <div className="flex items-start gap-4 h-full">
-                            <div
-                              className={`shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm ${
-                                selectedLessonIndex === index
-                                  ? "bg-primary text-primary-foreground"
-                                  : "bg-muted text-muted-foreground"
-                              }`}
-                            >
-                              {index + 1}
-                            </div>
-                            <CardTitle className="text-sm leading-tight flex-1 pt-1">
-                              {lesson.title}
-                            </CardTitle>
-                            {selectedLessonIndex === index && (
-                              <div className="text-primary text-xl shrink-0">
-                                ✓
+                <div>
+                  <p className="text-sm font-semibold mb-4 text-center">
+                    Select a lesson to begin:
+                  </p>
+                  <ScrollArea className="h-[400px] w-full pr-4 overflow-x-hidden">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {lessons.map((lesson, index) => (
+                        <Card
+                          key={index}
+                          className={`cursor-pointer transition-all duration-200 border-[3px] ${
+                            selectedLessonIndex === index
+                              ? "border-primary bg-primary/10 shadow-lg shadow-primary/20"
+                              : "border-border hover:border-primary/50 hover:bg-primary/5"
+                          }`}
+                          onClick={() => setSelectedLessonIndex(index)}
+                        >
+                          <CardHeader className="p-4">
+                            <div className="flex items-center gap-3">
+                              <div
+                                className={`shrink-0 w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm border-2 ${
+                                  selectedLessonIndex === index
+                                    ? "bg-primary text-primary-foreground border-primary"
+                                    : "bg-muted text-muted-foreground border-border"
+                                }`}
+                              >
+                                {index + 1}
                               </div>
-                            )}
-                          </div>
-                        </CardHeader>
-                      </Card>
-                    ))}
-                  </div>
-                </ScrollArea>
+                              <CardTitle className="text-sm leading-tight flex-1">
+                                {lesson.title}
+                              </CardTitle>
+                              {selectedLessonIndex === index && (
+                                <div className="text-primary text-xl shrink-0">
+                                  ✓
+                                </div>
+                              )}
+                            </div>
+                          </CardHeader>
+                        </Card>
+                      ))}
+                    </div>
+                  </ScrollArea>
+                </div>
               )}
             </CardContent>
-            <CardFooter className="flex flex-col gap-2 pt-6">
+            <CardFooter className="flex flex-col gap-3 pt-6 border-t-[3px] border-border">
               {selectedLessonIndex !== null && (
-                <div className="w-full text-center text-sm text-muted-foreground mb-2">
-                  ✨ Ai selectat:{" "}
-                  <span className="font-semibold text-foreground">
+                <div className="w-full text-center p-3 bg-primary/10 border-2 border-primary/50 rounded-lg">
+                  <span className="text-sm text-muted-foreground">
+                    Selected:{" "}
+                  </span>
+                  <span className="font-bold text-primary">
                     {lessons[selectedLessonIndex]?.title}
                   </span>
                 </div>
               )}
               <Button
                 onClick={handleStartBattle}
-                className="w-full text-lg py-6"
+                className="w-full text-lg py-6 font-bold"
                 disabled={selectedLessonIndex === null}
               >
                 {selectedLessonIndex === null
-                  ? "🎯 Selectează o lecție"
-                  : "🎮 Start Battle Royale"}
+                  ? "🎯 Select a Lesson First"
+                  : "⚔️ Start Battle Royale"}
               </Button>
             </CardFooter>
           </Card>
@@ -447,14 +495,15 @@ function BattleRoyalePage() {
 
       case "loadingQuiz":
         return (
-          <Card>
-            <CardContent className="text-center p-8">
-              <p className="text-lg font-semibold">
-                Se generează întrebările...
+          <Card className="border-[3px]">
+            <CardContent className="text-center p-12">
+              <div className="text-6xl mb-6">⚔️</div>
+              <p className="text-2xl font-bold mb-4 retro">
+                Preparing Battle Arena...
               </p>
-              <Progress value={undefined} className="mt-4" />
-              <p className="text-sm text-muted-foreground mt-2">
-                Te rog așteptă...
+              <Progress value={undefined} className="mt-6 h-2" />
+              <p className="text-sm text-muted-foreground mt-4">
+                Generating questions and summoning opponents...
               </p>
             </CardContent>
           </Card>
@@ -462,20 +511,25 @@ function BattleRoyalePage() {
 
       case "playing":
         if (!quiz[currentQuestionIndex]) return null;
+        const activePlayers = players.filter((p) => !p.isEliminated);
+        const progress = ((currentQuestionIndex + 1) / quiz.length) * 100;
+
         return (
-          <div className="grid grid-cols-1 lg:grid-cols-3 lg:gap-8 gap-2">
+          <div className="grid grid-cols-1 lg:grid-cols-3 lg:gap-6 gap-4">
             {/* Left Sidebar - Players */}
             <div className="lg:col-span-1">
-              <Card className="gap-0!">
-                <CardHeader className="pb-4">
-                  <CardTitle className="text-center text-lg">
-                    Jucători: {players.filter((p) => !p.isEliminated).length}/
-                    {NUM_PLAYERS}
-                  </CardTitle>
+              <Card className="border-[3px] border-primary">
+                <CardHeader className="pb-4 bg-primary/10 border-b-[3px] border-border">
+                  <div className="flex items-center justify-between">
+                    <CardTitle className="text-lg retro">🏆 Players</CardTitle>
+                    <div className="text-sm font-bold px-3 py-1 bg-primary text-primary-foreground rounded-lg">
+                      {activePlayers.length}/{NUM_PLAYERS}
+                    </div>
+                  </div>
                 </CardHeader>
-                <CardContent className="pt-0">
-                  <ScrollArea className="h-[600px] w-full pr-4">
-                    <div className="space-y-3">
+                <CardContent className="pt-4">
+                  <ScrollArea className="h-[600px] w-full pr-2">
+                    <div className="space-y-2">
                       {players.map((player) => (
                         <PlayerCard key={player.id} player={player} />
                       ))}
@@ -486,28 +540,33 @@ function BattleRoyalePage() {
             </div>
 
             {/* Right Side - Question & Battle Log */}
-            <div className="lg:col-span-2 space-y-6">
+            <div className="lg:col-span-2 space-y-4">
               {/* Question */}
-              <Card>
-                <CardHeader>
-                  <div className="text-center mb-4">
-                    <span className="text-sm font-semibold text-muted-foreground">
-                      Întrebarea {currentQuestionIndex + 1} / {quiz.length}
+              <Card className="border-[3px] border-accent">
+                <CardHeader className="bg-accent/10 border-b-[3px] border-border">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-sm font-bold text-accent">
+                      ❓ Question {currentQuestionIndex + 1} / {quiz.length}
+                    </span>
+                    <span className="text-sm font-bold text-muted-foreground">
+                      {Math.round(progress)}% Complete
                     </span>
                   </div>
-                  <CardTitle className="text-center text-xl">
+                  <Progress value={progress} className="h-2 mb-4" />
+                  <CardTitle className="text-xl text-center leading-tight">
                     {quiz[currentQuestionIndex].question}
                   </CardTitle>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="pt-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {quiz[currentQuestionIndex].possibleAnswers.map(
                       (answer) => (
                         <Button
                           key={answer.id}
                           onClick={() => handleAnswer(answer.id)}
-                          className="w-full h-auto min-h-16 whitespace-normal justify-start text-left"
+                          className="w-full h-auto min-h-16 whitespace-normal text-left justify-start p-4 text-base"
                         >
+                          <span className="font-bold mr-2">•</span>
                           {answer.text}
                         </Button>
                       )
@@ -517,20 +576,22 @@ function BattleRoyalePage() {
               </Card>
 
               {/* Battle Log */}
-              <Card className="gap-1!">
-                <CardHeader className="pb-4">
-                  <CardTitle className="text-sm">Jurnalul Bătăliei</CardTitle>
+              <Card className="border-[3px] border-destructive">
+                <CardHeader className="pb-3 bg-destructive/10 border-b-[3px] border-border">
+                  <CardTitle className="text-base retro flex items-center gap-2">
+                    📜 Battle Log
+                  </CardTitle>
                 </CardHeader>
-                <CardContent className="pt-0">
-                  <ScrollArea className="h-[250px] w-full">
-                    <div className="flex flex-col-reverse">
+                <CardContent className="pt-4">
+                  <ScrollArea className="h-[250px] w-full pr-2">
+                    <div className="flex flex-col-reverse space-y-reverse space-y-2">
                       {battleLog.map((log, index) => (
-                        <p
+                        <div
                           key={index}
-                          className="pb-2 mb-2 border-b border-border text-xs"
+                          className="p-2 bg-background/50 border-l-[3px] border-foreground/20 rounded text-sm"
                         >
                           {log}
-                        </p>
+                        </div>
                       ))}
                     </div>
                   </ScrollArea>
@@ -542,50 +603,87 @@ function BattleRoyalePage() {
 
       // --- MODIFICAT: TEXTUL PENTRU RECOMPENSE ---
       case "gameOver":
+        const sortedPlayers = [...players].sort((a, b) => {
+          if (a.isEliminated !== b.isEliminated) {
+            return a.isEliminated ? 1 : -1;
+          }
+          return b.health - a.health;
+        });
+
         return (
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-3xl text-center">
-                Battle Royale Terminat!
+          <Card className="border-[3px]">
+            <CardHeader className="text-center pb-6 border-b-[3px] border-border">
+              <CardTitle className="text-4xl mb-4 retro">
+                ⚔️ Battle Complete! ⚔️
               </CardTitle>
-            </CardHeader>
-            <CardContent>
               {winner && winner.isYou && (
-                <Alert variant="default" className="text-center mb-6">
-                  <AlertTitle>
-                    🏆 VICTORY ROYALE! Ai primit 50 de monede! 🏆
-                  </AlertTitle>
-                </Alert>
+                <div className="bg-linear-to-r from-accent/20 via-accent/30 to-accent/20 border-[3px] border-accent rounded-lg p-6 animate-pulse">
+                  <div className="text-6xl mb-3">🏆</div>
+                  <div className="text-3xl font-bold text-accent mb-2 retro">
+                    VICTORY ROYALE!
+                  </div>
+                  <div className="flex items-center justify-center gap-2 text-xl">
+                    <PixelarticonsCoin className="size-6 text-accent" />
+                    <span className="font-bold">+50 Coins!</span>
+                  </div>
+                </div>
               )}
               {winner && !winner.isYou && (
-                <Alert variant="destructive" className="text-center mb-6">
-                  <AlertTitle>
-                    💀 {winner.name} a câștigat! Ai primit 5 monede. 💀
-                  </AlertTitle>
-                </Alert>
+                <div className="bg-destructive/10 border-[3px] border-destructive rounded-lg p-6">
+                  <div className="text-5xl mb-3">💀</div>
+                  <div className="text-2xl font-bold text-destructive mb-2 retro">
+                    You Were Eliminated!
+                  </div>
+                  <div className="text-lg text-muted-foreground mb-3">
+                    Winner:{" "}
+                    <span className="font-bold text-destructive">
+                      {winner.name}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-center gap-2">
+                    <PixelarticonsCoin className="size-5 text-accent" />
+                    <span className="text-sm">+5 Coins</span>
+                  </div>
+                </div>
               )}
               {!winner && (
-                <Alert variant="default" className="text-center mb-6">
-                  <AlertTitle>
-                    ⚖️ Toți eliminați! Ai primit 5 monede. ⚖️
-                  </AlertTitle>
-                </Alert>
+                <div className="bg-muted/50 border-[3px] border-border rounded-lg p-6">
+                  <div className="text-5xl mb-3">⚖️</div>
+                  <div className="text-2xl font-bold mb-2 retro">
+                    Everyone Eliminated!
+                  </div>
+                  <div className="flex items-center justify-center gap-2">
+                    <PixelarticonsCoin className="size-5 text-accent" />
+                    <span className="text-sm">+5 Coins</span>
+                  </div>
+                </div>
               )}
-
-              <p className="text-center font-semibold mb-4">Clasament Final:</p>
-              <ScrollArea className="h-[400px] w-full">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pr-4">
-                  {players
-                    .sort((a, b) => b.health - a.health)
-                    .map((player) => (
-                      <PlayerCard key={player.id} player={player} />
-                    ))}
+            </CardHeader>
+            <CardContent className="pt-6">
+              <div className="flex items-center justify-between mb-4">
+                <p className="text-lg font-bold retro">Final Standings:</p>
+                <span className="text-sm text-muted-foreground">
+                  Sorted by survival
+                </span>
+              </div>
+              <ScrollArea className="h-[400px] w-full pr-2">
+                <div className="space-y-2">
+                  {sortedPlayers.map((player, index) => (
+                    <PlayerCard
+                      key={player.id}
+                      player={player}
+                      rank={index + 1}
+                    />
+                  ))}
                 </div>
               </ScrollArea>
             </CardContent>
-            <CardFooter>
-              <Button onClick={resetGame} className="w-full">
-                🔄 Joacă Din Nou
+            <CardFooter className="border-t-[3px] border-border pt-6">
+              <Button
+                onClick={resetGame}
+                className="w-full text-lg py-6 font-bold"
+              >
+                🔄 Play Again
               </Button>
             </CardFooter>
           </Card>
@@ -597,12 +695,6 @@ function BattleRoyalePage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto p-4 md:p-8">
-      <h1 className="text-4xl font-bold text-center mb-8 retro">
-        ⚔️ Battle Royale Quiz ⚔️
-      </h1>
-
-      {renderGameContent()}
-    </div>
+    <div className="max-w-7xl mx-auto p-4 md:p-8">{renderGameContent()}</div>
   );
 }
