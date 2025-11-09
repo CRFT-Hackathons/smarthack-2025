@@ -1,20 +1,23 @@
 // app/routes/lesson.tsx (sau cum se numește fișierul tău)
-import { createFileRoute } from "@tanstack/react-router";
-import { useState, useEffect, useRef } from "react";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useState, useEffect, useRef, useMemo } from "react";
 import React from "react";
 
-// --- Import lessons data for different subjects ---
+// --- Import lessons data directly ---
 import lessonsMateData from "../../../public/lessons_mate.json";
 import lessonsFizicaData from "../../../public/lessons.json"; // Default physics
-import "~/components/ui/8bit/styles/retro.css";
+import "~/components/ui/8bit/styles/retro.css"; // Stilul tău retro
 
 // --- Importă noile hook-uri și componente ---
-import { usePersonalizeLesson, useGenerateClarification } from "../api/helper/gemini";
+import {
+  usePersonalizeLesson,
+  useGenerateClarification,
+} from "../api/helper/gemini";
 import { Streamdown } from "streamdown";
-import remarkMath from "remark-math";
-import rehypeKatex from "rehype-katex";
-import "katex/dist/katex.min.css";
-import { toast } from "sonner";
+import remarkMath from "remark-math"; // Pentru formule matematice
+import rehypeKatex from "rehype-katex"; // Pentru randarea Katex
+import "katex/dist/katex.min.css"; // CSS pentru Katex
+import { toast } from "sonner"; // Sistemul de notificări
 
 // --- Importă componentele shadcn/ui ---
 import { Button } from "../../components/ui/8bit/button";
@@ -22,6 +25,7 @@ import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter, // Asigură-te că ai importat CardFooter
   CardHeader,
   CardTitle,
 } from "../../components/ui/8bit/card";
@@ -58,33 +62,38 @@ interface Lesson {
   image: string | null;
 }
 
+// --- CHEIE PENTRU LOCALSTORAGE ---
+// Folosim o cheie dinamică pentru a salva progresul pe fiecare materie
+const getLessonsReadKey = (subject: string) => `lessonsRead_${subject}`;
+
 // --- Componenta Principală a Paginii ---
 
 function LessonBrowserPage() {
+  const navigate = useNavigate(); // Hook pentru navigare
   const search = Route.useSearch();
-  const subject = search['subject'];
-  
-  // Select lessons based on subject
+  const subject = search['subject'] || "matematica"; // Materia curentă
+
+  // --- Logica de încărcare a lecțiilor (din 'main') ---
   const getLessonsForSubject = (subjectId: string) => {
     switch (subjectId) {
       case "matematica":
-        return lessonsMateData.slice(0, 10) as Lesson[]; // Use first 10 for demo
+        return lessonsMateData.slice(0, 10) as Lesson[];
       case "fizica":
         return lessonsFizicaData as Lesson[];
       case "geometrie":
-        // For now, use math lessons as geometry placeholder
         return lessonsMateData.slice(10, 20) as Lesson[];
       default:
         return lessonsFizicaData as Lesson[];
     }
   };
 
-  const lessons = getLessonsForSubject(subject || "matematica");
+  const lessons = getLessonsForSubject(subject);
+  const lessonsReadKey = getLessonsReadKey(subject); // Cheia dinamică pt localStorage
 
   const personalizeMutation = usePersonalizeLesson();
   const clarificationMutation = useGenerateClarification();
 
-  // --- State-uri (neschimbate) ---
+  // --- State-uri ---
   const [selectedLesson, setSelectedLesson] = useState<Lesson | null>(null);
   const [displayedText, setDisplayedText] = useState<string | null>(null);
   const [stylePrompt, setStylePrompt] = useState("");
@@ -96,7 +105,40 @@ function LessonBrowserPage() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
-  // Scroll to bottom whenever conversation history changes
+  // --- STATE PENTRU LECȚII CITITE ---
+  const [readLessons, setReadLessons] = useState<Set<string>>(new Set());
+
+  // --- Efecte pentru Sincronizarea cu LocalStorage ---
+  // 1. Încarcă starea (depinde de 'lessonsReadKey', deci de materie)
+  useEffect(() => {
+    try {
+      const storedData = localStorage.getItem(lessonsReadKey);
+      if (storedData) {
+        setReadLessons(new Set(JSON.parse(storedData)));
+      }
+    } catch (e) {
+      console.error("Failed to parse lessonsRead from localStorage", e);
+    }
+  }, [lessonsReadKey]); // Se re-rulează la schimbarea materiei
+
+  // 2. Salvează starea
+  useEffect(() => {
+    if (readLessons.size > 0 || localStorage.getItem(lessonsReadKey)) {
+      localStorage.setItem(
+        lessonsReadKey,
+        JSON.stringify(Array.from(readLessons))
+      );
+    }
+  }, [readLessons, lessonsReadKey]);
+
+  // --- Verifică dacă toate lecțiile sunt citite ---
+  const allLessonsRead = useMemo(() => {
+    if (!lessons || lessons.length === 0) return false;
+    // Verifică dacă toate titlurile lecțiilor CURENTE sunt în setul de citite
+    return lessons.every(lesson => readLessons.has(lesson.title));
+  }, [readLessons, lessons]);
+
+  // Scroll to bottom
   useEffect(() => {
     if (scrollAreaRef.current) {
       const scrollContainer = scrollAreaRef.current.querySelector(
@@ -119,6 +161,14 @@ function LessonBrowserPage() {
     setDialogOpen(false);
     personalizeMutation.reset();
     clarificationMutation.reset();
+  };
+
+  // HANDLER PENTRU BUTONUL DE MARCARE
+  const handleMarkAsRead = () => {
+    if (selectedLesson) {
+      setReadLessons((prevSet) => new Set(prevSet).add(selectedLesson.title));
+      toast.success(`Lecția "${selectedLesson.title}" a fost marcată ca terminată!`);
+    }
   };
 
   const handlePersonalizeSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -150,22 +200,16 @@ function LessonBrowserPage() {
     );
   };
 
-  /**
-   * --- MODIFICAT ---
-   * Apelat când utilizatorul dă drumul la mouse deasupra textului lecției
-   */
   const handleTextSelection = () => {
     const selection = window.getSelection();
     const text = selection?.toString().trim() ?? "";
 
-    // Only proceed if there's actual selected text and dialog is not already open
     if (text.length > 0 && !dialogOpen) {
       setHighlightedText(text);
       setClarificationQuestion("");
       setConversationHistory([]);
       clarificationMutation.reset();
 
-      // Use requestAnimationFrame for better performance
       requestAnimationFrame(() => {
         setDialogOpen(true);
       });
@@ -182,7 +226,6 @@ function LessonBrowserPage() {
       return;
     }
 
-    // Add user question to conversation history
     const userMessage = clarificationQuestion;
     setConversationHistory((prev) => [...prev, { role: "user", content: userMessage }]);
     setClarificationQuestion("");
@@ -196,7 +239,6 @@ function LessonBrowserPage() {
       {
         onSuccess: (data) => {
           if (data.success) {
-            // Add AI response to conversation history
             setConversationHistory((prev) => [
               ...prev,
               {
@@ -221,17 +263,17 @@ function LessonBrowserPage() {
     );
   };
 
-  // --- Randare JSX ---
+  // Funcție pentru titlul dinamic
   const getSubjectTitle = (subjectId: string) => {
     switch (subjectId) {
       case "matematica":
-        return "📐 Mathematics";
+        return "📐 Matematică";
       case "fizica":
-        return "⚛️ Physics";
+        return "⚛️ Fizică";
       case "geometrie":
-        return "📏 Geometry";
+        return "📏 Geometrie";
       default:
-        return "📚 Lessons";
+        return "📚 Lecții";
     }
   };
 
@@ -239,10 +281,10 @@ function LessonBrowserPage() {
     <div className="max-w-5xl mx-auto p-4 md:p-8 space-y-6">
       <div className="text-center space-y-2 mb-8">
         <h1 className="text-5xl md:text-6xl font-bold retro">
-          {getSubjectTitle(subject || "matematica")}
+          {getSubjectTitle(subject)}
         </h1>
         <p className="text-lg text-muted-foreground">
-          Select a lesson to start learning
+          Selectează o lecție pentru a începe să înveți
         </p>
       </div>
 
@@ -250,10 +292,10 @@ function LessonBrowserPage() {
       <Card className="shadow-lg">
         <CardHeader className="space-y-2">
           <CardTitle className="text-3xl flex items-center gap-2">
-            ✨ Choose a Lesson
+            ✨ Alege o Lecție
           </CardTitle>
           <CardDescription className="text-base">
-            Select a lesson from the list to begin
+            Lecțiile citite vor fi marcate cu ✅
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -268,11 +310,12 @@ function LessonBrowserPage() {
               }}
             >
               <SelectTrigger className="w-full">
-                <SelectValue placeholder="Select a lesson..." />
+                <SelectValue placeholder="Selectează o lecție..." />
               </SelectTrigger>
               <SelectContent>
                 {lessons.map((lesson: Lesson) => (
                   <SelectItem key={lesson.title} value={lesson.title}>
+                    {readLessons.has(lesson.title) ? "✅ " : "⏳ "}
                     {lesson.title}
                   </SelectItem>
                 ))}
@@ -280,8 +323,8 @@ function LessonBrowserPage() {
             </Select>
           ) : (
             <Alert variant="destructive">
-              <AlertTitle>Error</AlertTitle>
-              <AlertDescription>Could not load lessons.</AlertDescription>
+              <AlertTitle>Eroare</AlertTitle>
+              <AlertDescription>Nu s-au putut încărca lecțiile.</AlertDescription>
             </Alert>
           )}
         </CardContent>
@@ -294,11 +337,11 @@ function LessonBrowserPage() {
           <Card className="shadow-lg">
             <CardHeader className="space-y-2">
               <CardTitle className="text-2xl flex items-center gap-2">
-                🎨 Personalize Lesson
+                🎨 Personalizează Lecția
               </CardTitle>
               <CardDescription className="text-base">
-                How would you like this lesson? (e.g., "simpler", "for a child",
-                "more detailed")
+                Cum ai vrea să fie această lecție? (Ex: "mai simplă", "pentru un
+                copil", "mai detaliată")
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -310,7 +353,7 @@ function LessonBrowserPage() {
                   id="stylePrompt"
                   value={stylePrompt}
                   onChange={(e) => setStylePrompt(e.target.value)}
-                  placeholder="What style do you want for this lesson?"
+                  placeholder="Ce stil dorești pentru această lecție?"
                   className="h-12 flex-1"
                 />
                 <Button
@@ -319,13 +362,14 @@ function LessonBrowserPage() {
                   className="h-11 px-8 font-semibold"
                 >
                   {personalizeMutation.isPending
-                    ? "Personalizing..."
-                    : "Personalize"}
+                    ? "⏳ Se personalizează..."
+                    : "✨ Personalizează"}
                 </Button>
               </form>
             </CardContent>
           </Card>
 
+          {/* --- 3. Previewer-ul de Lecție --- */}
           <Card className="shadow-lg">
             <CardHeader className="space-y-3">
               <div className="flex items-center justify-between">
@@ -334,8 +378,8 @@ function LessonBrowserPage() {
                 </CardTitle>
               </div>
               <CardDescription className="text-base">
-                💡 <strong>Tip:</strong> Select any text to ask for AI
-                clarifications
+                💡 <strong>Sfat:</strong> Selectează orice text pentru a cere
+                clarificări AI
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -344,6 +388,7 @@ function LessonBrowserPage() {
                   onMouseUp={handleTextSelection}
                   className="prose prose-lg dark:prose-invert max-w-none cursor-text select-text"
                 >
+                  {/* Randare Markdown cu suport pentru Matematică */}
                   <Streamdown remarkPlugins={[remarkMath]} rehypePlugins={[rehypeKatex]}>
                     {displayedText}
                   </Streamdown>
@@ -351,8 +396,8 @@ function LessonBrowserPage() {
 
                 <DialogContent className="sm:max-w-[1000px] max-h-[92vh] flex flex-col">
                   <DialogHeader>
-                    <DialogTitle>AI, explain to me!</DialogTitle>
-                    <DialogDescription>You selected:</DialogDescription>
+                    <DialogTitle>AI, explică-mi!</DialogTitle>
+                    <DialogDescription>Ai selectat:</DialogDescription>
                     <div className="mt-2 p-3 bg-gray-100 dark:bg-gray-800 rounded border-l-4 border-gray-400 dark:border-gray-600">
                       <p className="text-sm text-gray-700 dark:text-gray-300 italic">
                         "{highlightedText?.substring(0, 150)}..."
@@ -368,7 +413,7 @@ function LessonBrowserPage() {
                     <div className="space-y-4 px-4">
                       {conversationHistory.length === 0 && (
                         <div className="text-center text-sm text-muted-foreground py-8">
-                          Ask a question about the selected text
+                          Pune o întrebare despre textul selectat
                         </div>
                       )}
                       {conversationHistory.map((message, index) => (
@@ -381,6 +426,7 @@ function LessonBrowserPage() {
                               title="ReLu"
                               description={
                                 <div className="prose prose-sm max-w-none dark:prose-invert">
+                                  {/* Randare Markdown cu suport pentru Matematică */}
                                   <Streamdown
                                     remarkPlugins={[remarkMath]}
                                     rehypePlugins={[rehypeKatex]}
@@ -407,7 +453,7 @@ function LessonBrowserPage() {
                           avatarSrc="https://imgcdn.stablediffusionweb.com/2024/9/12/3e17fdb4-90a1-434c-83cc-d827a0e91fdf.jpg"
                           avatarFallback="AI"
                           title="ReLu"
-                          description="Thinking..."
+                          description="Se gândește..."
                         />
                       )}
                     </div>
@@ -420,7 +466,7 @@ function LessonBrowserPage() {
                         id="clarificationQuestion"
                         value={clarificationQuestion}
                         onChange={(e) => setClarificationQuestion(e.target.value)}
-                        placeholder="Ask a question..."
+                        placeholder="Pune o întrebare..."
                         className="flex-1 min-h-[60px] max-h-[120px]"
                         onKeyDown={(e) => {
                           if (e.key === "Enter" && !e.shiftKey) {
@@ -436,18 +482,59 @@ function LessonBrowserPage() {
                         }
                         className="self-end"
                       >
-                        Send
+                        Trimite
                       </Button>
                     </div>
                     <p className="text-xs text-muted-foreground mt-2">
-                      Press Enter to send, Shift+Enter for new line
+                      Apasă Enter pentru a trimite, Shift+Enter pentru linie
+                      nouă
                     </p>
                   </form>
                 </DialogContent>
               </Dialog>
             </CardContent>
+
+            {/* --- BUTONUL NOU DE MARCARE --- */}
+            <CardFooter className="flex justify-end border-t pt-6">
+              <Button
+                variant={
+                  readLessons.has(selectedLesson.title) ? "outline" : "default"
+                }
+                disabled={readLessons.has(selectedLesson.title)}
+                onClick={handleMarkAsRead}
+                className="font-semibold"
+              >
+                {readLessons.has(selectedLesson.title)
+                  ? "✅ Lecție Terminată"
+                  : "Marchează ca Terminat"}
+              </Button>
+            </CardFooter>
           </Card>
         </>
+      )}
+
+      {/* --- 4. BUTONUL BOSS BATTLE --- */}
+      {allLessonsRead && (
+        <Card className="shadow-lg border-4 border-red-500 bg-red-100/20 dark:bg-red-900/20">
+          <CardHeader>
+            <CardTitle className="text-3xl text-center text-red-700 dark:text-red-400 retro">
+              ☠️ TOATE LECȚIILE COMPLETATE! ☠️
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-col items-center gap-4">
+            <p className="text-lg text-center font-semibold">
+              Ești gata pentru provocarea finală?
+            </p>
+            {/* Butonul de Boss Battle dinamic */}
+            <Button
+              variant="destructive"
+              className="px-16 py-8 text-2xl font-bold retro animate-pulse"
+              onClick={() => navigate({ to: `/boss-battle/${subject}` })}
+            >
+              🔥 BOSS BATTLE 🔥
+            </Button>
+          </CardContent>
+        </Card>
       )}
     </div>
   );
@@ -457,6 +544,7 @@ function LessonBrowserPage() {
 export const Route = createFileRoute("/lesson/")({
   component: LessonBrowserPage,
   validateSearch: (search: Record<string, unknown>) => {
+    // Validează și asigură un subject default
     return {
       subject: (search['subject'] as string) || "matematica",
     };
