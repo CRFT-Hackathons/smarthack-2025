@@ -28,6 +28,21 @@ function ProfilePage() {
     new Set(["chapter-capitolul_1-sub-0", "chapter-capitolul_1-sub-1"])
   );
 
+  // Completed subchapters for science (Physics) - 70% completion (9 out of 12)
+  const [completedScienceSubchapters, setCompletedScienceSubchapters] = useState<Set<string>>(
+    new Set([
+      "chapter-capitolul_1-sub-0", // Corpuri fizice și fenomene fizice
+      "chapter-capitolul_1-sub-1", // Mărimi fizice și unități de măsură
+      "chapter-capitolul_1-sub-2", // Erori de măsurare
+      "chapter-capitolul_2-sub-0", // Mișcarea și repausul
+      "chapter-capitolul_2-sub-1", // Viteza și accelerația
+      "chapter-capitolul_2-sub-2", // Forțe și echilibru
+      "chapter-capitolul_3-sub-0", // Temperatura și căldura
+      "chapter-capitolul_3-sub-1", // Dilatarea termică
+      "chapter-capitolul_3-sub-2", // Schimbări de stare de agregare
+    ])
+  );
+
   // --- INIȚIALIZĂM HOOK-UL DE STATISTICI ---
   // Am eliminat funcțiile de resetare, deoarece nu mai sunt folosite
   const { stats } = useStats();
@@ -111,8 +126,94 @@ function ProfilePage() {
     },
   };
 
+  // Science (Physics) skill tree data
+  const scienceData = {
+    fizica: {
+      capitolul_1: {
+        titlu: "Concepte de bază în fizică",
+        subcapitole: [
+          {
+            titlu: "Corpuri fizice și fenomene fizice",
+            descriere: "Definiție, stări de agregare, clasificarea fenomenelor fizice.",
+          },
+          {
+            titlu: "Mărimi fizice și unități de măsură",
+            descriere: "Sistemul Internațional, măsurarea directă și indirectă.",
+          },
+          {
+            titlu: "Erori de măsurare",
+            descriere: "Tipuri de erori, surse, calculul erorilor.",
+          },
+        ],
+      },
+      capitolul_2: {
+        titlu: "Fenomene mecanice",
+        subcapitole: [
+          {
+            titlu: "Mișcarea și repausul",
+            descriere: "Definiție, relativitatea mișcării, traiectorie.",
+          },
+          {
+            titlu: "Viteza și accelerația",
+            descriere: "Tipuri de mișcare, calcul, reprezentare grafică.",
+          },
+          {
+            titlu: "Forțe și echilibru",
+            descriere: "Forța, principiile mecanicii, echilibrul corpurilor.",
+          },
+        ],
+      },
+      capitolul_3: {
+        titlu: "Fenomene termice",
+        subcapitole: [
+          {
+            titlu: "Temperatura și căldura",
+            descriere: "Scara Celsius, echilibru termic, transfer de căldură.",
+          },
+          {
+            titlu: "Dilatarea termică",
+            descriere: "Dilatarea liniară, de suprafață și de volum.",
+          },
+          {
+            titlu: "Schimbări de stare de agregare",
+            descriere: "Topire, solidificare, vaporizare, condensare.",
+          },
+        ],
+      },
+      capitolul_4: {
+        titlu: "Fenomene electrice și optice",
+        subcapitole: [
+          {
+            titlu: "Curentul electric",
+            descriere: "Definiție, intensitate, tensiune, rezistență.",
+          },
+          {
+            titlu: "Legea lui Ohm",
+            descriere: "Circuit electric simplu, aplicații.",
+          },
+          {
+            titlu: "Lumina și propagarea ei",
+            descriere: "Surse de lumină, reflexie, refracție.",
+          },
+        ],
+      },
+    },
+  };
+
   const handleSubchapterClick = (subchapterId: string) => {
     setCompletedSubchapters((prev) => {
+      const newSet = new Set(prev);
+      if (newSet.has(subchapterId)) {
+        newSet.delete(subchapterId);
+      } else {
+        newSet.add(subchapterId);
+      }
+      return newSet;
+    });
+  };
+
+  const handleScienceSubchapterClick = (subchapterId: string) => {
+    setCompletedScienceSubchapters((prev: Set<string>) => {
       const newSet = new Set(prev);
       if (newSet.has(subchapterId)) {
         newSet.delete(subchapterId);
@@ -229,12 +330,12 @@ function ProfilePage() {
           />
 
           {/* --- SECȚIUNEA DE STATISTICI ACTUALIZATĂ --- */}
-          <Card className="shadow-lg">
+          {/* <Card className="shadow-lg">
             <CardHeader>
               <CardTitle className="text-2xl retro">📊 Statistici</CardTitle>
             </CardHeader>
             {/* Am folosit grid grid-cols-2 pentru aliniere */}
-            <CardContent className="grid grid-cols-2 gap-x-4 gap-y-5 text-lg">
+            {/* <CardContent className="grid grid-cols-2 gap-x-4 gap-y-5 text-lg">
               <span className="text-muted-foreground">Sesiuni Practică:</span>
               <span className="font-bold retro text-xl justify-self-end">
                 {stats.practiceSessions}
@@ -256,7 +357,7 @@ function ProfilePage() {
               </span>
             </CardContent>
             {/* CardFooter a fost eliminat complet */}
-          </Card>
+         {/* </Card> */}
           {/* --- SFÂRȘIT SECȚIUNE STATISTICI --- */}
         </div>
 
@@ -306,8 +407,12 @@ function ProfilePage() {
               </TabsContent>
 
               <TabsContent value="science" className="mt-0">
-                <div className="h-[600px] w-full flex items-center justify-center text-muted-foreground">
-                  <p className="retro">Science skill tree coming soon...</p>
+                <div className="h-[600px] w-full">
+                  <SkillTree
+                    data={scienceData}
+                    onSubchapterClick={handleScienceSubchapterClick}
+                    completedSubchapters={completedScienceSubchapters}
+                  />
                 </div>
               </TabsContent>
 

@@ -1,6 +1,6 @@
 // app/routes/boss-battle.$subject.tsx
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import React, { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback } from "react";
 
 // --- Importă componentele 8bit ---
 import { Button } from "../../components/ui/8bit/button";
@@ -103,12 +103,6 @@ const hardcodedQuiz = {
   ],
 };
 
-interface QuizQuestion {
-  question: string;
-  possibleAnswers: { id: number; text: string }[];
-  correctAnswer: number;
-}
-
 const BOSS_MAX_HP = hardcodedQuiz.quiz.length;
 const PLAYER_MAX_HP = 3;
 
@@ -130,6 +124,10 @@ function BossBattlePage() {
 
   const quiz = useMemo(() => hardcodedQuiz.quiz, []);
   const currentQuestion = quiz[currentQuestionIndex];
+  
+  if (!currentQuestion) {
+    return <div>Loading...</div>;
+  }
 
   const playerIsHit = feedback === "incorrect";
   const bossIsHit = feedback === "correct";
@@ -169,25 +167,25 @@ function BossBattlePage() {
 
     // --- LOGICA DE FINAL DE JOC MUTATĂ AICI ---
 
-    // Verifică dacă cineva a pierdut
+    // Check if someone lost
     if (newPlayerHP <= 0) {
       setTimeout(() => {
         setGameOver("lose");
-        toast("Ai fost învins... Mai încearcă!");
-      }, 1000); // Așteaptă 1s să se vadă lovitura
+        toast("You were defeated... Try again!");
+      }, 1000); // Wait 1s to see the hit
       return;
     }
 
     if (newBossHP <= 0) {
       setTimeout(() => {
         setGameOver("win");
-        addCoins(100); // Acordă recompensa AICI
-        toast("🎉 VICTORIE! Ai primit 100 de monede!");
+        addCoins(100); // Award the reward HERE
+        toast("🎉 VICTORY! You received 100 coins!");
       }, 1000);
       return;
     }
 
-    // Dacă nimeni nu a pierdut, treci la următoarea întrebare
+    // If no one lost, move to the next question
     setTimeout(() => {
       const nextQuestionIndex = currentQuestionIndex + 1;
 
@@ -196,15 +194,15 @@ function BossBattlePage() {
         setSelectedAnswer(null);
         setFeedback(null);
       } else {
-        // A terminat toate întrebările și nimeni nu are HP 0
+        // Finished all questions and no one has 0 HP
         setGameOver("win");
-        addCoins(100); // Acordă recompensa AICI
-        toast("🎉 VICTORIE! Ai primit 100 de monede!");
+        addCoins(100); // Award the reward HERE
+        toast("🎉 VICTORY! You received 100 coins!");
       }
-    }, 1500); // Așteaptă 1.5s
+    }, 1500); // Wait 1.5s
   };
 
-  // --- Componenta pentru Overlay (VICTORIE și ÎNFRÂNGERE) ---
+  // --- Component for Overlay (VICTORY and DEFEAT) ---
   const GameOverOverlay = () => {
     if (gameOver === "win") {
       return (
@@ -212,27 +210,27 @@ function BossBattlePage() {
           <ConfettiAnimation />
           <div className="z-10 text-center space-y-6">
             <h2 className="text-7xl font-bold retro drop-shadow-lg animate-bounce-slow">
-              VICTORIE!
+              VICTORY!
             </h2>
             <p className="text-3xl font-semibold">
-              Ai învins boss-ul "{subject}"!
+              You defeated the "{subject}" boss!
             </p>
-            {/* --- TEXT ACTUALIZAT CU RECOMPENSA --- */}
+            {/* --- UPDATED TEXT WITH REWARD --- */}
             <p className="text-2xl font-semibold text-yellow-300 retro">
-              +100 Monede 🪙
+              +100 Coins 🪙
             </p>
 
             <Button
               onClick={resetGame}
               className="px-10 py-5 text-xl bg-white text-black hover:bg-gray-200 retro border-2 border-black"
             >
-              Joacă din nou
+              Play Again
             </Button>
             <Button
-              onClick={() => navigate({ to: "/lesson" })}
+              onClick={() => navigate({ to: "/lesson", search: { subject: "matematica" } })}
               className="ml-4 px-10 py-5 text-xl bg-white text-black hover:bg-gray-200 retro border-2 border-black"
             >
-              Înapoi la Lecții
+              Back to Lessons
             </Button>
           </div>
         </div>
@@ -247,46 +245,46 @@ function BossBattlePage() {
             <h2 className="text-8xl font-bold retro drop-shadow-lg text-red-300 animate-glitch">
               GAME OVER
             </h2>
-            <p className="text-3xl text-red-200">AI FOST ÎNVINS!</p>
+            <p className="text-3xl text-red-200">YOU WERE DEFEATED!</p>
             <p className="text-xl">
-              Nu te descuraja, chiar și cei mai mari eroi eșuează uneori. Învață
-              din greșeli și revino mai puternic!
+              Don't give up, even the greatest heroes fail sometimes. Learn
+              from your mistakes and come back stronger!
             </p>
 
             <Button
               onClick={resetGame}
               className="px-10 py-5 text-xl bg-white text-black hover:bg-gray-200 retro border-2 border-black"
             >
-              Reîncearcă
+              Try Again
             </Button>
             <Button
-              onClick={() => navigate({ to: "/lesson" })}
+              onClick={() => navigate({ to: "/lesson", search: { subject: "matematica" } })}
               className="ml-4 px-10 py-5 text-xl bg-white text-black hover:bg-gray-200 retro border-2 border-black"
             >
-              Înapoi la Lecții
+              Back to Lessons
             </Button>
           </div>
         </div>
       );
     }
 
-    return null; // Nu afișa nimic dacă jocul e în desfășurare
+    return null; // Don't display anything if game is in progress
   };
 
-  // --- ECRANUL PRINCIPAL DE LUPTĂ (Randează mereu) ---
+  // --- MAIN BATTLE SCREEN (Always renders) ---
   return (
     <div className="min-h-screen flex flex-col items-center p-4 md:p-8 space-y-6 text-center relative">
-      {/* --- Aici se randează overlay-ul PESTE joc --- */}
+      {/* --- Overlay renders OVER the game --- */}
       <GameOverOverlay />
       <h1 className="text-5xl font-bold retro text-yellow-500 drop-shadow-lg">
         BOSS BATTLE: {subject.toUpperCase()}
       </h1>
       <p className="text-lg text-muted-foreground">
-        Învinge-l pe Lordul Întrebărilor pentru a-ți demonstra cunoștinle!
+        Defeat the Lord of Questions to prove your knowledge!
       </p>
       {/* HP Bars */}
-      <div className="flex justify-around items-center my-8 w-full max-w-4xl">
-        <div className="flex flex-col items-center">
+      <div className="flex justify-around items-end my-8 w-full max-w-4xl">
+        <div className="flex flex-col items-center w-48">
           <div
             className={`
               w-32 h-32 pixelated 
@@ -295,25 +293,26 @@ function BossBattlePage() {
               ${playerIsHit ? "animate-hit" : ""}
             `}
             role="img"
-            aria-label="Erou"
+            aria-label="Hero"
           />
-          <h3 className="text-2xl font-bold retro mt-2">Eroul</h3>
+          <h3 className="text-2xl font-bold retro mt-2">Hero</h3>
 
           <Progress
-            key={`player-${playerHP}`}
             value={playerProgressPercent}
-            className="w-40 h-6 bg-neutral-700 border-2 border-black [&>div]:bg-green-500"
+            variant="retro"
+            progressBg="bg-green-500"
+            className="w-96 h-2 mt-2"
           />
           <span className="text-lg retro mt-1">
             {playerHP} / {PLAYER_MAX_HP} HP
           </span>
         </div>
-        <span className="text-4xl font-bold retro text-red-500 px-8">VS</span>
-        <div className="flex flex-col items-center">
+        <span className="text-4xl font-bold retro text-red-500 px-8 mb-8">VS</span>
+        <div className="flex flex-col items-center w-48">
           <div
             className={`
               w-40 h-40 pixelated 
-              bg-[url('/hero.png')] 
+              bg-[url('/final_boss.png')] 
               bg-contain bg-no-repeat bg-center
               ${bossIsHit ? "animate-hit" : ""}
             `}
@@ -323,9 +322,10 @@ function BossBattlePage() {
           <h3 className="text-2xl font-bold retro mt-2">Boss</h3>
 
           <Progress
-            key={`boss-${bossHP}`}
             value={bossProgressPercent}
-            className="w-40 h-6 bg-neutral-700 border-2 border-black [&>div]:bg-red-500"
+            variant="retro"
+            progressBg="bg-red-500"
+            className="w-96 h-2 mt-2"
           />
           <span className="text-lg retro mt-1">
             {bossHP} / {BOSS_MAX_HP} HP
@@ -336,7 +336,7 @@ function BossBattlePage() {
       <Card className="shadow-lg retro-border-3 w-full max-w-4xl">
         <CardHeader>
           <CardTitle className="text-3xl retro text-blue-500">
-            Întrebarea {currentQuestionIndex + 1} / {quiz.length}
+            Question {currentQuestionIndex + 1} / {quiz.length}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -358,12 +358,12 @@ function BossBattlePage() {
           {feedback && (
             <Alert className="mt-4 retro-border-2">
               <AlertTitle>
-                {feedback === "correct" ? "Corect!" : "Greșit!"}
+                {feedback === "correct" ? "Correct!" : "Wrong!"}
               </AlertTitle>
               <AlertDescription>
                 {feedback === "correct"
-                  ? "Ai aplicat o lovitură puternică boss-ului!"
-                  : "Ai fost lovit! Mai încearcă."}
+                  ? "You dealt a powerful blow to the boss!"
+                  : "You were hit! Try again."}
               </AlertDescription>
             </Alert>
           )}

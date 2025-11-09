@@ -5,7 +5,10 @@ import React from "react";
 
 // --- Import lessons data directly ---
 import lessonsMateData from "../../../public/lessons_mate.json";
-import lessonsFizicaData from "../../../public/lessons.json"; // Default physics
+import lessonsFizicaData from "../../../public/lessons_fizica.json"; // Physics lessons
+import curriculumMateData from "../../../public/curriculum.json"; // Matematica curriculum
+import curriculumFizicaData from "../../../public/curriculum_fizica.json"; // Fizica curriculum
+import curriculumInfoData from "../../../public/curriculum_info.json"; // Informatica curriculum
 import "~/components/ui/8bit/styles/retro.css"; // Stilul tău retro
 
 // --- Importă noile hook-uri și componente ---
@@ -24,7 +27,6 @@ import { useCoins } from "../../hooks/use-coins";
 // --- MODIFICARE: Importă hook-ul pentru statistici ---
 import { useStats } from "../../hooks/use-stats";
 
-// --- Importă componentele shadcn/ui ---
 import { Button } from "../../components/ui/8bit/button";
 import {
   Card,
@@ -76,7 +78,13 @@ const getLessonsReadKey = (subject: string) => `lessonsRead_${subject}`;
 function LessonBrowserPage() {
   const navigate = useNavigate(); // Hook pentru navigare
   const search = Route.useSearch();
-  const subject = search["subject"] || "matematica"; // Materia curentă
+  const subject = search["subject"] || null; // Materia curentă
+  const chapter = search["chapter"] || null; // Selected chapter
+
+  // --- View mode state ---
+  const [viewMode, setViewMode] = useState<"courses" | "chapters" | "lessons">(
+    subject && chapter ? "lessons" : subject ? "chapters" : "courses"
+  );
 
   // --- Logica de încărcare a lecțiilor (din 'main') ---
   const getLessonsForSubject = (subjectId: string) => {
@@ -92,8 +100,8 @@ function LessonBrowserPage() {
     }
   };
 
-  const lessons = getLessonsForSubject(subject);
-  const lessonsReadKey = getLessonsReadKey(subject); // Cheia dinamică pt localStorage
+  const lessons = subject ? getLessonsForSubject(subject) : [];
+  const lessonsReadKey = subject ? getLessonsReadKey(subject) : "lessonsRead_default"; // Cheia dinamică pt localStorage
 
   const personalizeMutation = usePersonalizeLesson();
   const clarificationMutation = useGenerateClarification();
@@ -304,16 +312,191 @@ function LessonBrowserPage() {
     }
   };
 
+  // Get curriculum data based on subject
+  const getCurriculumData = useMemo(() => {
+    switch (subject) {
+      case "matematica":
+        return curriculumMateData as any;
+      case "fizica":
+        return curriculumFizicaData as any;
+      case "geometrie":
+        return curriculumMateData as any; // Use math for geometry
+      case "informatica":
+        return curriculumInfoData as any;
+      default:
+        return curriculumMateData as any;
+    }
+  }, [subject]);
+
+  // Get curriculum chapters
+  const curriculumChapters = useMemo(() => {
+    const skillTree = getCurriculumData.skillTree?.["Matematică"] || 
+                      getCurriculumData.skillTree?.["Fizică"] ||
+                      getCurriculumData.skillTree?.["Informatică"];
+    
+    if (!skillTree) return [];
+    
+    return Object.entries(skillTree).map(([key, value]: [string, any]) => ({
+      id: key,
+      title: value.titlu,
+      subchapters: value.subcapitole || [],
+    }));
+  }, [getCurriculumData]);
+
+  // Handle course selection
+  const handleCourseClick = (courseId: string) => {
+    setViewMode("chapters");
+    navigate({ 
+      to: "/lesson", 
+      search: { subject: courseId, chapter: null } 
+    });
+  };
+
+  // Handle chapter click
+  const handleChapterClick = (chapterId: string) => {
+    setViewMode("lessons");
+    navigate({ 
+      to: "/lesson", 
+      search: { subject: subject, chapter: chapterId } 
+    });
+  };
+
+  // Available courses
+  const courses = [
+    {
+      id: "matematica",
+      title: "📐 Mathematics",
+      emoji: "📐",
+      description: "Natural numbers, fractions, geometry and more",
+      color: "from-blue-500 to-cyan-500",
+    },
+    {
+      id: "fizica",
+      title: "⚛️ Physics",
+      emoji: "⚛️",
+      description: "Basic concepts, mechanical, thermal, electrical and optical phenomena",
+      color: "from-purple-500 to-pink-500",
+    },
+    {
+      id: "geometrie",
+      title: "📏 Geometry",
+      emoji: "📏",
+      description: "Points, lines, angles, geometric figures and theorems",
+      color: "from-green-500 to-emerald-500",
+    },
+    {
+      id: "informatica",
+      title: "💻 Computer Science",
+      emoji: "💻",
+      description: "Programming, algorithms, data structures and more",
+      color: "from-orange-500 to-red-500",
+    },
+  ];
+
   return (
-    <div className="max-w-5xl mx-auto p-4 md:p-8 space-y-6">
-      <div className="text-center space-y-2 mb-8">
+    <div className="container mx-auto max-w-7xl px-4 py-6 md:px-6 md:py-8">
+      <div className="text-center space-y-2 mb-10">
         <h1 className="text-5xl md:text-6xl font-bold retro">
-          {getSubjectTitle(subject)}
+          {viewMode === "courses" ? "📚 Courses" : subject ? getSubjectTitle(subject) : "📚 Courses"}
         </h1>
         <p className="text-lg text-muted-foreground">
-          Selectează o lecție pentru a începe să înveți
+          {viewMode === "courses" 
+            ? "Choose a course to start learning" 
+            : viewMode === "chapters"
+            ? "Choose a Chapter to Explore" 
+            : "Select a lesson to start learning"}
         </p>
       </div>
+
+      {/* Back buttons */}
+      {viewMode === "chapters" && (
+        <Button 
+          onClick={() => {
+            setViewMode("courses");
+            navigate({ to: "/lesson", search: { subject: null, chapter: null } });
+          }} 
+          variant="outline" 
+          className="mb-6"
+        >
+          ← Back to Courses
+        </Button>
+      )}
+      {viewMode === "lessons" && (
+        <Button 
+          onClick={() => {
+            setViewMode("chapters");
+            navigate({ to: "/lesson", search: { subject: subject, chapter: null } });
+          }} 
+          variant="outline" 
+          className="mb-6"
+        >
+          ← Back to Chapters
+        </Button>
+      )}
+
+      {/* Course Selection View */}
+      {viewMode === "courses" && (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {courses.map((course) => (
+            <Card 
+              key={course.id}
+              className="cursor-pointer hover:shadow-2xl transition-all duration-300 hover:scale-[1.02] border-2 hover:border-primary/50 bg-card h-full"
+              onClick={() => handleCourseClick(course.id)}
+            >
+              <CardHeader className="pb-3">
+                <div className="flex flex-col items-center text-center gap-3">
+                  <div className="text-6xl">{course.emoji}</div>
+                  <CardTitle className="text-xl leading-tight">
+                    {course.title}
+                  </CardTitle>
+                </div>
+              </CardHeader>
+              <CardContent className="pt-0 pb-6">
+                <p className="text-sm text-muted-foreground text-center">
+                  {course.description}
+                </p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      )}
+
+      {/* Chapters Grid View */}
+      {viewMode === "chapters" && subject && (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {curriculumChapters.map((chapter, index) => (
+            <Card 
+              key={chapter.id}
+              className="cursor-pointer hover:shadow-2xl transition-all duration-300 hover:scale-[1.02] border-2 hover:border-primary/50 bg-card h-full"
+              onClick={() => handleChapterClick(chapter.id)}
+            >
+              <CardHeader className="pb-3">
+                <div className="flex items-start gap-4">
+                  <div className="text-5xl shrink-0">📚</div>
+                  <div className="flex-1 min-w-0">
+                    <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1">
+                      Chapter {index + 1}
+                    </div>
+                    <CardTitle className="text-base leading-tight line-clamp-2">
+                      {chapter.title}
+                    </CardTitle>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent className="pt-0 pb-6">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <span className="text-lg">📖</span>
+                  <span>{chapter.subchapters.length} topics</span>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      )}
+
+      {/* Lesson Selection View */}
+      {viewMode === "lessons" && (
+        <>
 
       {/* --- 1. Dropdown de Selecție --- */}
       <Card className="shadow-lg">
@@ -574,6 +757,8 @@ function LessonBrowserPage() {
           </CardContent>
         </Card>
       )}
+      </>
+      )}
     </div>
   );
 }
@@ -582,9 +767,9 @@ function LessonBrowserPage() {
 export const Route = createFileRoute("/lesson/")({
   component: LessonBrowserPage,
   validateSearch: (search: Record<string, unknown>) => {
-    // Validează și asigură un subject default
     return {
-      subject: (search["subject"] as string) || "matematica",
+      subject: (search["subject"] as string) || null,
+      chapter: (search["chapter"] as string) || null,
     };
   },
 });

@@ -36,7 +36,7 @@ const courses = [
     color: "from-purple-500 to-pink-500",
     chapters: 5,
     lessons: 48,
-    progress: 8,
+    progress: 34, // 70% completion (34/48 = ~70%)
   },
   {
     id: "geometrie",
@@ -123,7 +123,7 @@ function RouteComponent() {
               <Link
                 key={course.id}
                 to="/lesson"
-                search={{ subject: course.id }}
+                search={{ subject: course.id, chapter: null }}
               >
                 <Card className="h-full cursor-pointer hover:shadow-lg transition-all duration-200">
                   <CardHeader>

@@ -68,7 +68,7 @@ function Progress({
                   <div
                     key={i}
                     className={cn(
-                      "size-2 mx-[1px] w-full",
+                      "size-2 mx-px w-full transition-all duration-300",
                       i < filledSquares ? progressBg : "bg-transparent"
                     )}
                   />

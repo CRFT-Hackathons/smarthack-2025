@@ -530,7 +530,7 @@ function PracticeTestPage() {
 
       {/* --- CARD NOU PENTRU RELEARN --- */}
       {stats.mistakenQuestions.length > 0 && (
-        <Card className="mb-8 border-yellow-500 border-2 bg-yellow-100/10 dark:bg-yellow-900/20">
+        <Card className=" border-4 bg-yellow-100/10 dark:bg-yellow-900/20">
           <CardHeader>
             <CardTitle className="text-xl retro text-yellow-500">
               🔥 Modul Revizuire 🔥
@@ -559,7 +559,7 @@ function PracticeTestPage() {
         </Card>
       )}
       {/* --- SFÂRȘIT CARD NOU --- */}
-
+      <div className="mt-8" />
       {renderContent()}
     </div>
   );

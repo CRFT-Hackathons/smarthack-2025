@@ -52,7 +52,7 @@ function RelearnPage() {
 
   const handleStartSession = () => {
     if (sessionQuestions.length === 0) {
-      toast.error("Nu ai nicio întrebare de revizuit!");
+      toast("Nu ai nicio întrebare de revizuit!");
       return;
     }
     // Înregistrăm ca o sesiune de practică
@@ -86,7 +86,7 @@ function RelearnPage() {
       removeMistakenQuestion(question.question);
     } else {
       setFeedback("incorrect");
-      toast.error("Răspuns greșit. Întrebarea va rămâne în listă.");
+      toast("Răspuns greșit. Întrebarea va rămâne în listă.");
     }
     // Gata. Așteaptă ca utilizatorul să apese "Continuă".
   };
@@ -203,20 +203,20 @@ function RelearnPage() {
             <CardTitle className="text-2xl">{question.question}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {question.possibleAnswers.map((answer) => (
                 <Button
                   key={answer.id}
                   variant={
                     selectedAnswer === answer.id // Arată selecția
                       ? feedback === "correct"
-                        ? "success" // Verde dacă e corect
+                        ? "default" // Verde dacă e corect (using default instead of success)
                         : "destructive" // Roșu dacă e greșit
                       : "default" // Normal dacă nu e selectat
                   }
                   onClick={() => handleAnswer(answer.id)}
                   disabled={selectedAnswer !== null} // Dezactivează TOATE după un răspuns
-                  className="w-full h-auto min-h-16 whitespace-normal justify-start text-left"
+                  className="w-full h-auto min-h-16 whitespace-normal justify-center text-center px-8 py-4"
                 >
                   {answer.text}
                 </Button>
@@ -227,7 +227,7 @@ function RelearnPage() {
             {feedback && (
               <div className="pt-4 space-y-4">
                 <Alert
-                  variant={feedback === "correct" ? "success" : "destructive"}
+                  variant={feedback === "correct" ? "default" : "destructive"}
                   className="mt-4"
                 >
                   <AlertTitle>
