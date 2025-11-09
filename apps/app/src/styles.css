@@ -97,6 +97,47 @@ option:hover {
   animation: hitEffect 0.3s ease-in-out;
 }
 
+/* 8-bit/Retro INTERACTION animations (hover/click only, NO autoplay on load) */
+@keyframes retro-press {
+  0% { transform: scale(1) translateY(0); }
+  50% { transform: scale(0.95) translateY(2px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+@keyframes pixel-glow {
+  0%, 100% {
+    filter: brightness(1) drop-shadow(0 0 0px currentColor);
+  }
+  50% {
+    filter: brightness(1.4) drop-shadow(0 0 12px currentColor);
+  }
+}
+
+/* Hover-only retro lift effect with 8-bit shadow */
+.hover-retro-lift {
+  position: relative;
+  transition: transform 0.15s cubic-bezier(0.68, -0.55, 0.265, 1.55), 
+              box-shadow 0.15s ease,
+              border-color 0.2s ease;
+  box-shadow: 0 4px 0 0 rgba(0, 0, 0, 0.15);
+}
+
+.hover-retro-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 0 0 rgba(0, 0, 0, 0.2);
+}
+
+.hover-retro-lift:active {
+  animation: retro-press 0.2s ease;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 0 rgba(0, 0, 0, 0.15);
+}
+
+/* Hover-only pixel glow effect for emojis/icons */
+.hover-pixel-glow:hover {
+  animation: pixel-glow 0.6s ease-in-out infinite;
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;

@@ -82,9 +82,22 @@ function LessonBrowserPage() {
   const chapter = search["chapter"] || null; // Selected chapter
 
   // --- View mode state ---
-  const [viewMode, setViewMode] = useState<"courses" | "chapters" | "lessons">(
-    subject && chapter ? "lessons" : subject ? "chapters" : "courses"
+  const [viewMode, setViewMode] = useState<"courses" | "chapters" | "lessons" | "loading">(
+    subject && chapter ? "lessons" : subject ? "loading" : "courses"
   );
+
+  // Show loading screen when subject is selected but not in lessons view yet
+  useEffect(() => {
+    if (subject && !chapter && viewMode === "loading") {
+      // Simulate loading and show chapter info
+      const timer = setTimeout(() => {
+        setViewMode("chapters");
+      }, 1500); // 1.5 seconds loading
+      
+      return () => clearTimeout(timer);
+    }
+    return undefined;
+  }, [subject, chapter, viewMode]);
 
   // --- Logica de încărcare a lecțiilor (din 'main') ---
   const getLessonsForSubject = (subjectId: string) => {
@@ -345,7 +358,7 @@ function LessonBrowserPage() {
 
   // Handle course selection
   const handleCourseClick = (courseId: string) => {
-    setViewMode("chapters");
+    setViewMode("loading"); // Show loading screen first
     navigate({ 
       to: "/lesson", 
       search: { subject: courseId, chapter: null } 
@@ -369,6 +382,7 @@ function LessonBrowserPage() {
       emoji: "📐",
       description: "Natural numbers, fractions, geometry and more",
       color: "from-blue-500 to-cyan-500",
+      progress: 30,
     },
     {
       id: "fizica",
@@ -376,6 +390,7 @@ function LessonBrowserPage() {
       emoji: "⚛️",
       description: "Basic concepts, mechanical, thermal, electrical and optical phenomena",
       color: "from-purple-500 to-pink-500",
+      progress: 70,
     },
     {
       id: "geometrie",
@@ -383,6 +398,7 @@ function LessonBrowserPage() {
       emoji: "📏",
       description: "Points, lines, angles, geometric figures and theorems",
       color: "from-green-500 to-emerald-500",
+      progress: 0,
     },
     {
       id: "informatica",
@@ -390,113 +406,177 @@ function LessonBrowserPage() {
       emoji: "💻",
       description: "Programming, algorithms, data structures and more",
       color: "from-orange-500 to-red-500",
+      progress: 0,
     },
   ];
 
   return (
     <div className="container mx-auto max-w-7xl px-4 py-6 md:px-6 md:py-8">
-      <div className="text-center space-y-2 mb-10">
-        <h1 className="text-5xl md:text-6xl font-bold retro">
-          {viewMode === "courses" ? "📚 Courses" : subject ? getSubjectTitle(subject) : "📚 Courses"}
-        </h1>
-        <p className="text-lg text-muted-foreground">
-          {viewMode === "courses" 
-            ? "Choose a course to start learning" 
-            : viewMode === "chapters"
-            ? "Choose a Chapter to Explore" 
-            : "Select a lesson to start learning"}
-        </p>
-      </div>
-
-      {/* Back buttons */}
-      {viewMode === "chapters" && (
-        <Button 
-          onClick={() => {
-            setViewMode("courses");
-            navigate({ to: "/lesson", search: { subject: null, chapter: null } });
-          }} 
-          variant="outline" 
-          className="mb-6"
-        >
-          ← Back to Courses
-        </Button>
-      )}
-      {viewMode === "lessons" && (
-        <Button 
-          onClick={() => {
-            setViewMode("chapters");
-            navigate({ to: "/lesson", search: { subject: subject, chapter: null } });
-          }} 
-          variant="outline" 
-          className="mb-6"
-        >
-          ← Back to Chapters
-        </Button>
-      )}
-
-      {/* Course Selection View */}
-      {viewMode === "courses" && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {courses.map((course) => (
-            <Card 
-              key={course.id}
-              className="cursor-pointer hover:shadow-2xl transition-all duration-300 hover:scale-[1.02] border-2 hover:border-primary/50 bg-card h-full"
-              onClick={() => handleCourseClick(course.id)}
-            >
-              <CardHeader className="pb-3">
-                <div className="flex flex-col items-center text-center gap-3">
-                  <div className="text-6xl">{course.emoji}</div>
-                  <CardTitle className="text-xl leading-tight">
-                    {course.title}
-                  </CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent className="pt-0 pb-6">
-                <p className="text-sm text-muted-foreground text-center">
-                  {course.description}
-                </p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      )}
-
-      {/* Chapters Grid View */}
-      {viewMode === "chapters" && subject && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {curriculumChapters.map((chapter, index) => (
-            <Card 
-              key={chapter.id}
-              className="cursor-pointer hover:shadow-2xl transition-all duration-300 hover:scale-[1.02] border-2 hover:border-primary/50 bg-card h-full"
-              onClick={() => handleChapterClick(chapter.id)}
-            >
-              <CardHeader className="pb-3">
-                <div className="flex items-start gap-4">
-                  <div className="text-5xl shrink-0">📚</div>
-                  <div className="flex-1 min-w-0">
-                    <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1">
-                      Chapter {index + 1}
-                    </div>
-                    <CardTitle className="text-base leading-tight line-clamp-2">
-                      {chapter.title}
-                    </CardTitle>
+      {/* Loading Screen */}
+      {viewMode === "loading" && subject && (
+        <div className="min-h-[70vh] flex flex-col items-center justify-center space-y-8 animate-fade-in">
+          <div className="text-8xl animate-bounce">
+            {courses.find(c => c.id === subject)?.emoji || "📚"}
+          </div>
+          <div className="text-center space-y-4">
+            <h2 className="text-4xl font-bold retro">
+              Loading {getSubjectTitle(subject)}
+            </h2>
+            <p className="text-xl text-muted-foreground">
+              Preparing {curriculumChapters.length} chapters for you...
+            </p>
+            <div className="flex gap-2 justify-center mt-6">
+              <div className="w-3 h-3 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
+              <div className="w-3 h-3 bg-primary rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
+              <div className="w-3 h-3 bg-primary rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
+            </div>
+          </div>
+          <Card className="max-w-2xl w-full">
+            <CardHeader>
+              <CardTitle className="text-center">Course Overview</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-3 gap-4 text-center">
+                <div>
+                  <div className="text-3xl font-bold text-primary">
+                    {curriculumChapters.length}
                   </div>
+                  <div className="text-sm text-muted-foreground">Chapters</div>
                 </div>
-              </CardHeader>
-              <CardContent className="pt-0 pb-6">
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <span className="text-lg">📖</span>
-                  <span>{chapter.subchapters.length} topics</span>
+                <div>
+                  <div className="text-3xl font-bold text-primary">
+                    {curriculumChapters.reduce((sum, ch) => sum + ch.subchapters.length, 0)}
+                  </div>
+                  <div className="text-sm text-muted-foreground">Topics</div>
                 </div>
-              </CardContent>
-            </Card>
-          ))}
+                <div>
+                  <div className="text-3xl font-bold text-primary">
+                    {courses.find(c => c.id === subject)?.progress || 0}%
+                  </div>
+                  <div className="text-sm text-muted-foreground">Complete</div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       )}
 
-      {/* Lesson Selection View */}
-      {viewMode === "lessons" && (
+      {viewMode !== "loading" && (
         <>
+          <div className="text-center space-y-2 mb-10">
+            <h1 className="text-5xl md:text-6xl font-bold retro">
+              {viewMode === "courses" ? "📚 Courses" : subject ? getSubjectTitle(subject) : "📚 Courses"}
+            </h1>
+            <p className="text-lg text-muted-foreground">
+              {viewMode === "courses" 
+                ? "Choose a course to start learning" 
+                : viewMode === "chapters"
+                ? "Choose a Chapter to Explore" 
+                : "Select a lesson to start learning"}
+            </p>
+          </div>
+        </>
+      )}
+
+      {viewMode !== "loading" && (
+        <>
+          {/* Back buttons */}
+          {viewMode === "chapters" && (
+            <Button 
+              onClick={() => {
+                setViewMode("courses");
+                navigate({ to: "/lesson", search: { subject: null, chapter: null } });
+              }} 
+              variant="outline" 
+              className="mb-6"
+            >
+              ← Back to Courses
+            </Button>
+          )}
+          {viewMode === "lessons" && (
+            <Button 
+              onClick={() => {
+                setViewMode("chapters");
+                navigate({ to: "/lesson", search: { subject: subject, chapter: null } });
+              }} 
+              variant="outline" 
+              className="mb-6"
+            >
+              ← Back to Chapters
+            </Button>
+          )}
+        </>
+      )}
+
+      {viewMode !== "loading" && (
+        <>
+          {/* Course Selection View */}
+          {viewMode === "courses" && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {courses.map((course) => (
+                <Card 
+                  key={course.id}
+                  className="cursor-pointer hover-retro-lift border-4 border-primary/20 hover:border-primary bg-card h-full transition-colors duration-200"
+                  onClick={() => handleCourseClick(course.id)}
+                >
+                  <CardHeader className="pb-3">
+                    <div className="flex flex-col items-center text-center gap-3">
+                      <div className="text-6xl hover-pixel-glow transition-transform hover:scale-110 duration-200">
+                        {course.emoji}
+                      </div>
+                      <CardTitle className="text-xl leading-tight retro">
+                        {course.title}
+                      </CardTitle>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="pt-0 pb-6">
+                    <p className="text-sm text-muted-foreground text-center">
+                      {course.description}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
+
+          {/* Chapters Grid View */}
+          {viewMode === "chapters" && subject && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {curriculumChapters.map((chapter, index) => (
+                <Card 
+                  key={chapter.id}
+                  className="cursor-pointer hover-retro-lift border-4 border-primary/20 hover:border-primary bg-card h-full transition-colors duration-200"
+                  onClick={() => handleChapterClick(chapter.id)}
+                >
+                  <CardHeader className="pb-3">
+                    <div className="flex items-start gap-4">
+                      <div className="text-5xl shrink-0 hover-pixel-glow transition-transform hover:scale-110 duration-200">
+                        📚
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1 retro">
+                          Chapter {index + 1}
+                        </div>
+                        <CardTitle className="text-base leading-tight line-clamp-2">
+                          {chapter.title}
+                        </CardTitle>
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="pt-0 pb-6">
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <span className="text-lg">📖</span>
+                      <span>{chapter.subchapters.length} topics</span>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
+
+          {/* Lesson Selection View */}
+          {viewMode === "lessons" && (
+            <>
 
       {/* --- 1. Dropdown de Selecție --- */}
       <Card className="shadow-lg">
@@ -757,7 +837,9 @@ function LessonBrowserPage() {
           </CardContent>
         </Card>
       )}
-      </>
+            </>
+          )}
+        </>
       )}
     </div>
   );

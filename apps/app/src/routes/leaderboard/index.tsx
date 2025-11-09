@@ -188,7 +188,7 @@ function LeaderboardPage() {
       </div>
 
       {/* Player Stats Card */}
-      <Card className="mb-8 border-2 border-primary/50">
+      <Card className=" border-2 border-primary/50">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <span className="text-2xl">📊</span> Your Statistics
@@ -215,6 +215,7 @@ function LeaderboardPage() {
           </div>
         </CardContent>
       </Card>
+      <div className="mt-8">  </div>  
 
       {/* Leaderboard Tabs */}
       <Tabs defaultValue="all-time" className="w-full">
