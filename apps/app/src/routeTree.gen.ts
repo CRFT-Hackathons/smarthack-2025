@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as UiRouteImport } from './routes/ui'
 import { Route as TestQuizRouteImport } from './routes/test-quiz'
 import { Route as TestCurriculumRouteImport } from './routes/test-curriculum'
+import { Route as ShopLayoutRouteImport } from './routes/shop/layout'
 import { Route as QuickBattleLayoutRouteImport } from './routes/quick-battle/layout'
 import { Route as ProfileLayoutRouteImport } from './routes/profile/layout'
 import { Route as PracticeLayoutRouteImport } from './routes/practice/layout'
@@ -21,6 +22,7 @@ import { Route as BattleRoyaleLayoutRouteImport } from './routes/battle-royale/l
 import { Route as ArenaLayoutRouteImport } from './routes/arena/layout'
 import { Route as dashboardLayoutRouteImport } from './routes/(dashboard)/layout'
 import { Route as authLayoutRouteImport } from './routes/(auth)/layout'
+import { Route as ShopIndexRouteImport } from './routes/shop/index'
 import { Route as QuickBattleIndexRouteImport } from './routes/quick-battle/index'
 import { Route as ProfileIndexRouteImport } from './routes/profile/index'
 import { Route as PracticeIndexRouteImport } from './routes/practice/index'
@@ -47,6 +49,11 @@ const TestQuizRoute = TestQuizRouteImport.update({
 const TestCurriculumRoute = TestCurriculumRouteImport.update({
   id: '/test-curriculum',
   path: '/test-curriculum',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopLayoutRoute = ShopLayoutRouteImport.update({
+  id: '/shop',
+  path: '/shop',
   getParentRoute: () => rootRouteImport,
 } as any)
 const QuickBattleLayoutRoute = QuickBattleLayoutRouteImport.update({
@@ -91,6 +98,11 @@ const dashboardLayoutRoute = dashboardLayoutRouteImport.update({
 const authLayoutRoute = authLayoutRouteImport.update({
   id: '/(auth)',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ShopIndexRoute = ShopIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ShopLayoutRoute,
 } as any)
 const QuickBattleIndexRoute = QuickBattleIndexRouteImport.update({
   id: '/',
@@ -161,6 +173,7 @@ export interface FileRoutesByFullPath {
   '/practice': typeof PracticeLayoutRouteWithChildren
   '/profile': typeof ProfileLayoutRouteWithChildren
   '/quick-battle': typeof QuickBattleLayoutRouteWithChildren
+  '/shop': typeof ShopLayoutRouteWithChildren
   '/test-curriculum': typeof TestCurriculumRoute
   '/test-quiz': typeof TestQuizRoute
   '/ui': typeof UiRoute
@@ -175,6 +188,7 @@ export interface FileRoutesByFullPath {
   '/practice/': typeof PracticeIndexRoute
   '/profile/': typeof ProfileIndexRoute
   '/quick-battle/': typeof QuickBattleIndexRoute
+  '/shop/': typeof ShopIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
@@ -192,6 +206,7 @@ export interface FileRoutesByTo {
   '/practice': typeof PracticeIndexRoute
   '/profile': typeof ProfileIndexRoute
   '/quick-battle': typeof QuickBattleIndexRoute
+  '/shop': typeof ShopIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesById {
@@ -205,6 +220,7 @@ export interface FileRoutesById {
   '/practice': typeof PracticeLayoutRouteWithChildren
   '/profile': typeof ProfileLayoutRouteWithChildren
   '/quick-battle': typeof QuickBattleLayoutRouteWithChildren
+  '/shop': typeof ShopLayoutRouteWithChildren
   '/test-curriculum': typeof TestCurriculumRoute
   '/test-quiz': typeof TestQuizRoute
   '/ui': typeof UiRoute
@@ -219,6 +235,7 @@ export interface FileRoutesById {
   '/practice/': typeof PracticeIndexRoute
   '/profile/': typeof ProfileIndexRoute
   '/quick-battle/': typeof QuickBattleIndexRoute
+  '/shop/': typeof ShopIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRouteTypes {
@@ -231,6 +248,7 @@ export interface FileRouteTypes {
     | '/practice'
     | '/profile'
     | '/quick-battle'
+    | '/shop'
     | '/test-curriculum'
     | '/test-quiz'
     | '/ui'
@@ -245,6 +263,7 @@ export interface FileRouteTypes {
     | '/practice/'
     | '/profile/'
     | '/quick-battle/'
+    | '/shop/'
     | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -262,6 +281,7 @@ export interface FileRouteTypes {
     | '/practice'
     | '/profile'
     | '/quick-battle'
+    | '/shop'
     | '/api/auth/$'
   id:
     | '__root__'
@@ -274,6 +294,7 @@ export interface FileRouteTypes {
     | '/practice'
     | '/profile'
     | '/quick-battle'
+    | '/shop'
     | '/test-curriculum'
     | '/test-quiz'
     | '/ui'
@@ -288,6 +309,7 @@ export interface FileRouteTypes {
     | '/practice/'
     | '/profile/'
     | '/quick-battle/'
+    | '/shop/'
     | '/api/auth/$'
   fileRoutesById: FileRoutesById
 }
@@ -301,6 +323,7 @@ export interface RootRouteChildren {
   PracticeLayoutRoute: typeof PracticeLayoutRouteWithChildren
   ProfileLayoutRoute: typeof ProfileLayoutRouteWithChildren
   QuickBattleLayoutRoute: typeof QuickBattleLayoutRouteWithChildren
+  ShopLayoutRoute: typeof ShopLayoutRouteWithChildren
   TestCurriculumRoute: typeof TestCurriculumRoute
   TestQuizRoute: typeof TestQuizRoute
   UiRoute: typeof UiRoute
@@ -328,6 +351,13 @@ declare module '@tanstack/react-router' {
       path: '/test-curriculum'
       fullPath: '/test-curriculum'
       preLoaderRoute: typeof TestCurriculumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopLayoutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/quick-battle': {
@@ -392,6 +422,13 @@ declare module '@tanstack/react-router' {
       fullPath: ''
       preLoaderRoute: typeof authLayoutRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/shop/': {
+      id: '/shop/'
+      path: '/'
+      fullPath: '/shop/'
+      preLoaderRoute: typeof ShopIndexRouteImport
+      parentRoute: typeof ShopLayoutRoute
     }
     '/quick-battle/': {
       id: '/quick-battle/'
@@ -589,6 +626,18 @@ const QuickBattleLayoutRouteChildren: QuickBattleLayoutRouteChildren = {
 const QuickBattleLayoutRouteWithChildren =
   QuickBattleLayoutRoute._addFileChildren(QuickBattleLayoutRouteChildren)
 
+interface ShopLayoutRouteChildren {
+  ShopIndexRoute: typeof ShopIndexRoute
+}
+
+const ShopLayoutRouteChildren: ShopLayoutRouteChildren = {
+  ShopIndexRoute: ShopIndexRoute,
+}
+
+const ShopLayoutRouteWithChildren = ShopLayoutRoute._addFileChildren(
+  ShopLayoutRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   authLayoutRoute: authLayoutRouteWithChildren,
   dashboardLayoutRoute: dashboardLayoutRouteWithChildren,
@@ -599,6 +648,7 @@ const rootRouteChildren: RootRouteChildren = {
   PracticeLayoutRoute: PracticeLayoutRouteWithChildren,
   ProfileLayoutRoute: ProfileLayoutRouteWithChildren,
   QuickBattleLayoutRoute: QuickBattleLayoutRouteWithChildren,
+  ShopLayoutRoute: ShopLayoutRouteWithChildren,
   TestCurriculumRoute: TestCurriculumRoute,
   TestQuizRoute: TestQuizRoute,
   UiRoute: UiRoute,
