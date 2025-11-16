@@ -9,7 +9,7 @@ interface ChapterCardProps {
   title: string;
   completed: number;
   total: number;
-  status: "completed" | "in-progress" | "locked";
+  status: "completed" | "in-progress" | "locked" | "unlocked";
 }
 
 const ChapterCard = ({
